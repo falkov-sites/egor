@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Психологический профиль — игра о медиаграмотности. Определи, на какие эмоции давят авторы постов."
+    />
+    <meta name="theme-color" content="#080b13" />
+    <title>Психологический профиль — игра о медиаграмотности</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient__orb ambient__orb--blue"></span>
+      <span class="ambient__orb ambient__orb--violet"></span>
+      <span class="ambient__orb ambient__orb--cyan"></span>
+      <span class="ambient__grid"></span>
+    </div>
+
+    <header class="topbar">
+      <button class="brand" id="brandBtn" type="button" aria-label="Вернуться в главное меню">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <circle
+              cx="20"
+              cy="20"
+              r="14.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              opacity=".55"
+            />
+            <circle cx="20" cy="20" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path
+              d="M20 5.5v5M20 29.5v5M5.5 20h5M29.5 20h5"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+            <circle cx="20" cy="20" r="2.6" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand__text">Психологический <span>профиль</span></span>
+      </button>
+
+      <div class="topbar__actions">
+        <button
+          class="profile-chip is-empty"
+          id="profileChip"
+          type="button"
+          aria-label="Создать профиль игрока"
+        >
+          <span class="profile-chip__avatar" id="profileChipAvatar" aria-hidden="true">🕵️</span>
+          <span class="profile-chip__name" id="profileChipName">Профиль</span>
+        </button>
+
+        <div class="topbar__badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>медиаграмотность</span>
+          <span class="topbar__dot" aria-hidden="true">·</span>
+          <span>9–11 класс</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell" id="mainContent">
+      <!-- ================= СТАРТОВЫЙ ЭКРАН ================= -->
+      <section
+        class="screen screen--start is-active"
+        id="startScreen"
+        aria-labelledby="startTitle"
+        tabindex="-1"
+      >
+        <div class="start-layout">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              тренировка критического мышления
+            </div>
+
+            <h1 class="hero-title" id="startTitle">
+              Психологический <span class="gradient-text">профиль</span>
+            </h1>
+
+            <p class="hero-lead">Определи, на какие эмоции давят авторы постов.</p>
+
+            <p class="hero-description">
+              <span id="heroPostsCount">16</span> реальных сценариев манипуляции из соцсетей. Читай
+              внимательно: задача — заметить, какую эмоцию включает текст, и выбрать главную.
+            </p>
+
+            <div class="start-actions">
+              <button class="btn btn--primary" id="startBtn" type="button">
+                <span>Начать анализ</span>
+                <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path
+                    d="M4 10h11M11 5.5 15.5 10 11 14.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button class="btn btn--ghost" id="rulesBtn" type="button">
+                <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="7.2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M8.1 7.7a2 2 0 1 1 3 1.8c-.7.4-1.1.9-1.1 1.7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="10" cy="14" r=".9" fill="currentColor" />
+                </svg>
+                <span>Правила</span>
+              </button>
+            </div>
+
+            <div class="player-card" aria-label="Профиль игрока">
+              <span class="player-card__avatar" id="playerCardAvatar" aria-hidden="true">🕵️</span>
+              <div class="player-card__body">
+                <span class="player-card__label">Профиль игрока</span>
+                <strong class="player-card__name" id="playerCardName">Профиль не создан</strong>
+                <span class="player-card__record" id="playerCardRecord"
+                  >Создай профиль, чтобы сохранить рекорд</span
+                >
+              </div>
+              <button class="btn btn--ghost btn--compact" id="editProfileBtn" type="button">
+                Создать
+              </button>
+            </div>
+
+            <div class="start-stats" aria-label="Параметры игры">
+              <div class="start-stat">
+                <strong id="startPostsCount">16</strong>
+                <span>постов</span>
+              </div>
+              <div class="start-stat">
+                <strong>6</strong>
+                <span>эмоций</span>
+              </div>
+              <div class="start-stat">
+                <strong id="startMinutes">≈8</strong>
+                <span>минут</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-visual" aria-hidden="true">
+            <div class="visual-orbit visual-orbit--outer"></div>
+            <div class="visual-orbit visual-orbit--inner"></div>
+
+            <article class="preview-card">
+              <div class="preview-card__top">
+                <span class="preview-avatar">🚨</span>
+                <div class="preview-author">
+                  <span class="preview-author__name">Городской патруль</span>
+                  <span class="preview-author__meta">только что · рекомендовано</span>
+                </div>
+                <span class="preview-more">•••</span>
+              </div>
+
+              <p class="preview-text">
+                <mark>ВНИМАНИЕ!</mark> В нашем районе <mark>вскрывают</mark> квартиры. Узнай, как
+                защитить дом, <mark>пока не стало поздно</mark>.
+              </p>
+
+              <div class="preview-signal">
+                <span>Определена эмоция</span>
+                <strong><span class="preview-signal__emoji">😨</span> Страх</strong>
+              </div>
+              <div class="preview-meter"><span></span></div>
+            </article>
+
+            <div class="floating-tag floating-tag--top">
+              <span class="floating-tag__dot"></span>
+              эмоциональный триггер
+            </div>
+
+            <div class="floating-tag floating-tag--bottom">
+              <span class="floating-tag__check">✓</span>
+              критическое мышление
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= ИГРОВОЙ ЭКРАН ================= -->
+      <section
+        class="screen screen--game"
+        id="gameScreen"
+        aria-labelledby="choiceTitle"
+        tabindex="-1"
+        hidden
+      >
+        <div class="game-toolbar">
+          <div class="game-progress">
+            <div class="game-progress__labels">
+              <span id="postCounter">Пост 1 из 16</span>
+              <span class="score-pill" id="scoreCounter">0 точных</span>
+            </div>
+            <div
+              class="progress-track"
+              id="progressTrack"
+              role="progressbar"
+              aria-label="Прогресс игры"
+              aria-valuemin="0"
+              aria-valuemax="16"
+              aria-valuenow="1"
+            >
+              <span id="progressBar"></span>
+            </div>
+          </div>
+          <button class="icon-btn" id="gameRulesBtn" type="button" aria-label="Открыть правила">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <circle
+                cx="10"
+                cy="10"
+                r="7.2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M8.1 7.7a2 2 0 1 1 3 1.8c-.7.4-1.1.9-1.1 1.7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <circle cx="10" cy="14" r=".9" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="game-layout">
+          <article class="post-card" aria-label="Пост для анализа">
+            <header class="post-card__head">
+              <div class="post-avatar" id="postAvatar" aria-hidden="true">🚨</div>
+              <div class="post-author">
+                <span class="post-author__name" id="postAuthor">Городской патруль</span>
+                <span class="post-author__meta" id="postMeta">сегодня · рекомендуемое</span>
+              </div>
+              <span class="post-card__more" aria-hidden="true">•••</span>
+            </header>
+
+            <div class="post-card__body">
+              <p class="post-text" id="postText"></p>
+            </div>
+
+            <footer class="post-card__foot" aria-hidden="true">
+              <span class="post-action"><span class="post-action__icon">♡</span> 2,4 тыс.</span>
+              <span class="post-action"><span class="post-action__icon">◌</span> 184</span>
+              <span class="post-action post-action--share">↗ Поделиться</span>
+            </footer>
+          </article>
+
+          <section class="choice-panel" aria-labelledby="choiceTitle">
+            <span class="panel-kicker">Твой ход</span>
+            <h2 class="choice-title" id="choiceTitle">На какую эмоцию давит автор?</h2>
+            <p class="panel-hint">Выбери главную эмоцию, а не все, что заметил.</p>
+
+            <div class="emotion-grid" id="emotionGrid">
+              <button class="emotion-btn" type="button" data-emotion="fear" aria-pressed="false">
+                <span class="emotion-btn__emoji" aria-hidden="true">😨</span>
+                <span class="emotion-btn__label">Страх</span>
+              </button>
+              <button class="emotion-btn" type="button" data-emotion="greed" aria-pressed="false">
+                <span class="emotion-btn__emoji" aria-hidden="true">🤑</span>
+                <span class="emotion-btn__label">Жадность</span>
+              </button>
+              <button class="emotion-btn" type="button" data-emotion="envy" aria-pressed="false">
+                <span class="emotion-btn__emoji" aria-hidden="true">😒</span>
+                <span class="emotion-btn__label">Зависть</span>
+              </button>
+              <button class="emotion-btn" type="button" data-emotion="guilt" aria-pressed="false">
+                <span class="emotion-btn__emoji" aria-hidden="true">😔</span>
+                <span class="emotion-btn__label">Чувство вины</span>
+              </button>
+              <button class="emotion-btn" type="button" data-emotion="anger" aria-pressed="false">
+                <span class="emotion-btn__emoji" aria-hidden="true">😡</span>
+                <span class="emotion-btn__label">Гнев</span>
+              </button>
+              <button class="emotion-btn" type="button" data-emotion="pity" aria-pressed="false">
+                <span class="emotion-btn__emoji" aria-hidden="true">🥺</span>
+                <span class="emotion-btn__label">Жалость</span>
+              </button>
+            </div>
+
+            <p class="answer-status" id="answerStatus" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="review" id="review" aria-labelledby="reviewTitle" tabindex="-1" hidden>
+            <div class="review__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path
+                  d="M12 3.5 14.4 9l6 .5-4.5 4 1.3 5.9L12 16.3 6.8 19.4 8.1 13.5l-4.5-4 6-.5L12 3.5Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="review__content">
+              <div class="review__topline">
+                <span class="panel-kicker">Верный ответ</span>
+                <span class="answer-chip" id="answerChip"></span>
+              </div>
+              <h2 class="review__title" id="reviewTitle">Разбор манипуляции</h2>
+              <p class="review__text" id="explanation"></p>
+              <button class="btn btn--primary btn--next" id="nextBtn" type="button">
+                <span id="nextBtnText">Дальше</span>
+                <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path
+                    d="M4 10h11M11 5.5 15.5 10 11 14.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= ЭКРАН РЕЗУЛЬТАТОВ ================= -->
+      <section
+        class="screen screen--result"
+        id="resultScreen"
+        aria-labelledby="resultTitle"
+        tabindex="-1"
+        hidden
+      >
+        <div class="result-card">
+          <span class="eyebrow eyebrow--center">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            анализ завершён
+            <span class="eyebrow__line" aria-hidden="true"></span>
+          </span>
+
+          <div class="score-ring" id="scoreRing" aria-hidden="true">
+            <div class="score-ring__inner">
+              <strong id="resultRingScore">0</strong>
+              <span id="resultRingTotal">из 16</span>
+            </div>
+          </div>
+
+          <h1 class="result-title" id="resultTitle">
+            Правильно определено <span class="result-title__score" id="resultScoreText">0</span> из
+            <span id="resultTotalText">16</span> эмоций
+          </h1>
+
+          <div class="result-player">
+            <span class="result-player__avatar" id="resultPlayerAvatar" aria-hidden="true">🕵️</span>
+            <span class="result-player__name" id="resultPlayerName">Гость</span>
+            <span class="result-player__record" id="resultPlayerRecord"></span>
+          </div>
+
+          <p class="result-grade" id="resultGrade"></p>
+          <p class="result-note">В зачёт идут ответы, данные с первой попытки.</p>
+
+          <div class="result-stats">
+            <div class="result-stat">
+              <span>Точность</span>
+              <strong id="accuracyText">0%</strong>
+            </div>
+            <div class="result-stat">
+              <span>Постов пройдено</span>
+              <strong id="postsDoneText">16 / 16</strong>
+            </div>
+            <div class="result-stat">
+              <span>Эмоций изучено</span>
+              <strong>6</strong>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn--primary" id="replayBtn" type="button">
+              <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path
+                  d="M15.7 7.2A6 6 0 1 0 16 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M16.2 3.8v3.8h-3.8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Играть снова</span>
+            </button>
+            <button class="btn btn--ghost" id="menuBtn" type="button">В меню</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Учись замечать, а не реагировать.</span>
+      <span class="site-footer__meta">Vanilla JS · без отслеживания</span>
+    </footer>
+
+    <!-- ================= МОДАЛЬНОЕ ОКНО «ПРАВИЛА» ================= -->
+    <div class="modal" id="rulesModal" hidden>
+      <div class="modal__backdrop" data-close-rules></div>
+
+      <div
+        class="modal__dialog"
+        id="rulesDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="rulesTitle"
+        tabindex="-1"
+      >
+        <button class="modal__close" id="closeRulesBtn" type="button" aria-label="Закрыть правила">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path
+              d="m5.5 5.5 9 9m0-9-9 9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <span class="modal__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path
+              d="M12 3.5 14.4 9l6 .5-4.5 4 1.3 5.9L12 16.3 6.8 19.4 8.1 13.5l-4.5-4 6-.5L12 3.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+
+        <h2 class="modal__title" id="rulesTitle">Правила игры</h2>
+
+        <p class="modal__text">
+          Манипуляторы используют эмоции, чтобы обойти критическое мышление. Прочитай пост и
+          определи, какую кнопку в твоей голове они нажимают. Внимание: правильных ответов может
+          показаться несколько, но нужно выбрать основную эмоцию, на которой построен пост.
+        </p>
+
+        <div class="rules-tip">
+          <span class="rules-tip__icon" aria-hidden="true">↳</span>
+          <p>
+            Сначала прочитай текст целиком. Потом спроси себя: что я должен почувствовать и что мне
+            предлагают сделать?
+          </p>
+        </div>
+
+        <button class="btn btn--primary modal__submit" id="acceptRulesBtn" type="button">
+          Понятно
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= МОДАЛЬНОЕ ОКНО «ПРОФИЛЬ» ================= -->
+    <div class="modal" id="profileModal" hidden>
+      <div class="modal__backdrop" data-close-profile></div>
+
+      <div
+        class="modal__dialog"
+        id="profileDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profileTitle"
+        tabindex="-1"
+      >
+        <button
+          class="modal__close"
+          id="closeProfileBtn"
+          type="button"
+          aria-label="Закрыть профиль"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path
+              d="m5.5 5.5 9 9m0-9-9 9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <span class="modal__icon" aria-hidden="true">👤</span>
+
+        <h2 class="modal__title" id="profileTitle">Профиль игрока</h2>
+        <p class="modal__text">
+          Имя и аватар сохранятся в этом браузере. Профиль появится на стартовом экране и в
+          результатах, а рекорд будет обновляться сам.
+        </p>
+
+        <label class="field" for="profileNameInput">
+          <span class="field__label">Имя игрока</span>
+          <input
+            class="field__input"
+            id="profileNameInput"
+            type="text"
+            maxlength="18"
+            placeholder="Например, Саша"
+            autocomplete="nickname"
+          />
+        </label>
+
+        <div class="field">
+          <span class="field__label">Аватар</span>
+          <div
+            class="emoji-grid"
+            id="emojiGrid"
+            role="radiogroup"
+            aria-label="Выбор эмодзи-аватара"
+          ></div>
+        </div>
+
+        <p class="profile-note" id="profileNote" role="status" aria-live="polite"></p>
+
+        <button class="btn btn--primary modal__submit" id="saveProfileBtn" type="button">
+          Сохранить профиль
+        </button>
+        <button class="profile-reset" id="resetProfileBtn" type="button">Удалить профиль</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import{_ as o}from"./index-BUN8QiPu.js";import{o as e,c}from"./vendor-BZ_Hdry-.js";const r={};function t(n,s){return e(),c("div",null,"страница не найдена")}const f=o(r,[["render",t]]);export{f as default};

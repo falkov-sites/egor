@@ -1,0 +1,1 @@
+import{C as o}from"./CardsGrid-DJJhem7N.js";import{d as r,o as a,q as t}from"./vendor-BZ_Hdry-.js";import"./FlipCard-BggLSG1m.js";import"./index-BUN8QiPu.js";import"./katex-C2VIrnuv.js";const f=r({__name:"Gr8_InformaticaView",setup(e){return(n,s)=>(a(),t(o,{jsonPath:"./json/grade8/gr8_informatica.json"}))}});export{f as default};

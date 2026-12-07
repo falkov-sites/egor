@@ -1,0 +1,1 @@
+import{C as o}from"./CardsGrid-DJJhem7N.js";import{d as r,o as e,q as s}from"./vendor-BZ_Hdry-.js";import"./FlipCard-BggLSG1m.js";import"./index-BUN8QiPu.js";import"./katex-C2VIrnuv.js";const h=r({__name:"Other_SpaPhrasesView",setup(t){return(a,p)=>(e(),s(o,{jsonPath:"./json/other/other_spa_phrases.json"}))}});export{h as default};

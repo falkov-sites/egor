@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Simulated viral image</title>
+  <desc id="desc">A stylised flooded motorway with lane markings, a partially submerged car and a shark fin cutting through the water.</desc>
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#342d42"/>
+      <stop offset="0.55" stop-color="#55587a"/>
+      <stop offset="1" stop-color="#bc8c70"/>
+    </linearGradient>
+    <linearGradient id="water2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b6b68"/>
+      <stop offset="0.5" stop-color="#324b4e"/>
+      <stop offset="1" stop-color="#152b30"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#36383d"/>
+      <stop offset="1" stop-color="#16191d"/>
+    </linearGradient>
+    <pattern id="shimmer" width="140" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 30 Q34 20 70 30 T140 30" fill="none" stroke="#f3c49d" stroke-width="1.5" opacity="0.16"/>
+      <path d="M20 44 Q52 35 84 44 T148 44" fill="none" stroke="#9ed3d5" stroke-width="1" opacity="0.16"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="grain2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.08"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#sky2)"/>
+  <circle cx="930" cy="150" r="62" fill="#f2b07e" opacity="0.22"/>
+  <path d="M0 260 L1200 250 L1200 0 L0 0 Z" fill="#211e2d" opacity="0.35"/>
+
+  <!-- distant city -->
+  <path d="M0 310 L0 230 L70 230 L70 190 L120 190 L120 250 L210 250 L210 210 L260 210 L260 285 L340 285 L340 180 L405 180 L405 245 L520 245 L520 205 L600 205 L600 270 L690 270 L690 220 L800 220 L800 290 L900 290 L900 210 L980 210 L980 255 L1080 255 L1080 200 L1200 200 L1200 320 Z" fill="#1a1c27"/>
+  <g fill="#f4bf87" opacity="0.25">
+    <rect x="86" y="246" width="15" height="20"/><rect x="355" y="220" width="16" height="22"/>
+    <rect x="925" y="240" width="14" height="19"/><rect x="1108" y="230" width="16" height="20"/>
+  </g>
+
+  <!-- flooded motorway -->
+  <path d="M0 340 L1200 330 L1200 720 L0 720 Z" fill="url(#road)"/>
+  <path d="M0 365 L1200 352 L1200 720 L0 720 Z" fill="url(#water2)" opacity="0.94"/>
+  <rect y="360" width="1200" height="360" fill="url(#shimmer)"/>
+
+  <!-- lane markings -->
+  <g opacity="0.65">
+    <path d="M90 720 L475 372 L500 372 L190 720 Z" fill="#e7d9bb"/>
+    <path d="M470 720 L565 367 L586 366 L555 720 Z" fill="#e7d9bb"/>
+    <path d="M760 720 L612 363 L632 363 L928 720 Z" fill="#e7d9bb"/>
+  </g>
+
+  <!-- flooded car -->
+  <g transform="translate(740 410)">
+    <path d="M0 72 Q9 30 54 26 L130 20 Q177 22 196 60 L223 72 L223 118 L0 118 Z" fill="#7e2d2b"/>
+    <path d="M44 30 L72 6 L130 1 L150 24 Z" fill="#232a30"/>
+    <rect x="24" y="75" width="170" height="34" rx="8" fill="#6b2525"/>
+    <circle cx="44" cy="124" r="17" fill="#0e1215"/><circle cx="182" cy="124" r="17" fill="#0e1215"/>
+    <circle cx="44" cy="124" r="6" fill="#5c6268"/><circle cx="182" cy="124" r="6" fill="#5c6268"/>
+  </g>
+
+  <!-- shark fin -->
+  <g transform="translate(350 500)">
+    <path d="M0 124 Q72 22 164 0 Q154 68 235 124 Z" fill="#49585b"/>
+    <path d="M38 116 Q94 48 154 22 Q134 72 190 116 Z" fill="#6d7e80" opacity="0.75"/>
+    <path d="M-30 130 Q78 104 246 130" fill="none" stroke="#d2e4df" stroke-width="3" opacity="0.26"/>
+    <path d="M-92 144 Q82 112 330 144" fill="none" stroke="#d2e4df" stroke-width="2" opacity="0.15"/>
+  </g>
+
+  <!-- motorway sign mostly submerged -->
+  <g transform="translate(96 300)">
+    <rect x="60" y="34" width="12" height="120" fill="#3b4447"/>
+    <rect x="0" y="0" width="196" height="54" rx="3" fill="#1f5347" stroke="#b7d9ce" stroke-width="2"/>
+    <text x="98" y="24" font-family="Arial, sans-serif" font-size="13" letter-spacing="1.6" fill="#d8ece4" text-anchor="middle">INTERSTATE 95</text>
+    <text x="98" y="43" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.2" fill="#d8ece4" text-anchor="middle">MIAMI · 32 MI</text>
+  </g>
+
+  <rect width="1200" height="720" filter="url(#grain2)" opacity="0.8"/>
+  <g opacity="0.72">
+    <rect x="30" y="650" width="330" height="42" rx="2" fill="#06080d" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="48" y="677" font-family="Consolas, monospace" font-size="15" letter-spacing="2" fill="#fb923c">EDUCATIONAL SIMULATION</text>
+  </g>
+</svg>

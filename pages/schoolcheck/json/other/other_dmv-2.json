@@ -1,0 +1,2285 @@
+[
+  {
+    "id": 1,
+    "question": "När ska du använda helljus?",
+    "answers": [
+      {
+        "answer": "Bara i tätort.",
+        "right": false
+      },
+      {
+        "answer": "På mörka vägar när du inte bländar andra trafikanter.",
+        "right": true
+      },
+      {
+        "answer": "Alltid när det regnar.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": [
+        "Дальний свет используется на тёмной дороге, если он не ослепляет других участников движения."
+      ]
+    },
+    "img": ""
+  },
+  {
+    "id": 2,
+    "question": "Vad betyder väjningsplikt?",
+    "answers": [
+      {
+        "answer": "Du måste alltid stanna.",
+        "right": false
+      },
+      {
+        "answer": "Du ska släppa fram annan trafik om det behövs.",
+        "right": true
+      },
+      {
+        "answer": "Du har alltid företräde.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 3,
+    "question": "När måste du blända av helljuset?",
+    "answers": [
+      {
+        "answer": "När du möter ett fordon.",
+        "right": true
+      },
+      {
+        "answer": "Bara i regn.",
+        "right": false
+      },
+      {
+        "answer": "Aldrig.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 4,
+    "question": "Vad används dimljus till?",
+    "answers": [
+      {
+        "answer": "Vid dimma eller mycket dålig sikt.",
+        "right": true
+      },
+      {
+        "answer": "På soliga dagar.",
+        "right": false
+      },
+      {
+        "answer": "Endast på motorväg.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 5,
+    "question": "Vad är parkeringsljus?",
+    "answers": [
+      {
+        "answer": "Ljus som används när bilen står parkerad.",
+        "right": true
+      },
+      {
+        "answer": "Samma som helljus.",
+        "right": false
+      },
+      {
+        "answer": "Bromsljus.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 6,
+    "question": "Vad är högsta tillåtna hastighet i ett tättbebyggt område om inget annat anges?",
+    "answers": [
+      {
+        "answer": "30 km/h",
+        "right": false
+      },
+      {
+        "answer": "50 km/h",
+        "right": true
+      },
+      {
+        "answer": "70 km/h",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 7,
+    "question": "Vad betyder ett rött STOP-märke?",
+    "answers": [
+      {
+        "answer": "Sänk farten.",
+        "right": false
+      },
+      {
+        "answer": "Stanna helt och lämna företräde.",
+        "right": true
+      },
+      {
+        "answer": "Kör försiktigt.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 8,
+    "question": "Vad är högerregeln?",
+    "answers": [
+      {
+        "answer": "Du lämnar företräde åt trafik från höger.",
+        "right": true
+      },
+      {
+        "answer": "Du kör alltid först.",
+        "right": false
+      },
+      {
+        "answer": "Det gäller bara på motorväg.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 9,
+    "question": "Får du köra mot gult ljus?",
+    "answers": [
+      {
+        "answer": "Ja, alltid.",
+        "right": false
+      },
+      {
+        "answer": "Bara om du inte kan stanna säkert.",
+        "right": true
+      },
+      {
+        "answer": "Nej, aldrig.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 10,
+    "question": "Vad ska du göra innan du byter körfält?",
+    "answers": [
+      {
+        "answer": "Titta i speglarna, kontrollera döda vinkeln och ge tecken.",
+        "right": true
+      },
+      {
+        "answer": "Bara ge tecken.",
+        "right": false
+      },
+      {
+        "answer": "Bara titta framåt.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 11,
+    "question": "Vad är säkerhetsavstånd?",
+    "answers": [
+      {
+        "answer": "Avståndet som gör att du hinner stanna.",
+        "right": true
+      },
+      {
+        "answer": "En billängd.",
+        "right": false
+      },
+      {
+        "answer": "5 meter.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 12,
+    "question": "När ska bilbälte användas?",
+    "answers": [
+      {
+        "answer": "Bara på motorväg.",
+        "right": false
+      },
+      {
+        "answer": "Endast utanför tätort.",
+        "right": false
+      },
+      {
+        "answer": "Alltid.",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 13,
+    "question": "Vad ökar bromssträckan mest?",
+    "answers": [
+      {
+        "answer": "Högre hastighet.",
+        "right": true
+      },
+      {
+        "answer": "Ny bil.",
+        "right": false
+      },
+      {
+        "answer": "Soligt väder.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 14,
+    "question": "Vad är reaktionssträcka?",
+    "answers": [
+      {
+        "answer": "Sträckan bilen kör innan du börjar bromsa.",
+        "right": true
+      },
+      {
+        "answer": "Bromssträckan.",
+        "right": false
+      },
+      {
+        "answer": "Avståndet till bilen framför.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 15,
+    "question": "När måste vinterdäck användas om vinterväglag råder?",
+    "answers": [
+      {
+        "answer": "1 december–31 mars.",
+        "right": true
+      },
+      {
+        "answer": "1 oktober–30 april.",
+        "right": false
+      },
+      {
+        "answer": "Hela året.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 16,
+    "question": "Minsta mönsterdjup på vinterdäck?",
+    "answers": [
+      {
+        "answer": "1,6 mm",
+        "right": false
+      },
+      {
+        "answer": "3 mm",
+        "right": true
+      },
+      {
+        "answer": "5 mm",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 17,
+    "question": "Får du använda mobiltelefon när du kör?",
+    "answers": [
+      {
+        "answer": "Ja, om körningen inte påverkas negativt.",
+        "right": true
+      },
+      {
+        "answer": "Nej, aldrig.",
+        "right": false
+      },
+      {
+        "answer": "Bara i stad.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 18,
+    "question": "Vad ska du göra om en älg springer ut på vägen?",
+    "answers": [
+      {
+        "answer": "Gasa.",
+        "right": false
+      },
+      {
+        "answer": "Bromsa hårt och försök behålla kontrollen.",
+        "right": true
+      },
+      {
+        "answer": "Sväng kraftigt.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 19,
+    "question": "Vad betyder grön pil tillsammans med rött ljus?",
+    "answers": [
+      {
+        "answer": "Du får köra i pilens riktning.",
+        "right": true
+      },
+      {
+        "answer": "Du måste vänta.",
+        "right": false
+      },
+      {
+        "answer": "Gäller bara bussar.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 20,
+    "question": "Vad är den viktigaste orsaken till olyckor?",
+    "answers": [
+      {
+        "answer": "För hög hastighet och mänskliga misstag.",
+        "right": true
+      },
+      {
+        "answer": "Bilens färg.",
+        "right": false
+      },
+      {
+        "answer": "Nya däck.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 21,
+    "question": "Du kör i en rondell. Måste du ge tecken när du lämnar rondellen?",
+    "answers": [
+      {
+        "answer": "Nej.",
+        "right": false
+      },
+      {
+        "answer": "Ja, alltid.",
+        "right": true
+      },
+      {
+        "answer": "Bara om det finns andra bilar.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["При выезде с кругового движения всегда нужно включать правый указатель поворота."]
+    },
+    "img": ""
+  },
+  {
+    "id": 22,
+    "question": "Var är det förbjudet att parkera?",
+    "answers": [
+      {
+        "answer": "10 meter före ett övergångsställe.",
+        "right": true
+      },
+      {
+        "answer": "På en parkeringsplats.",
+        "right": false
+      },
+      {
+        "answer": "På egen uppfart.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 23,
+    "question": "Vad är den största faran med att köra trött?",
+    "answers": [
+      {
+        "answer": "Högre bränsleförbrukning.",
+        "right": false
+      },
+      {
+        "answer": "Långsammare reaktion och risk att somna.",
+        "right": true
+      },
+      {
+        "answer": "Slitna däck.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 24,
+    "question": "När är omkörning till höger tillåten?",
+    "answers": [
+      {
+        "answer": "Aldrig.",
+        "right": false
+      },
+      {
+        "answer": "När trafiken går i flera körfält i samma riktning eller i kö.",
+        "right": true
+      },
+      {
+        "answer": "Bara på landsväg.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 25,
+    "question": "Vad ska du göra om ABS-systemet börjar arbeta vid en hård inbromsning?",
+    "answers": [
+      {
+        "answer": "Släppa bromsen.",
+        "right": false
+      },
+      {
+        "answer": "Fortsätta bromsa hårt och styra.",
+        "right": true
+      },
+      {
+        "answer": "Pumpa bromspedalen.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 26,
+    "question": "Vad innebär EcoDriving?",
+    "answers": [
+      {
+        "answer": "Köra med höga varvtal.",
+        "right": false
+      },
+      {
+        "answer": "Köra mjukt och bränslesnålt.",
+        "right": true
+      },
+      {
+        "answer": "Köra så fort som möjligt.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 27,
+    "question": "Vad är minsta mönsterdjup på sommardäck?",
+    "answers": [
+      {
+        "answer": "1,6 mm.",
+        "right": true
+      },
+      {
+        "answer": "3 mm.",
+        "right": false
+      },
+      {
+        "answer": "5 mm.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 28,
+    "question": "Får du stanna på en motorväg?",
+    "answers": [
+      {
+        "answer": "Ja, om du vill ringa.",
+        "right": false
+      },
+      {
+        "answer": "Endast vid nödsituation.",
+        "right": true
+      },
+      {
+        "answer": "Ja, när som helst.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 29,
+    "question": "Vad ska du göra innan du öppnar bildörren?",
+    "answers": [
+      {
+        "answer": "Kontrollera spegeln och döda vinkeln.",
+        "right": true
+      },
+      {
+        "answer": "Öppna direkt.",
+        "right": false
+      },
+      {
+        "answer": "Tuta först.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 30,
+    "question": "Vad betyder en gul kantlinje?",
+    "answers": [
+      {
+        "answer": "Parkering förbjuden.",
+        "right": true
+      },
+      {
+        "answer": "Bussfil.",
+        "right": false
+      },
+      {
+        "answer": "Cykelbana.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 31,
+    "question": "Vad händer med bromssträckan om hastigheten fördubblas?",
+    "answers": [
+      {
+        "answer": "Den fördubblas.",
+        "right": false
+      },
+      {
+        "answer": "Den blir ungefär fyra gånger längre.",
+        "right": true
+      },
+      {
+        "answer": "Den förändras inte.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 32,
+    "question": "Vad ska du göra om bilen får sladd?",
+    "answers": [
+      {
+        "answer": "Styra dit du vill åka och undvika kraftiga rörelser.",
+        "right": true
+      },
+      {
+        "answer": "Bromsa hårt direkt.",
+        "right": false
+      },
+      {
+        "answer": "Gasa maximalt.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 33,
+    "question": "Vilken alkoholgräns gäller för rattfylleri i Sverige?",
+    "answers": [
+      {
+        "answer": "0,2 promille.",
+        "right": true
+      },
+      {
+        "answer": "0,5 promille.",
+        "right": false
+      },
+      {
+        "answer": "0,8 promille.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 34,
+    "question": "Vad ska du göra om ett utryckningsfordon närmar sig med blåljus och siren?",
+    "answers": [
+      {
+        "answer": "Fortsätta köra normalt.",
+        "right": false
+      },
+      {
+        "answer": "Ge fri väg så snart det är säkert.",
+        "right": true
+      },
+      {
+        "answer": "Öka hastigheten.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 35,
+    "question": "Vad är döda vinkeln?",
+    "answers": [
+      {
+        "answer": "Ett område som inte syns i speglarna.",
+        "right": true
+      },
+      {
+        "answer": "Bilens bagageutrymme.",
+        "right": false
+      },
+      {
+        "answer": "Området bakom ratten.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 36,
+    "question": "När ska du använda halvljus?",
+    "answers": [
+      {
+        "answer": "Vid normal körning när helljus inte får användas.",
+        "right": true
+      },
+      {
+        "answer": "Bara på dagen.",
+        "right": false
+      },
+      {
+        "answer": "Bara i dimma.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 37,
+    "question": "Vad är viktigt före en lång resa?",
+    "answers": [
+      {
+        "answer": "Kontrollera däck, belysning och vätskor.",
+        "right": true
+      },
+      {
+        "answer": "Bara tvätta bilen.",
+        "right": false
+      },
+      {
+        "answer": "Fylla bagageutrymmet.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 38,
+    "question": "När gäller högerregeln inte?",
+    "answers": [
+      {
+        "answer": "Där det finns väjningsplikt, stopplikt eller trafiksignaler.",
+        "right": true
+      },
+      {
+        "answer": "I bostadsområden.",
+        "right": false
+      },
+      {
+        "answer": "På grusvägar.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 39,
+    "question": "Vad är säkrast vid kraftigt regn?",
+    "answers": [
+      {
+        "answer": "Öka hastigheten.",
+        "right": false
+      },
+      {
+        "answer": "Minska hastigheten och öka avståndet.",
+        "right": true
+      },
+      {
+        "answer": "Köra med helljus.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 40,
+    "question": "Vad ska du göra om du orsakar en trafikolycka?",
+    "answers": [
+      {
+        "answer": "Köra vidare.",
+        "right": false
+      },
+      {
+        "answer": "Stanna, hjälpa skadade och larma vid behov.",
+        "right": true
+      },
+      {
+        "answer": "Flytta bilen direkt utan att kontrollera situationen.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 41,
+    "question": "Du kör i mörker och möter en bil. När ska du blända av?",
+    "answers": [
+      {
+        "answer": "När du ser bilens strålkastare.",
+        "right": true
+      },
+      {
+        "answer": "När du är precis bredvid bilen.",
+        "right": false
+      },
+      {
+        "answer": "Aldrig.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Нужно переключиться заранее, чтобы не ослепить водителя."]
+    },
+    "img": ""
+  },
+  {
+    "id": 42,
+    "question": "Vad påverkar risken för olycka mest?",
+    "answers": [
+      {
+        "answer": "Hög hastighet.",
+        "right": true
+      },
+      {
+        "answer": "Bilens färg.",
+        "right": false
+      },
+      {
+        "answer": "Musik i bilen.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Скорость увеличивает вероятность аварии и тяжесть последствий."]
+    },
+    "img": ""
+  },
+  {
+    "id": 43,
+    "question": "Du kör bakom en motorcykel. Vad är viktigt?",
+    "answers": [
+      {
+        "answer": "Hålla extra långt avstånd.",
+        "right": true
+      },
+      {
+        "answer": "Köra mycket nära.",
+        "right": false
+      },
+      {
+        "answer": "Alltid använda helljus.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Мотоцикл может резко тормозить и имеет меньшую защиту."]
+    },
+    "img": ""
+  },
+  {
+    "id": 44,
+    "question": "Vad ska du göra när du närmar dig ett övergångsställe?",
+    "answers": [
+      {
+        "answer": "Vara beredd att stanna för gående.",
+        "right": true
+      },
+      {
+        "answer": "Öka hastigheten.",
+        "right": false
+      },
+      {
+        "answer": "Tuta.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 45,
+    "question": "När får du inte köra om ett annat fordon?",
+    "answers": [
+      {
+        "answer": "Vid dålig sikt och där det är förbjudet.",
+        "right": true
+      },
+      {
+        "answer": "På rak väg alltid.",
+        "right": false
+      },
+      {
+        "answer": "När vägen är tom.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 46,
+    "question": "Vad händer med bilen vid halka?",
+    "answers": [
+      {
+        "answer": "Bromssträckan blir längre.",
+        "right": true
+      },
+      {
+        "answer": "Bromssträckan blir kortare.",
+        "right": false
+      },
+      {
+        "answer": "Inget förändras.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 47,
+    "question": "Vad betyder en huvudled?",
+    "answers": [
+      {
+        "answer": "Du har företräde tills ett slut på huvudled anges.",
+        "right": true
+      },
+      {
+        "answer": "Du måste alltid stanna.",
+        "right": false
+      },
+      {
+        "answer": "Du får parkera överallt.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 48,
+    "question": "Vad är viktigt vid körning i kö?",
+    "answers": [
+      {
+        "answer": "Hålla avstånd och vara uppmärksam.",
+        "right": true
+      },
+      {
+        "answer": "Byta fil hela tiden.",
+        "right": false
+      },
+      {
+        "answer": "Köra nära bilen framför.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 49,
+    "question": "Vad ska du kontrollera innan du kör iväg?",
+    "answers": [
+      {
+        "answer": "Att bilen är säker och att sikten är bra.",
+        "right": true
+      },
+      {
+        "answer": "Bara radion.",
+        "right": false
+      },
+      {
+        "answer": "Bara temperaturen.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 50,
+    "question": "Vad kan orsaka vattenplaning?",
+    "answers": [
+      {
+        "answer": "Hög hastighet på våt väg.",
+        "right": true
+      },
+      {
+        "answer": "Låg hastighet.",
+        "right": false
+      },
+      {
+        "answer": "Torr väg.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 51,
+    "question": "Hur ska du köra i en skarp kurva?",
+    "answers": [
+      {
+        "answer": "Anpassa hastigheten före kurvan.",
+        "right": true
+      },
+      {
+        "answer": "Bromsa hårt mitt i kurvan.",
+        "right": false
+      },
+      {
+        "answer": "Öka hastigheten i början.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 52,
+    "question": "Vad betyder gul heldragen linje vid vägkanten?",
+    "answers": [
+      {
+        "answer": "Stopp- eller parkeringsförbud.",
+        "right": true
+      },
+      {
+        "answer": "Motorväg.",
+        "right": false
+      },
+      {
+        "answer": "Cykelbana.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 53,
+    "question": "När är risken störst för viltolycka?",
+    "answers": [
+      {
+        "answer": "Gryning och skymning.",
+        "right": true
+      },
+      {
+        "answer": "Mitt på dagen alltid.",
+        "right": false
+      },
+      {
+        "answer": "Bara på sommaren.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 54,
+    "question": "Vad ska du göra om du känner dig trött under körning?",
+    "answers": [
+      {
+        "answer": "Stanna och vila.",
+        "right": true
+      },
+      {
+        "answer": "Höja musiken och fortsätta.",
+        "right": false
+      },
+      {
+        "answer": "Köra snabbare.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 55,
+    "question": "Vad är viktigt när du kör med släp?",
+    "answers": [
+      {
+        "answer": "Längre bromssträcka och större svängradie.",
+        "right": true
+      },
+      {
+        "answer": "Kortare bromssträcka.",
+        "right": false
+      },
+      {
+        "answer": "Ingen skillnad.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 56,
+    "question": "Får du parkera närmare än 30 meter från en järnvägskorsning?",
+    "answers": [
+      {
+        "answer": "Ja alltid.",
+        "right": false
+      },
+      {
+        "answer": "Nej.",
+        "right": true
+      },
+      {
+        "answer": "Bara på natten.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 57,
+    "question": "Vad ska du göra vid punktering under körning?",
+    "answers": [
+      {
+        "answer": "Hålla ratten stadigt och bromsa försiktigt.",
+        "right": true
+      },
+      {
+        "answer": "Tvärbromsa direkt.",
+        "right": false
+      },
+      {
+        "answer": "Släppa ratten.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 58,
+    "question": "Varför är säkerhetsavstånd viktigt?",
+    "answers": [
+      {
+        "answer": "Du får tid att reagera och bromsa.",
+        "right": true
+      },
+      {
+        "answer": "Du sparar alltid bensin.",
+        "right": false
+      },
+      {
+        "answer": "Du kör snabbare.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 59,
+    "question": "Vad ska du tänka på vid körning i mörker?",
+    "answers": [
+      {
+        "answer": "Anpassa hastigheten efter sikten.",
+        "right": true
+      },
+      {
+        "answer": "Köra lika fort som på dagen.",
+        "right": false
+      },
+      {
+        "answer": "Ignorera trötthet.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 60,
+    "question": "Vad gör du om en person är skadad efter en olycka?",
+    "answers": [
+      {
+        "answer": "Hjälpa och ringa 112 vid behov.",
+        "right": true
+      },
+      {
+        "answer": "Lämna platsen.",
+        "right": false
+      },
+      {
+        "answer": "Vänta utan att göra något.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 61,
+    "question": "Du kör på en väg med hastighetsgräns 70 km/h. Det börjar snöa kraftigt. Vad ska du göra?",
+    "answers": [
+      {
+        "answer": "Fortsätta köra 70 km/h eftersom skylten visar det.(Продолжать ехать 70, потому что так показывает знак.)",
+        "right": false
+      },
+      {
+        "answer": "Anpassa hastigheten efter väglag och sikt.(Снизить скорость в зависимости от дороги и видимости.)",
+        "right": true
+      },
+      {
+        "answer": "Köra närmare bilen framför.(Ехать ближе к машине впереди.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": [
+        "Знак показывает максимальную скорость при хороших условиях. Водитель всегда обязан адаптировать скорость."
+      ]
+    },
+    "img": ""
+  },
+  {
+    "id": 62,
+    "question": "Du kör bakom en bil som bromsar ofta. Vad är bäst att göra?",
+    "answers": [
+      {
+        "answer": "Hålla större avstånd.(Увеличить дистанцию.)",
+        "right": true
+      },
+      {
+        "answer": "Köra mycket nära.(Подъехать ближе.)",
+        "right": false
+      },
+      {
+        "answer": "Blinka med helljus för att få bilen att köra fortare.(Мигать дальним светом.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 63,
+    "question": "Vad är sant om barn i bil?",
+    "answers": [
+      {
+        "answer": "Barn ska alltid använda lämplig skyddsutrustning.(Дети должны использовать подходящую защиту.)",
+        "right": true
+      },
+      {
+        "answer": "Barn behöver aldrig bilbälte.(Детям ремень не нужен.)",
+        "right": false
+      },
+      {
+        "answer": "Barn kan sitta var som helst utan regler.(Дети могут сидеть где угодно.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 64,
+    "question": "Du missar din avfart på motorvägen. Vad gör du?",
+    "answers": [
+      {
+        "answer": "Backa tillbaka.(Сдать назад.)",
+        "right": false
+      },
+      {
+        "answer": "Vända på vägen.(Развернуться.)",
+        "right": false
+      },
+      {
+        "answer": "Fortsätta till nästa avfart.(Ехать до следующего съезда.)",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["На автомагистрали запрещены задний ход и разворот."]
+    },
+    "img": ""
+  },
+  {
+    "id": 65,
+    "question": "Vad påverkar stoppsträckan?",
+    "answers": [
+      {
+        "answer": "Hastighet, reaktionstid och väglag.(Скорость, время реакции и состояние дороги.)",
+        "right": true
+      },
+      {
+        "answer": "Bilens färg.(Цвет автомобиля.)",
+        "right": false
+      },
+      {
+        "answer": "Musikvolymen.(Громкость музыки.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 66,
+    "question": "Du ser en person vid kanten av ett övergångsställe. Vad ska du göra?",
+    "answers": [
+      {
+        "answer": "Vara beredd att stanna.(Быть готовым остановиться.)",
+        "right": true
+      },
+      {
+        "answer": "Öka hastigheten.(Ускориться.)",
+        "right": false
+      },
+      {
+        "answer": "Tuta och köra först.(Посигналить и проехать первым.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 67,
+    "question": "Vilket är viktigast när du kör i mörker?",
+    "answers": [
+      {
+        "answer": "Anpassa hastigheten efter sikten.(Подстроить скорость под видимость.)",
+        "right": true
+      },
+      {
+        "answer": "Köra lika snabbt som på dagen.(Ехать так же быстро, как днём.)",
+        "right": false
+      },
+      {
+        "answer": "Använda helljus hela tiden.(Всегда использовать дальний свет.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 68,
+    "question": "Vad händer om du kör med för lågt lufttryck i däcken?",
+    "answers": [
+      {
+        "answer": "Ökad bränsleförbrukning och sämre köregenskaper.(Расход топлива увеличивается, управление хуже.)",
+        "right": true
+      },
+      {
+        "answer": "Bilen blir alltid säkrare.(Машина всегда становится безопаснее.)",
+        "right": false
+      },
+      {
+        "answer": "Bromssträckan blir alltid kortare.(Тормозной путь всегда уменьшается.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 69,
+    "question": "Du känner dig stressad och har bråttom. Vad är bäst?",
+    "answers": [
+      {
+        "answer": "Köra snabbare för att hinna.(Ехать быстрее.)",
+        "right": false
+      },
+      {
+        "answer": "Köra lugnt och säkert.(Ехать спокойно и безопасно.)",
+        "right": true
+      },
+      {
+        "answer": "Köra aggressivt.(Ехать агрессивно.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 70,
+    "question": "Vad är viktigast för säker körning?",
+    "answers": [
+      {
+        "answer": "Planering, uppmärksamhet och anpassad hastighet.(Планирование, внимание и правильная скорость.)",
+        "right": true
+      },
+      {
+        "answer": "Stark motor.(Мощный двигатель.)",
+        "right": false
+      },
+      {
+        "answer": "Snabb körning.(Быстрая езда.)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 71,
+    "question": "Du kommer till en korsning utan skyltar. En bil kommer från höger. Vem kör först?",
+    "answers": [
+      {
+        "answer": "Du.",
+        "right": false
+      },
+      {
+        "answer": "Bilen från höger.",
+        "right": true
+      },
+      {
+        "answer": "Den snabbaste bilen.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Если нет знаков, светофора или главной дороги — действует högerregeln."]
+    },
+    "img": ""
+  },
+  {
+    "id": 72,
+    "question": "Du kör på en huvudled. Måste du lämna företräde åt höger?",
+    "answers": [
+      {
+        "answer": "Ja alltid.",
+        "right": false
+      },
+      {
+        "answer": "Nej, du har företräde.",
+        "right": true
+      },
+      {
+        "answer": "Bara på kvällen.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Главная дорога отменяет правило правой руки."]
+    },
+    "img": ""
+  },
+  {
+    "id": 73,
+    "question": "När ska du använda höger blinkers i en rondell?",
+    "answers": [
+      {
+        "answer": "När du kör in.",
+        "right": false
+      },
+      {
+        "answer": "När du lämnar rondellen.",
+        "right": true
+      },
+      {
+        "answer": "Aldrig.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Въезд на круг — не всегда нужно показывать правый поворот. Выезд — всегда."]
+    },
+    "img": ""
+  },
+  {
+    "id": 74,
+    "question": "Vid STOP måste du alltid stanna?",
+    "answers": [
+      {
+        "answer": "Ja.",
+        "right": true
+      },
+      {
+        "answer": "Bara om andra bilar finns.",
+        "right": false
+      },
+      {
+        "answer": "Bara på natten.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Даже если дорога пустая — остановка обязательна."]
+    },
+    "img": ""
+  },
+  {
+    "id": 75,
+    "question": "Får du köra mot gult ljus?",
+    "answers": [
+      {
+        "answer": "Alltid.",
+        "right": false
+      },
+      {
+        "answer": "Om du inte kan stanna säkert.",
+        "right": true
+      },
+      {
+        "answer": "Aldrig.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 76,
+    "question": "Får du använda helljus när du kör bakom en bil?",
+    "answers": [
+      {
+        "answer": "Ja alltid.",
+        "right": false
+      },
+      {
+        "answer": "Nej om du kan blända föraren.",
+        "right": true
+      },
+      {
+        "answer": "Bara i stan.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Можно ослепить через зеркала."]
+    },
+    "img": ""
+  },
+  {
+    "id": 77,
+    "question": "Får du använda dimljus tillsammans med halvljus i vanlig sikt?",
+    "answers": [
+      {
+        "answer": "Ja alltid.",
+        "right": false
+      },
+      {
+        "answer": "Nej, normalt inte.",
+        "right": true
+      },
+      {
+        "answer": "Bara på motorväg.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Противотуманки — только при плохой видимости."]
+    },
+    "img": ""
+  },
+  {
+    "id": 78,
+    "question": "Är 70 km/h alltid tillåtet om skylten visar 70?",
+    "answers": [
+      {
+        "answer": "Ja.",
+        "right": false
+      },
+      {
+        "answer": "Nej, du måste anpassa hastigheten.",
+        "right": true
+      },
+      {
+        "answer": "Bara på sommaren.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": ["Погода, дорога и видимость важнее знака."]
+    },
+    "img": ""
+  },
+  {
+    "id": 79,
+    "question": "Om hastigheten fördubblas, vad händer med bromssträckan?",
+    "answers": [
+      {
+        "answer": "Den blir dubbelt så lång.",
+        "right": false
+      },
+      {
+        "answer": "Den blir ungefär fyra gånger längre.",
+        "right": true
+      },
+      {
+        "answer": "Ingen skillnad.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 80,
+    "question": "Vad är bäst om du börjar bli trött?",
+    "answers": [
+      {
+        "answer": "Öppna fönstret och fortsätta.",
+        "right": false
+      },
+      {
+        "answer": "Höja musiken.",
+        "right": false
+      },
+      {
+        "answer": "Stanna och vila.",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 81,
+    "question": "Vilken promillegräns gäller för rattfylleri?",
+    "answers": [
+      {
+        "answer": "0,2 promille.",
+        "right": true
+      },
+      {
+        "answer": "0,5 promille.",
+        "right": false
+      },
+      {
+        "answer": "1,0 promille.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 82,
+    "question": "En person står nära ett övergångsställe. Vad gör du?",
+    "answers": [
+      {
+        "answer": "Ökar farten.",
+        "right": false
+      },
+      {
+        "answer": "Är beredd att stanna.",
+        "right": true
+      },
+      {
+        "answer": "Kör först.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 83,
+    "question": "Får du köra om nära ett övergångsställe?",
+    "answers": [
+      {
+        "answer": "Ja alltid.",
+        "right": false
+      },
+      {
+        "answer": "Nej, det kan vara förbjudet.",
+        "right": true
+      },
+      {
+        "answer": "Bara på natten.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 84,
+    "question": "Får du använda mobilen när du kör?",
+    "answers": [
+      {
+        "answer": "Ja om det inte påverkar körningen negativt.",
+        "right": true
+      },
+      {
+        "answer": "Alltid.",
+        "right": false
+      },
+      {
+        "answer": "Aldrig.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 85,
+    "question": "Du missar en avfart på motorvägen. Vad gör du?",
+    "answers": [
+      {
+        "answer": "Backar.",
+        "right": false
+      },
+      {
+        "answer": "Vänder.",
+        "right": false
+      },
+      {
+        "answer": "Tar nästa avfart.",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 86,
+    "question": "När krävs vinterdäck vid vinterväglag?",
+    "answers": [
+      {
+        "answer": "1 december–31 mars.",
+        "right": true
+      },
+      {
+        "answer": "Hela året.",
+        "right": false
+      },
+      {
+        "answer": "Bara januari.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 87,
+    "question": "Varför ska du hålla säkerhetsavstånd?",
+    "answers": [
+      {
+        "answer": "För att hinna reagera och bromsa.",
+        "right": true
+      },
+      {
+        "answer": "För att spara plats.",
+        "right": false
+      },
+      {
+        "answer": "För att köra snabbare.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 88,
+    "question": "Vad gör du om du ser en älg nära vägen?",
+    "answers": [
+      {
+        "answer": "Gasar förbi.",
+        "right": false
+      },
+      {
+        "answer": "Sänker hastigheten och är beredd att stanna.",
+        "right": true
+      },
+      {
+        "answer": "Blinkar med helljus.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 89,
+    "question": "Du är först på plats vid en olycka. Vad gör du?",
+    "answers": [
+      {
+        "answer": "Kör vidare.",
+        "right": false
+      },
+      {
+        "answer": "Hjälper skadade och ringer 112 vid behov.",
+        "right": true
+      },
+      {
+        "answer": "Fotograferar.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 90,
+    "question": "Vem ansvarar alltid för att körningen är säker?",
+    "answers": [
+      {
+        "answer": "Bilen.",
+        "right": false
+      },
+      {
+        "answer": "Vägen.",
+        "right": false
+      },
+      {
+        "answer": "Föraren.",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": [
+        "Самая важная мысль шведской теории: föraren ansvarar alltid — водитель всегда отвечает за безопасность."
+      ]
+    },
+    "img": ""
+  },
+  {
+    "id": 91,
+    "question": "Vad är den normala högsta tillåtna hastigheten inom tättbebyggt område om inga andra hastighetsskyltar finns?",
+    "answers": [
+      {
+        "answer": "30 km/h",
+        "right": false
+      },
+      {
+        "answer": "50 km/h",
+        "right": true
+      },
+      {
+        "answer": "70 km/h",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 92,
+    "question": "Vad betyder den gula rombformade skylten?",
+    "answers": [
+      {
+        "answer": "Väjningsplikt (Уступите дорогу)",
+        "right": false
+      },
+      {
+        "answer": "Huvudled (Главная дорога)",
+        "right": true
+      },
+      {
+        "answer": "Motorväg (Автомагистраль)",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 93,
+    "question": "Får du köra i den högsta tillåtna hastigheten när det är dimma?",
+    "answers": [
+      {
+        "answer": "Ja, alltia.",
+        "right": false
+      },
+      {
+        "answer": "Nej, du måste anpassa hastigheten efter sikten.",
+        "right": true
+      },
+      {
+        "answer": "Ja, om vägen är tom.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 94,
+    "question": "Vad betyder en rund skylt med röd kant och siffran 70?",
+    "answers": [
+      {
+        "answer": "Högsta tillåtna hastighet är 70 km/h.",
+        "right": true
+      },
+      {
+        "answer": "Rekommenderad hastighet 70 km/h.",
+        "right": false
+      },
+      {
+        "answer": "Minsta hastighet 70 km/h.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 95,
+    "question": "Vad betyder skylten 'Gångfartsområde'?",
+    "answers": [
+      {
+        "answer": "Максимальная скорость 30 км/ч",
+        "right": false
+      },
+      {
+        "answer": "Двигаться нужно со скоростью пешеходов",
+        "right": true
+      },
+      {
+        "answer": "Максимальная скорость 50 км/ч",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 96,
+    "question": "Får fotgängare använda hela vägen i ett gångfartsområde?",
+    "answers": [
+      {
+        "answer": "Нет",
+        "right": false
+      },
+      {
+        "answer": "Да",
+        "right": true
+      },
+      {
+        "answer": "Только если нет машин",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 97,
+    "question": "Vem har företräde i ett gångfartsområde?",
+    "answers": [
+      {
+        "answer": "Автомобиль",
+        "right": false
+      },
+      {
+        "answer": "Велосипед",
+        "right": false
+      },
+      {
+        "answer": "Пешеход",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 98,
+    "question": "Får du parkera var som helst i ett gångfartsområde?",
+    "answers": [
+      {
+        "answer": "Да",
+        "right": false
+      },
+      {
+        "answer": "Нет, только на обозначенных местах",
+        "right": true
+      },
+      {
+        "answer": "Да, если не надолго",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  },
+  {
+    "id": 99,
+    "question": "Vad ar den normala hastigheten utanför tättbebyggt område om inga skyltar finns?",
+    "answers": [
+      {
+        "answer": "50 km/h",
+        "right": false
+      },
+      {
+        "answer": "70 km/h",
+        "right": true
+      },
+      {
+        "answer": "90 km/h",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [],
+      "rus": []
+    },
+    "img": ""
+  }
+]

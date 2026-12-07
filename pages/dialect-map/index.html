@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Диалектная карта Новосибирской области</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="header-text">
+          <h1>Слова, в которых<br />живет <span>Сибирь</span>.</h1>
+          <p>
+            Исследуйте местные слова Новосибирской области, узнавайте их значения и проверяйте себя
+            в играх.
+          </p>
+        </div>
+        <button class="rules-open-btn" id="openRulesBtn" type="button" title="Правила">?</button>
+      </header>
+
+      <div class="map-card">
+        <div class="map-overlay">
+          <strong>Интерактивная карта</strong>
+          <span id="mapHint"
+            >Нажмите на цветной район, чтобы открыть словарь.<br />Серые районы — слова ещё не
+            собраны.</span
+          >
+        </div>
+        <div id="map"></div>
+        <div
+          id="loading"
+          style="
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            z-index: 600;
+            background: rgba(248, 250, 252, 0.85);
+            font-weight: 600;
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+          "
+        >
+          🌐 Загружаем карту...
+        </div>
+      </div>
+
+      <button class="sidebar-reopen-btn" id="sidebarReopenBtn" type="button">
+        📖 <span>Открыть словарь</span>
+      </button>
+
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="map">Карта</button>
+            <button class="mode-btn" data-mode="guess-district">Район</button>
+            <button class="mode-btn" data-mode="guess-word">Слово</button>
+            <button class="mode-btn" data-mode="guess-meaning">Значение</button>
+          </div>
+          <button class="sidebar-close-btn" id="sidebarCloseBtn" type="button" title="Свернуть">
+            ✕
+          </button>
+        </div>
+        <div id="panelContent">
+          <div class="empty-state">
+            <div>
+              <div class="empty-state-icon">🗺️</div>
+              <h2>Выберите район</h2>
+              <p>Нажмите на цветную область карты,<br />чтобы открыть сводку слов.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="rules-overlay" id="rulesOverlay">
+      <div class="rules-modal" role="dialog" aria-modal="true">
+        <div class="rules-header">
+          <h2>Правила</h2>
+          <button class="rules-close" id="closeRulesBtn" type="button">✕</button>
+        </div>
+        <div class="rules-body">
+          <h3>О проекте</h3>
+          <p>
+            Это интерактивный словарь диалектов Новосибирской области. На карте выделены районы, для
+            которых собраны местные слова. Остальные районы затемнены для удобства навигации.
+          </p>
+          <h3>Как пользоваться картой</h3>
+          <p>
+            Нажмите на любой <b>цветной район</b> на карте, чтобы открыть панель со словами, их
+            значениями и примерами употребления.
+          </p>
+          <h3>Игры</h3>
+          <ul>
+            <li><b>Угадай район:</b> появляется слово, нужно выбрать, где так говорят.</li>
+            <li><b>Угадай слово:</b> дано значение, нужно выбрать правильное слово.</li>
+            <li><b>Раскрой значение:</b> дано слово, нужно выбрать его толкование.</li>
+          </ul>
+          <div class="rules-tip">
+            <b>Совет:</b> если вы только начали, сначала изучите слова на карте, а затем переходите
+            к играм.
+          </div>
+        </div>
+        <div class="rules-actions"><button id="rulesOkBtn" type="button">Понятно</button></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="data.js"></script>
+    <script src="districts.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

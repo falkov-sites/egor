@@ -1,0 +1,1285 @@
+[
+  {
+    "id": 1,
+    "question": "På vilka vägar är en varningstriangel obligatorisk att placera ut om du fått fel på fordonet och tvingas stanna vid vägkanten?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Hastigheten spelar ingen roll, varningstriangeln ska placeras ut på alla vägar",
+        "right": false
+      },
+      {
+        "answer": "Det är endast obligatoriskt på motorväg och motortrafikled",
+        "right": false
+      },
+      {
+        "answer": "På alla vägar där hastigheten är högre än 50 km/h",
+        "right": true
+      },
+      {
+        "answer": "Jag behöver inte placera ut en varningstriangel om varningsblinkers är på.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "På vägar där hastigheten är högre än 50 km/h, det vill säga från 60 km/h och uppåt måste varningstriangeln sättas ut",
+        "Sätt på varningsblinkers. Sätt ut varningstriangeln på ett avstånd av minst 100 meter, gärna längre, så att andra trafikanter varnas"
+      ],
+      "rus": [
+        "На дорогах, где скорость превышает 50 км/ч, т.е. от 60 км/ч и выше, должен отображаться знак аварийной остановки.",
+        "Включите аварийную световую сигнализацию. Разместите знак аварийной остановки на расстоянии не менее 100 метров, а лучше больше, чтобы предупредить других участников дорожного движения"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "question": "Du ska fortsätta rakt fram i korsningen och ser att trafiksignalen visar rött. Hur bör du göra?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Jag trycker in/ner kopplingen och rullar fram tills jag eventuellt behöver stanna före korsningen.",
+        "right": false
+      },
+      {
+        "answer": "Jag behåller hastigheten så länge jag kan och bromsar strax innan korsningen.",
+        "right": false
+      },
+      {
+        "answer": "Jag släpper gasen (motorbromsar) och försöker undvika att stanna i onödan.",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Försök hålla fordonet rullandes. Det blir enklare för dig att komma iväg när trafiksignalen slår om till grönt och samtidigt är det bra för miljön om du inte behöver stanna i onödan",
+        "Du ska alltid sträva efter att planera din körning på ett sådant sätt att du inte behöver stanna i onödan"
+      ],
+      "rus": [
+        "Старайтесь, чтобы автомобиль продолжал двигаться. Вам будет легче уйти, когда сигнал светофора станет зеленым, и в то же время это будет полезно для окружающей среды, если вам не придется останавливаться без необходимости",
+        "Вы всегда должны стремиться планировать свое вождение таким образом, чтобы вам не приходилось останавливаться без необходимости"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "question": "Hur påverkas din reaktionstid av att fordonets däck är slitna på insidan?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Reaktionstiden minskar.",
+        "right": false
+      },
+      {
+        "answer": "Reaktionstiden ökar med 50%.",
+        "right": false
+      },
+      {
+        "answer": "Reaktionstiden påverkas inte alls.",
+        "right": true
+      },
+      {
+        "answer": "Reaktionstiden ökar med 25 %",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Reaktionstiden har inget med slitna däck att göra utan det handlar istället om hur snabb du är på att reagera"
+      ],
+      "rus": [
+        "Время реакции не зависит от изношенных шин, а зависит от того, насколько быстро вы реагируете",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "question": "Hur länge gäller ett körkortstillstånd?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "1 år",
+        "right": false
+      },
+      {
+        "answer": "5 år",
+        "right": true
+      },
+      {
+        "answer": "2 år",
+        "right": false
+      },
+      {
+        "answer": "10 år",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Ett körkortstillstånd är giltigt i fem år. Giltighetstiden kan inte förlängas. Har körkortstillståndet gått ut och du fortfarande behöver det för att övningsköra eller avlägga prov måste du ansöka om ett nytt"
+      ],
+      "rus": [
+        "Разрешение на вождение действует в течение пяти лет. Срок действия не может быть продлен. Если срок действия водительских прав истек, но они все еще нужны вам для практики вождения или сдачи экзамена, вам необходимо подать заявление на получение новых",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "question": "Vad är det som styr hur länge en motorvärmare ska vara påslagen?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Storleken på motorn.",
+        "right": false
+      },
+      {
+        "answer": "Temperaturen utomhus.",
+        "right": true
+      },
+      {
+        "answer": "Luftfuktighet.",
+        "right": false
+      },
+      {
+        "answer": "Motorns glykolblandning.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": ["Den avgörande faktorn är temperaturen utomhus"],
+      "rus": ["Решающим фактором является температура на улице"]
+    }
+  },
+  {
+    "id": 6,
+    "question": "Vilket krav ställs på en privat handledare för att ni ska kunna övningsköra tillsammans?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Handledaren måste vara en anhörig.",
+        "right": false
+      },
+      {
+        "answer": "Handledaren måste ha haft körkort minst tre år tillbaka.",
+        "right": false
+      },
+      {
+        "answer": "Handledaren måste vara godkänd av Transportstyrelsen.",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Du har fyllt 24 år.",
+        "Din elev har ett giltigt körkortstillstånd.",
+        "Du och din elev har gått en introduktionsutbildning under de senaste fem åren, om övningskörningen gäller för personbil eller lätt lastbil.",
+        "Du har ett giltigt körkort från Sverige eller ett annat EES-land.",
+        "Du ska ha haft behörighet för det fordonsslag som ni ska ovningsköra med under sammanlagt minst fem av de senaste tio åren."
+      ],
+      "rus": [
+        "Тебе исполнилось 24",
+        "У вашего студента есть действующие водительские права",
+        "Вы и ваш ученик прошли вводный курс за последние пять лет, если практика вождения проводится на легковом автомобиле или легком грузовик",
+        "У вас есть действующие водительские права Швеции или другой страны ЕЭС",
+        "У вас должно быть разрешение на использование того типа транспортного средства, на котором вы будете ездить в общей сложности не менее пяти из последних десяти лет"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "question": "Är du skyldig att underlätta för en omkörning?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Ja, men bara om jag kör för sakta.",
+        "right": false
+      },
+      {
+        "answer": "Ja, jag är alltid skyldig att underlätta för en omkörning.",
+        "right": true
+      },
+      {
+        "answer": "Ja, men bara på landsvägar med hastighet av minst 70 km/h.",
+        "right": false
+      },
+      {
+        "answer": "Nej. jag är aldrig skyldig att underlätta för en omkörning.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Alla i trafiken har en skyldighet att underlätta en omkörning. Om du märker att någon vill köra om dig då ska du se till att underlätta detta genom att hålla till höger så gott det går samt inte öka farten."
+      ],
+      "rus": [
+        "Каждый участник дорожного движения обязан облегчить обгон. Если вы заметили, что кто-то хочет вас обогнать, постарайтесь облегчить это, держась как можно правее и не увеличивая скорость",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "question": "Vilket alternativ stämmer bäst in på hur människan kan påverkas av alkohol?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Man underskattar sin körförmåga.",
+        "right": false
+      },
+      {
+        "answer": "Omdömet förbättras.",
+        "right": false
+      },
+      {
+        "answer": "Förmågan att bedöma risker blir sämre.",
+        "right": true
+      },
+      {
+        "answer": "Periferiseendet förbättras.",
+        "right": false
+      },
+      {
+        "answer": "Tunnelseendet förbättras.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Alkohol gör kroppen avslappnad och stimulerar hjärnans belöningscentrum. Självförtroendet förstärks och det kan leda till att man tror man kan klara av vissa handlingar utan några konsekvenser.",
+        "Konsekvensen blir att förarens förmåga att bedöma risker försämras."
+      ],
+      "rus": [
+        "Алкоголь расслабляет тело и стимулирует центр вознаграждения мозга. Укрепляется уверенность в себе, и это может привести к убеждению, что можно справиться с определенными действиями без каких-либо последствий",
+        "Следствием этого является то, что способность водителя оценивать риски ухудшается"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "question": "Kan alkoholkonsumtion leda till trötthet hos en förare även efter att alkoholhalten i blodet har sjunkit till noll promille?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Ja, det finns alltid en ökad risk för trötthet på grund av eftereffekterna av alkohol.",
+        "right": true
+      },
+      {
+        "answer": "Ja, men ökad trötthet är bara en risk efter att ha druckit stora mängder alkohol.",
+        "right": false
+      },
+      {
+        "answer": "Ja, men ökad trötthet uppstår endast om föraren redan lider av sömnbrist.",
+        "right": false
+      },
+      {
+        "answer": "Nej, när alkoholen är ute ur kroppen finns det ingen kvarvarande risk för trötthet.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Även efter att alkoholhalten i blodet har sjunkit till noll kan kroppen fortfarande påverkas av alkoholkonsumtionen",
+        "Detta kan leda till trötthet, eftersom alkohol påverkar sömnkvaliteten och kan störa kroppens naturliga återhämtningsprocesser"
+      ],
+      "rus": [
+        "Даже после того, как уровень алкоголя в крови упал до нуля, употребление алкоголя все равно может повлиять на организм",
+        "Это может привести к усталости, поскольку алкоголь влияет на качество сна и может помешать естественным процессам восстановления организма"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "question": "Du närmar dig en järnvägskorsning. Vilken information ger vägmärkeskombinationen?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Järnvägskorsningen har bommar och att det är tre tredjedelar kvar i avstånd till korsningen.",
+        "right": true
+      },
+      {
+        "answer": "Parkeringsplatser i anslutning till kollektivtrafik.",
+        "right": false
+      },
+      {
+        "answer": "Järnvägskorsningen har bommar och det är cirka 100 meter kvar till korsningen.",
+        "right": false
+      },
+      {
+        "answer": "Järnvägskorsningen saknar bommar och det är cirka 100 meter kvar till korsningen.",
+        "right": false
+      },
+      {
+        "answer": "Järnvägskorsningen saknar bommar och det är två tredjedelar kvar i avstånd till korsningen.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "När du närmar dig en järnvägskorsning så finns det ibland skyltar som hjälper dig att avgöra ungefär hur långt avstånd det är kvar. Ju färre streck skylten visar, desto närmare järnvägskorsningen befinner du dig"
+      ],
+      "rus": [
+        "Когда вы приближаетесь к железнодорожному переезду, иногда появляются знаки, которые помогают примерно определить, какое расстояние осталось пройти. Чем меньше линий на знаке, тем ближе вы к железнодорожному переезду.",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "question": "Vad gäller om du vill parkera här?",
+    "img": "/public/img/other/dmv/img_11.jpg",
+    "answers": [
+      {
+        "answer": "Jag får parkera, men högst 2 timmar i följd måndag till fredag. Övrig tid fritt.",
+        "right": false
+      },
+      {
+        "answer": "Jag får parkera, men högst 2 timmar i följd måndag till fredag. Övrig tid parkeringsförbud.",
+        "right": false
+      },
+      {
+        "answer": "Jag får parkera, men högst 2 timmar i följd oavsett dag.",
+        "right": true
+      },
+      {
+        "answer": "Jag får inte parkera här eftersom det är en huvudled.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Parkeringsskylten anger att du får parkera här trots att det är huvudled, men högst 2 timmar i följd alla dagar i veckan."
+      ],
+      "rus": [
+        "Знак парковки гласит, что вы можете парковаться здесь, даже если это главная дорога, но максимум на 2 часа подряд каждый день недели",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "question": "Är du skyldig att underlätta för en omkörning?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Ja, jag är alltid skyldig att underlätta för en omkörning.",
+        "right": true
+      },
+      {
+        "answer": "Ja, men bara om jag kör för sakta.",
+        "right": false
+      },
+      {
+        "answer": "Ja, men bara på landsvägar med hastighet av minst 70 km/h.",
+        "right": false
+      },
+      {
+        "answer": "Nej, jag är aldrig skyldig att underlätta för en omkörning.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Alla i trafiken har en skyldighet att underlätta en omkörning. Om du märker att någon vill köra om dig då ska du se till att underlätta detta genom att hålla till höger så gott det går samt inte öka farten."
+      ],
+      "rus": [
+        "Каждый участник дорожного движения обязан облегчить обгон. Если вы заметили, что кто-то хочет вас обогнать, вам следует обязательно поспособствовать этому, держась как можно правее и не увеличивая скорость.",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "question": "Du har 1,4 promille alkohol i blodet och kör ett motordrivet fordon. Vilket alternativ stämmer bäst?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Det räknas varken som rattfylleri eller grovt rattfylleri.",
+        "right": false
+      },
+      {
+        "answer": "Det räknas som rattfylleri.",
+        "right": false
+      },
+      {
+        "answer": "Det räknas som grovt rattfylleri.",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Gränsen för rattfylleri går vid 0,2 promille alkohol i blodet",
+        "Gränsen för grovt rattfylleri går vid 1,0 promille alkohol i blodet."
+      ],
+      "rus": [
+        "2 промилле алкоголя в крови.",
+        "Предел сильного вождения в нетрезвом виде составляет 1,0 промилле алкоголя в крови."
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "question": "Vilken är den högsta tillåtna hastigheten med tillkopplat efterfordon?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "80 km/h.",
+        "right": false
+      },
+      {
+        "answer": "40 km/h.",
+        "right": false
+      },
+      {
+        "answer": "30 km/h.",
+        "right": true
+      },
+      {
+        "answer": "50 km/h.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Ett efterfordon är ett redskap eller annat som inte är en släpvagn eller ett terrängsläp men som är kopplat till en bil, en traktor, ett motorredskap eller terrängmotorfordon. Ett efterfordon är inte avsett för att frakta gods. Exempel på efterfordon:",
+        "tryckluftskompressor",
+        "skylift",
+        "kioskvagn."
+      ],
+      "rus": [
+        "Прицепное транспортное средство — орудие или иное устройство, не являющееся прицепом или прицепом-вездеходом, но прикрепленное к автомобилю, трактору, мотоорудию или мотовездеходу. Автомобиль вторичного рынка не предназначен для перевозки грузов. Примеры автомобилей послепродажного обслуживания:",
+        "компрессор сжатого воздуха, небесный лифт, киоск-тележка."
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "question": "Vad är anledningen till att du ska köra på så höga växlar som möjligt istället för låga när du kör ett fordon med manuell växellåda?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Katalysatorn blir effektivare.",
+        "right": false
+      },
+      {
+        "answer": "Bränsleförbrukningen blir lägre.",
+        "right": true
+      },
+      {
+        "answer": "Bilen hackar oftare när jag kör på låga växlar.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Hög växel menas högt nummer (6:an = hög, 1:an = låg). De låga växlarna gör bilen starkare och resulterar därmed i att mer bränsle förbrukas.",
+        "Du ska alltid anpassa växel efter situation och hastighet men försök att köra på så hög växel som möjligt för situationen. Märker du att bilen blir slö eller börjar hacka, då ska du såklart valja en lagre växel."
+      ],
+      "rus": [
+        "Высокая передача означает высокое число (6-я = высокая, 1-я = низкая). Низкие передачи делают автомобиль сильнее и, следовательно, приводят к большему расходу топлива.",
+        "Всегда следует адаптировать передачу в зависимости от ситуации и скорости, но постарайтесь включить как можно более высокую передачу в данной ситуации. Если вы заметили, что машина стала вялой или начала подтормаживать, то, конечно, следует выбрать пониженную передачу."
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "question": "Vad bör du göra direkt när du anländer först till en trafikolycka?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Överblicka situationen.",
+        "right": true
+      },
+      {
+        "answer": "Larma 112.",
+        "right": false
+      },
+      {
+        "answer": "Varna andra trafikanter.",
+        "right": false
+      },
+      {
+        "answer": "Hjälpa skadade personer.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Är du med om en trafikolycka är du skyldig att hjälpa till efter bästa förmåga. Börja med att överblicka olycksplatsen och prioritera vad som bör göras först."
+      ],
+      "rus": [
+        "Если вы попали в дорожно-транспортное происшествие, вы обязаны оказать посильную помощь. Начните с осмотра места происшествия и определения приоритетов того, что следует сделать в первую очередь."
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "question": "Är det tillåtet att parkera efter detta vägmärke?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Nej, det är inte tillåtet att parkera.",
+        "right": true
+      },
+      {
+        "answer": "Ja, men endast i 24 timmar.",
+        "right": false
+      },
+      {
+        "answer": "ja, var som helst förutsatt att jag inte hindrar annan trafik.",
+        "right": false
+      },
+      {
+        "answer": "Ja, men bara med särskilt tillstånd.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Trafikförordningen 8 kap. 1 § Bestämmelser för trafik på gågata, cykelgata och i gångfartsområde.",
+        " • Fordon får inte parkeras.",
+        " • Väjningsplikt mot gående.",
+        " • Maxhastighet är gångfart, det vill säga att du inte får köra fortare än gående.",
+        "Du har också väjningsplikt när du lämnar gångfartsområdet enligt utfartsregeln.",
+        "Observera att grundregeln säger parkeringsförbud.",
+        "Som på alla andra ställen gäller vägmärke före regel så om det finns vägmärke för parkering tillåten gäller givetvis den och då"
+      ],
+      "rus": [
+        "Правила дорожного движения гл. 8 § 1. Правила дорожного движения на пешеходных улицах, велосипедных улицах и в пешеходных зонах.",
+        "Транспортные средства нельзя парковать. Обязанность уступать дорогу пешеходам. Максимальная скорость — это скорость ходьбы, т. е. вам не разрешено ехать быстрее этой скорости.",
+        "Вы также обязаны уступить дорогу при выходе из пешеходной зоны. согласно правилу выхода. Обратите внимание, что основное правило гласит: парковка запрещена.",
+        "Как и во всех других местах, дорожный знак стоит перед правилом, поэтому, если это есть дорожный знак, разрешающий парковку, конечно, он действует тут же"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "question": "Vilken belysning får du använda under körning i dimma i dagsljus?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Dimljus tillsammans med halvljus.",
+        "right": false
+      },
+      {
+        "answer": "Dimljus tillsammans med helljus.",
+        "right": false
+      },
+      {
+        "answer": "Endast dimljus.",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "I dimma ska du använda halvljus eller dimljus, dock inte tillsammans. Dimbakljus kan blända bakomvarande förare, använd endast dimbakljus om sikten är kraftigt nedsatt."
+      ],
+      "rus": [
+        "В тумане необходимо включать ближний свет или противотуманные фары, но не вместе. Задние противотуманные фары могут ослепить водителей сзади, используйте задние противотуманные фары только в том случае, если видимость сильно ухудшена."
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "question": "Under vilken period är det tillåtet att använda dubbdäck?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Mellan 1 oktober och 15 april.",
+        "right": true
+      },
+      {
+        "answer": "Mellan 1 oktober och 31 mars.",
+        "right": false
+      },
+      {
+        "answer": "Mellan 1 oktober och 30 april.",
+        "right": false
+      },
+      {
+        "answer": "Mellan 1 december och 1 april.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Det är förbjudet att ha dubbade vinterdäck mellan 16 april - 30 september om det inte är eller förväntas vinterväglag. Det innebär alltså att det är tillåtet att använda dubbdäck under perioden 1 oktober - 15 april."
+      ],
+      "rus": [
+        "Запрещается иметь шипованную зимнюю резину в период с 16 апреля по 30 сентября при отсутствии или ожидаемых зимних дорожных условиях. Это значит, что в период 1 разрешено использование шипованных шин. Октябрь – 15 апреля."
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "question": "Du ska köra hem en släkting som bor där detta vägmärke är uppsatt. Får du fortsätta in på gatan?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Ja, men bara i gångfart.",
+        "right": true
+      },
+      {
+        "answer": "Nej, bara taxi och färdtjänst får köra in på gatan.",
+        "right": false
+      },
+      {
+        "answer": "Nej, förbud mot motordrivna fordon gäller på gatan.",
+        "right": false
+      },
+      {
+        "answer": "Ja, men i högst 30 km/h.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 21,
+    "question": "På vilka sätt kan du som förare aktivt bidra till ökad trafiksäkerhet?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Genom att anpassa min hastighet efter rådande trafik-, sikt-, och vägförhållanden.",
+        "right": false
+      },
+      {
+        "answer": "Genom att välja en bil utrustad med moderna säkerhetssystem som ABS-bromsar.",
+        "right": false
+      },
+      {
+        "answer": "Alla alternativen bidrar till ökad trafiksäkerhet.",
+        "right": true
+      },
+      {
+        "answer": "Genom att vilja lära mig om risker i trafiken och hur jag undviker dem.",
+        "right": false
+      },
+      {
+        "answer": "Genom att alltid använda bilbälte under körning.",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 22,
+    "question": "Du ligger i rätt körfält för att svänga vänster, behöver du blinka till vänster?",
+    "img": "",
+    "answers": [
+      {
+        "answer": "Nej, jag behöver inte blinka eftersom jag endast får svänga vänster från mitt körfält",
+        "right": false
+      },
+      {
+        "answer": "Ja, för ott underlötta för ondra trafikanter",
+        "right": true
+      }
+    ],
+    "explanation": {
+      "swe": [
+        "Fordonsförare är alltid skyldiga att ge tecken vid sväng, start från vägkant, körfältsbyte med mera, för att visa andra trafikanter vad man tänker göra"
+      ],
+      "rus": [
+        "Водители обязаны всегда подавать сигналы при повороте, съезде на обочину, перестроении и т. д., чтобы показать другим участникам дорожного движения, что они намереваются сделать",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 24,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 25,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 26,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 27,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 28,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 29,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 30,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 31,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 32,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 33,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 34,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 35,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 36,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 37,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 38,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 39,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 40,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  },
+  {
+    "id": 41,
+    "question": "",
+    "img": "",
+    "answers": [
+      {
+        "answer": "",
+        "right": true
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      },
+      {
+        "answer": "",
+        "right": false
+      }
+    ],
+    "explanation": {
+      "swe": [""],
+      "rus": ["", ""]
+    }
+  }
+]

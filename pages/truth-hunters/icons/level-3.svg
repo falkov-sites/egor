@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#2de2c5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Data analysis studio">
+  <path d="M3 21h18" stroke="#38bdf8"/>
+  <path d="M6 21v-7M11 21V8M16 21v-10M21 21V4"/>
+  <circle cx="21" cy="4" r="1.1" fill="#38bdf8" stroke="none"/>
+  <path d="M3 3v18" opacity=".5"/>
+</svg>

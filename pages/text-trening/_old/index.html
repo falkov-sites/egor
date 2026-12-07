@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Игра-тренажёр: определи верные характеристики текста и перетащи их в зону ответов."
+    />
+    <title>Тренажёр: верные характеристики текста</title>
+    <link rel="icon" href="./favicon.png" type="image/png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./data.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <!-- ===================== ШАПКА ===================== -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📚</span>
+        <span class="brand-text">Тренажёр по тексту</span>
+      </div>
+
+      <div class="topbar-progress">
+        <div
+          class="progress-track"
+          id="progressTrack"
+          role="progressbar"
+          aria-label="Прогресс"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-counter" id="progressCounter">0 / 0</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="shareBtn" type="button" title="Отправить другу">
+          <span aria-hidden="true">📤</span>
+          <span class="visually-hidden">Отправить другу</span>
+        </button>
+
+        <button
+          class="icon-btn icon-btn--profile"
+          id="profileBtn"
+          type="button"
+          title="Профиль игрока"
+        >
+          <span class="profile-btn-emoji" id="profileBtnEmoji" aria-hidden="true">👤</span>
+          <span class="visually-hidden">Профиль игрока</span>
+        </button>
+
+        <button class="icon-btn" id="rulesBtn" type="button" title="Правила игры">
+          <span aria-hidden="true">❓</span>
+          <span class="visually-hidden">Правила игры</span>
+        </button>
+        <button class="icon-btn" id="theoryBtn" type="button" title="Теория">
+          <span aria-hidden="true">📖</span>
+          <span class="visually-hidden">Теория</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" title="Сменить тему">
+          <span aria-hidden="true" id="themeIcon">🌙</span>
+          <span class="visually-hidden">Сменить тему</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== ВЫБОР ЗАДАНИЯ ===================== -->
+    <nav class="level-nav" aria-label="Выбор задания">
+      <div class="level-nav-top">
+        <div class="grade-row" id="gradeRow" role="group" aria-label="Класс"></div>
+        <button class="print-btn" id="printReportBtn" type="button" hidden>
+          <span class="print-btn-icon" aria-hidden="true">🖨</span>
+          <span class="print-btn-text">Распечатать результат</span>
+        </button>
+      </div>
+      <div class="task-row-wrap">
+        <span class="task-row-label" id="taskHint">
+          Выберите класс, чтобы увидеть задания
+        </span>
+        <div class="task-row" id="taskRow" role="group" aria-label="Задания" hidden></div>
+      </div>
+    </nav>
+
+    <!-- ===================== ИГРОВОЕ ПОЛЕ ===================== -->
+    <main class="board">
+      <section class="panel panel-text" aria-label="Текст задания">
+        <div class="level-head">
+          <span class="level-badge" id="levelBadge">—</span>
+          <h1 class="level-title" id="levelTitle">Загрузка…</h1>
+        </div>
+
+        <article
+          class="text-card"
+          id="textCard"
+          tabindex="0"
+          aria-label="Текст для чтения"
+        ></article>
+
+        <div class="character">
+          <div class="character-figure has-emoji">
+            <img class="character-img" id="charImg" alt="" />
+            <span class="character-emoji" id="charEmoji" aria-hidden="true">🙂</span>
+          </div>
+          <div class="bubble">
+            <span class="bubble-name" id="charName">Помощник</span>
+            <p class="bubble-text" id="charSpeech">Прочитай текст и найди верные утверждения.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-task" aria-label="Задание">
+        <h2 class="task-title">Укажи верные характеристики текста</h2>
+        <p class="task-note">
+          Перетащи верные утверждения в зону «Мои ответы». Верных утверждений
+          может быть от двух до четырёх.
+        </p>
+
+        <div class="dropzone dropzone-source" id="sourceZone" data-zone="source">
+          <div class="zone-head">
+            <span class="zone-title">📋 Утверждения</span>
+            <span class="zone-counter" id="sourceCount">0</span>
+          </div>
+          <div class="zone-cards" id="sourceCards"></div>
+          <p class="zone-empty" id="sourceEmpty">
+            Все утверждения перенесены. Перетащи карточку сюда, чтобы вернуть её.
+          </p>
+        </div>
+
+        <div class="dropzone dropzone-target" id="targetZone" data-zone="target">
+          <div class="zone-head">
+            <span class="zone-title">🎯 Мои ответы</span>
+            <span class="zone-counter" id="targetCount">0</span>
+          </div>
+          <div class="zone-cards" id="targetCards"></div>
+          <p class="zone-empty" id="targetEmpty">
+            Перетащи сюда верные утверждения…
+          </p>
+        </div>
+
+        <div class="feedback" id="feedback" hidden></div>
+
+        <div class="actions">
+          <button class="btn btn-ghost" id="resetBtn" type="button">🔄 Заново</button>
+          <button class="btn btn-primary" id="checkBtn" type="button" disabled>✅ Проверить</button>
+          <button class="btn btn-warn" id="whyBtn" type="button" hidden>🤔 Почему?</button>
+          <button class="btn btn-success" id="nextBtn" type="button" hidden>➡️ Далее</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== ПРАВИЛА (официально-деловой стиль) ===================== -->
+    <div class="modal-overlay" id="rulesModal" hidden>
+      <div class="modal modal-rules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+        <button class="modal-close" type="button" data-close="rulesModal" aria-label="Закрыть">✕</button>
+
+        <h2 class="modal-title" id="rulesTitle">📋 Правила игры</h2>
+        <p class="rules-doc">Игра-тренажёр «Задание 3 ЕГЭ». Утверждённый порядок работы.</p>
+
+        <section class="rules-section">
+          <h3 class="rules-h3">1. Общие положения</h3>
+          <ol class="rules-list">
+            <li>Настоящие правила определяют порядок прохождения игры-тренажёра по русскому языку «Задание 3 ЕГЭ».</li>
+            <li>Игра предназначена для обучающихся 4–5, 7–8 и 10–11 классов.</li>
+            <li>Цель игры — формирование навыка определения верных характеристик текста.</li>
+          </ol>
+        </section>
+
+        <section class="rules-section">
+          <h3 class="rules-h3">2. Профиль игрока</h3>
+          <ol class="rules-list">
+            <li>Перед началом работы игроку предлагается оформить профиль.</li>
+            <li>В профиле указываются: <b>аватар</b> (emoji на выбор), <b>цвет фона</b>, <b>имя</b> и <b>возраст</b>.</li>
+            <li>Возраст указывается по желанию и не влияет на доступ к уровням.</li>
+            <li>Профиль сохраняется в браузере и не требует регистрации.</li>
+            <li>Изменить данные профиля можно в любой момент — по кнопке с аватаром в правом верхнем углу.</li>
+            <li>Прогресс прохождения также сохраняется и восстанавливается при следующем входе.</li>
+          </ol>
+        </section>
+
+        <section class="rules-section">
+          <h3 class="rules-h3">3. Порядок выполнения задания</h3>
+          <ol class="rules-list">
+            <li>Выберите класс: «4–5 классы», «7–8 классы» или «10–11 классы».</li>
+            <li>Выберите задание в открывшемся списке.</li>
+            <li>Прочитайте текст в левой колонке.</li>
+            <li>Ознакомьтесь с пятью предложенными утверждениями.</li>
+            <li>Перенесите верные утверждения из зоны «Утверждения» в зону «Мои ответы». Карточку можно вернуть обратно.</li>
+            <li>Нажмите кнопку «Проверить».</li>
+          </ol>
+        </section>
+
+        <section class="rules-section">
+          <h3 class="rules-h3">4. Количество верных утверждений</h3>
+          <ol class="rules-list">
+            <li>В каждом задании представлено <b>ровно 5 утверждений</b>.</li>
+            <li>Количество верных утверждений — <b>от 2 до 4</b>.</li>
+            <li>Оставшиеся 1–3 утверждения являются неверными и содержат типичные ошибки: не тот стиль, не тот тип речи, приписывание тексту отсутствующих средств.</li>
+          </ol>
+        </section>
+
+        <section class="rules-section">
+          <h3 class="rules-h3">5. Оценка результата</h3>
+          <ol class="rules-list">
+            <li>Уровень считается пройденным, если найдены <b>все</b> верные утверждения и <b>не выбрано ни одного</b> лишнего.</li>
+            <li>Пройденный уровень отмечается в списке заданий зелёным цветом со знаком «✓».</li>
+            <li>При ошибке уровень помечается красным; его можно пройти повторно.</li>
+            <li>По завершении уровня доступны кнопки «Почему?» (объяснение к каждому утверждению) и «Далее».</li>
+          </ol>
+        </section>
+
+        <section class="rules-section">
+          <h3 class="rules-h3">6. Дополнительные возможности</h3>
+          <ol class="rules-list">
+            <li><b>Отправить другу.</b> По кнопке 📤 формируется ссылка на текущий уровень. Получатель открывает её и проходит тот же текст.</li>
+            <li><b>Сертификат.</b> При полном прохождении всех уровней одного класса становится доступна кнопка «Распечатать результат». Документ формируется с использованием данных профиля.</li>
+            <li><b>Шпаргалка.</b> По кнопке 📖 открывается справочник по стилям и типам речи.</li>
+            <li><b>Тема оформления.</b> По кнопке 🌙 выполняется переключение светлой и тёмной темы.</li>
+          </ol>
+        </section>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-lg" id="startBtn" type="button">Приступить к работе</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== ТЕОРИЯ ===================== -->
+    <div class="modal-overlay" id="theoryModal" hidden>
+      <div class="modal modal-theory" role="dialog" aria-modal="true" aria-labelledby="theoryTitle">
+        <header class="theory-head">
+          <h2 class="modal-title" id="theoryTitle">📖 Теория: стили и типы речи</h2>
+          <button class="modal-close" type="button" data-close="theoryModal" aria-label="Закрыть">✕</button>
+        </header>
+
+        <div class="theory-body">
+          <nav class="theory-toc" id="theoryToc" aria-label="Содержание"></nav>
+
+          <div class="theory-content" id="theoryContent">
+
+            <!-- 1. Что такое стиль речи -->
+            <section class="theory-section" id="theory-what-style" data-title="Что такое стиль речи">
+              <h3>Что такое стиль речи</h3>
+              <p>
+                <strong>Стиль речи</strong> — это совокупность языковых средств
+                (слов, выражений, синтаксических конструкций), которые выбирает
+                автор в зависимости от <strong>цели общения</strong>,
+                <strong>ситуации</strong> и <strong>адресата</strong>.
+              </p>
+              <p class="callout">
+                Стиль отвечает на вопрос: <strong>«ЗАЧЕМ и КОМУ я это говорю?»</strong>
+              </p>
+              <p>
+                <strong>Тип речи</strong> — это способ изложения: автор рассказывает
+                о событиях, описывает предмет или рассуждает. Тип речи отвечает на
+                вопрос: <strong>«ЧТО именно изображается?»</strong>
+              </p>
+              <p class="callout">
+                Стиль и тип речи — разные вещи. Один и тот же текст может быть,
+                например, <b>научным по стилю</b> и <b>рассуждением по типу речи</b>.
+              </p>
+            </section>
+
+            <!-- 2. Пять стилей речи -->
+            <section class="theory-section" id="theory-styles" data-title="Пять стилей речи">
+              <h3>Пять стилей речи</h3>
+
+              <article class="theory-card a-science">
+                <h4>🔬 Научный стиль</h4>
+                <p class="theory-meta"><b>Цель:</b> сообщить точную информацию, объяснить закономерность.</p>
+                <p class="theory-sub">Типичные приметы:</p>
+                <ul class="theory-list">
+                  <li>термины: <em>кислород, атмосфера, температура</em>;</li>
+                  <li>глаголы настоящего времени: <em>замерзает, входит, расширяется</em>;</li>
+                  <li>вводные слова: <em>итак, следовательно, таким образом</em>;</li>
+                  <li>отглагольные существительные: <em>движение, взаимодействие</em>.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Вода при температуре 0 °C замерзает и превращается в лёд.»
+                </blockquote>
+                <blockquote class="theory-example">
+                  «Кислород — газ без цвета и запаха, входящий в состав атмосферы Земли.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-art">
+                <h4>🎨 Художественный стиль</h4>
+                <p class="theory-meta"><b>Цель:</b> создать образ, вызвать эмоции, передать чувства.</p>
+                <p class="theory-sub">Типичные приметы:</p>
+                <ul class="theory-list">
+                  <li>эпитеты: <em>тихий зимний рассвет, ласковый ветер</em>;</li>
+                  <li>олицетворение: <em>ветер гладил, сосны шептали</em>;</li>
+                  <li>метафоры, сравнения;</li>
+                  <li>разнообразие синтаксиса, эмоциональность.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Был тихий зимний рассвет; в огромном поле стоял лёгкий туман.»
+                </blockquote>
+                <blockquote class="theory-example">
+                  «Ветер ласково гладил верхушки сосен, и они тихо шептали о чём-то своём.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-media">
+                <h4>📰 Публицистический стиль</h4>
+                <p class="theory-meta"><b>Цель:</b> воздействовать на читателя, призвать к действию, убедить.</p>
+                <p class="theory-sub">Типичные приметы:</p>
+                <ul class="theory-list">
+                  <li>обращения и призывы: <em>дорогие друзья, присоединяйтесь</em>;</li>
+                  <li>риторические вопросы: <em>почему важно читать книги?</em>;</li>
+                  <li>оценочные слова: <em>важно, лучше, удивительный</em>;</li>
+                  <li>сочетание фактов и эмоций.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Дорогие друзья! Присоединяйтесь к акции „Чистый лес“ — вместе мы сделаем наш город лучше!»
+                </blockquote>
+                <blockquote class="theory-example">
+                  «Почему важно читать книги? Ответ прост: чтение расширяет кругозор и развивает мышление.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-official">
+                <h4>📋 Официально-деловой стиль</h4>
+                <p class="theory-meta"><b>Цель:</b> дать инструкцию, установить норму, оформить документ.</p>
+                <p class="theory-sub">Типичные приметы:</p>
+                <ul class="theory-list">
+                  <li>клише: <em>согласно приказу, в соответствии с, настоящая инструкция</em>;</li>
+                  <li>канцеляризмы: <em>надлежит, осуществить, устанавливает порядок</em>;</li>
+                  <li>отглагольные существительные: <em>оформление, заявление, обеспечение</em>.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Согласно приказу директора, занятия переносятся на 10 сентября.»
+                </blockquote>
+                <blockquote class="theory-example">
+                  «Настоящая инструкция устанавливает порядок оформления заявления на отпуск.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-talk">
+                <h4>💬 Разговорный стиль</h4>
+                <p class="theory-meta"><b>Цель:</b> общение в неофициальной, бытовой обстановке.</p>
+                <p class="theory-sub">Типичные приметы:</p>
+                <ul class="theory-list">
+                  <li>разговорные слова: <em>слушай, пошли, чайку, мусорить</em>;</li>
+                  <li>уменьшительно-ласкательные суффиксы: <em>печенька, чайку, лапки</em>;</li>
+                  <li>неполные предложения, частицы: <em>ну, а то</em>;</li>
+                  <li>эмоциональность, непосредственность.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Слушай, а ты вчера на тренировку ходил? А то я тебя не видел.»
+                </blockquote>
+                <blockquote class="theory-example">
+                  «Ну что, пошли чайку попьём? У меня и печенька есть!»
+                </blockquote>
+                <p class="callout">
+                  Разговорный стиль — не «плохой». Это полноценный стиль со своими
+                  задачами и жанрами: <em>беседа, записка, SMS, дружеское письмо</em>.
+                </p>
+              </article>
+            </section>
+
+            <!-- 3. Три типа речи -->
+            <section class="theory-section" id="theory-types" data-title="Три типа речи">
+              <h3>Три типа речи</h3>
+
+              <article class="theory-card a-narr">
+                <h4>📖 Повествование</h4>
+                <p class="theory-meta"><b>Вопрос:</b> что произошло? <b>Что изображается:</b> события.</p>
+                <ul class="theory-list">
+                  <li>много глаголов действия: <em>вышел, увидел, взял</em>;</li>
+                  <li>смена событий, прошедшее время.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Утром я вышел из дома, увидел на дороге котёнка и осторожно взял его на руки.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-desc">
+                <h4>🖼️ Описание</h4>
+                <p class="theory-meta"><b>Вопрос:</b> какой предмет? <b>Что изображается:</b> признаки предмета.</p>
+                <ul class="theory-list">
+                  <li>много прилагательных: <em>светлое, прозрачное, высокие</em>;</li>
+                  <li>перечисление деталей, настоящее/прошедшее время.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Небо было светлое, почти прозрачное; на дальнем краю поля белел туман, и тихо стояли высокие сосны.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-reason">
+                <h4>🤔 Рассуждение</h4>
+                <p class="theory-meta"><b>Вопрос:</b> почему? зачем? <b>Что изображается:</b> мысли, доводы.</p>
+                <ul class="theory-list">
+                  <li>структура: тезис → аргументы → вывод;</li>
+                  <li>вводные слова: <em>во-первых, во-вторых, следовательно</em>.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Чтение полезно. Во-первых, оно расширяет словарный запас. Во-вторых, учит думать. Следовательно, книги стоит читать каждому.»
+                </blockquote>
+              </article>
+
+              <h4 class="theory-subhead">Стиль vs тип речи: в чём разница</h4>
+              <table class="theory-table">
+                <thead>
+                  <tr>
+                    <th>Вопрос</th>
+                    <th>Стиль речи</th>
+                    <th>Тип речи</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>На что отвечает?</td>
+                    <td><b>Зачем и кому</b> говорим?</td>
+                    <td><b>Что</b> изображаем: событие, предмет или мысль?</td>
+                  </tr>
+                  <tr>
+                    <td>Пример ответа</td>
+                    <td>«Научный стиль, потому что есть термины»</td>
+                    <td>«Повествование, потому что много глаголов действия»</td>
+                  </tr>
+                  <tr>
+                    <td>Можно ли совмещать?</td>
+                    <td colspan="2">
+                      Да! Текст может быть <b>научным по стилю</b> и
+                      <b>рассуждением по типу речи</b> одновременно.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- 4. Алгоритм выполнения задания 3 -->
+            <section class="theory-section" id="theory-algorithm" data-title="Алгоритм выполнения задания 3">
+              <h3>Алгоритм выполнения задания 3</h3>
+              <ol class="theory-steps">
+                <li>Прочитайте текст целиком, не отвлекаясь на утверждения.</li>
+                <li>Определите <b>стиль</b>: задайте вопрос «Зачем и кому говорится?».</li>
+                <li>Определите <b>тип речи</b>: «Что изображается — событие, предмет или мысль?».</li>
+                <li>Прочитайте утверждения и отметьте те, что совпадают с вашим анализом.</li>
+                <li>Проверьте «лишние»: часто в них подменён стиль, тип речи или приписано отсутствующее средство.</li>
+                <li>Перенесите верные утверждения в зону «Мои ответы» и нажмите «Проверить».</li>
+              </ol>
+              <p class="callout">
+                <b>Помните:</b> верных утверждений всегда <b>от 2 до 4</b> из 5.
+                Если вы выбрали все пять — где-то ошибка.
+              </p>
+            </section>
+
+            <!-- 5. Частые ошибки -->
+            <section class="theory-section" id="theory-mistakes" data-title="Частые ошибки">
+              <h3>Частые ошибки</h3>
+
+              <article class="theory-error">
+                <h4>Путать стиль и тип речи</h4>
+                <p><span class="mark-wrong">Неверно:</span> «Текст написан в стиле рассуждения».</p>
+                <p><span class="mark-right">Верно:</span> «Текст написан в научном стиле, тип речи — рассуждение».</p>
+              </article>
+
+              <article class="theory-error">
+                <h4>Определять тип речи только по глаголам</h4>
+                <p><span class="mark-wrong">Неверно:</span> «В тексте много глаголов — значит, это повествование».</p>
+                <p><span class="mark-right">Верно:</span> глаголы бывают и в описании (<em>стоит, белеет</em>). Смотрим на <b>цель</b>: что происходит или какой предмет.</p>
+              </article>
+
+              <article class="theory-error">
+                <h4>Считать, что разговорный стиль — «плохой»</h4>
+                <p>Это полноценный стиль со своими задачами и жанрами: <em>беседа, записка, SMS, дружеское письмо</em>.</p>
+              </article>
+
+              <article class="theory-error">
+                <h4>Приписывать тексту отсутствующие средства</h4>
+                <p><span class="mark-wrong">Неверно:</span> «В тексте есть метафоры» — а их нет.</p>
+                <p><span class="mark-right">Верно:</span> сначала находим средство <b>в тексте</b>, потом называем его.</p>
+              </article>
+
+              <article class="theory-error">
+                <h4>Игнорировать цель общения</h4>
+                <p>Стиль определяется не «красивостью» слов, а задачей: сообщить, изобразить, призвать, проинструктировать или просто поговорить.</p>
+              </article>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== ПРОФИЛЬ ===================== -->
+    <div class="modal-overlay" id="profileModal" hidden>
+      <div class="modal modal-profile" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+        <button class="modal-close" type="button" data-close="profileModal" aria-label="Закрыть">✕</button>
+
+        <h2 class="modal-title" id="profileTitle">👋 Привет! Давай оформим твою страничку</h2>
+        <p class="profile-note">Выбери аватар, цвет, введи имя — и начнём!</p>
+
+        <div class="profile-preview">
+          <div class="profile-avatar" id="profileAvatarBig">
+            <span id="profileAvatarEmoji">🐰</span>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Аватар</div>
+          <div class="emoji-grid" id="emojiGrid">
+            <button type="button" data-emoji="🐰">🐰</button>
+            <button type="button" data-emoji="🐻">🐻</button>
+            <button type="button" data-emoji="🦊">🦊</button>
+            <button type="button" data-emoji="🦉">🦉</button>
+            <button type="button" data-emoji="🐿️">🐿️</button>
+            <button type="button" data-emoji="🐱">🐱</button>
+            <button type="button" data-emoji="🐼">🐼</button>
+            <button type="button" data-emoji="🐧">🐧</button>
+            <button type="button" data-emoji="🦁">🦁</button>
+            <button type="button" data-emoji="🐯">🐯</button>
+            <button type="button" data-emoji="🐸">🐸</button>
+            <button type="button" data-emoji="🐨">🐨</button>
+            <button type="button" data-emoji="🐷">🐷</button>
+            <button type="button" data-emoji="🐮">🐮</button>
+            <button type="button" data-emoji="🐵">🐵</button>
+            <button type="button" data-emoji="🦄">🦄</button>
+            <button type="button" data-emoji="🐲">🐲</button>
+            <button type="button" data-emoji="🐢">🐢</button>
+            <button type="button" data-emoji="🐙">🐙</button>
+            <button type="button" data-emoji="🦋">🦋</button>
+            <button type="button" data-emoji="🌟">🌟</button>
+            <button type="button" data-emoji="⭐">⭐</button>
+            <button type="button" data-emoji="🌈">🌈</button>
+            <button type="button" data-emoji="🍀">🍀</button>
+            <button type="button" data-emoji="🎈">🎈</button>
+            <button type="button" data-emoji="🎨">🎨</button>
+            <button type="button" data-emoji="🎧">🎧</button>
+            <button type="button" data-emoji="📚">📚</button>
+            <button type="button" data-emoji="🚀">🚀</button>
+            <button type="button" data-emoji="⚽">⚽</button>
+            <button type="button" data-emoji="🎯">🎯</button>
+            <button type="button" data-emoji="🔥">🔥</button>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Цвет фона</div>
+          <div class="color-grid" id="colorGrid">
+            <button type="button" data-color="#6d28d9" style="background:#6d28d9" aria-label="Фиолетовый"></button>
+            <button type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Синий"></button>
+            <button type="button" data-color="#16a34a" style="background:#16a34a" aria-label="Зелёный"></button>
+            <button type="button" data-color="#eab308" style="background:#eab308" aria-label="Жёлтый"></button>
+            <button type="button" data-color="#ea580c" style="background:#ea580c" aria-label="Оранжевый"></button>
+            <button type="button" data-color="#dc2626" style="background:#dc2626" aria-label="Красный"></button>
+            <button type="button" data-color="#0f172a" style="background:#0f172a" aria-label="Тёмный"></button>
+            <button type="button" data-color="#0ea5e9" style="background:#0ea5e9" aria-label="Голубой"></button>
+          </div>
+        </div>
+
+        <div class="profile-row">
+          <div class="profile-field">
+            <label class="profile-label" for="profileName">Как тебя зовут?</label>
+            <input
+              class="profile-input"
+              id="profileName"
+              type="text"
+              maxlength="20"
+              placeholder="Введи имя"
+              autocomplete="off"
+            />
+          </div>
+          <div class="profile-field">
+            <label class="profile-label" for="profileAge">Сколько лет?</label>
+            <select class="profile-input" id="profileAge">
+              <option value="">Не указывать</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="17">17</option>
+              <option value="18">18</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-lg" id="profileSave" type="button">🚀 Начать игру</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== ОТПРАВИТЬ ДРУГУ ===================== -->
+    <div class="modal-overlay" id="shareModal" hidden>
+      <div class="modal modal-share" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+        <button class="modal-close" type="button" data-close="shareModal" aria-label="Закрыть">✕</button>
+
+        <h2 class="modal-title" id="shareTitle">📤 Отправить другу</h2>
+        <p class="share-note" id="shareMessage">
+          Брось вызов другу: пусть пройдёт тот же уровень.
+        </p>
+
+        <div class="share-link-box">
+          <input class="share-link" id="shareLink" type="text" readonly value="" />
+        </div>
+
+        <div class="share-actions">
+          <button class="btn btn-primary" id="shareCopyBtn" type="button">📋 Скопировать ссылку</button>
+          <button class="btn btn-ghost" type="button" data-close="shareModal">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== ЭКРАН ОКОНЧАНИЯ ===================== -->
+    <div class="modal-overlay" id="endModal" hidden>
+      <div class="modal modal-center" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+        <div class="end-emoji" aria-hidden="true">🏆</div>
+        <h2 class="modal-title" id="endTitle">Игра пройдена!</h2>
+        <p class="end-score" id="endScore">Твой результат: 0 / 0</p>
+        <p class="end-detail" id="endDetail"></p>
+        <div class="modal-actions">
+          <button class="btn btn-success btn-lg" id="playAgainBtn" type="button">🔁 Играть снова</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Скрытый контейнер для печати сертификата -->
+    <div id="printArea" aria-hidden="true"></div>
+
+    <!-- Тост -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

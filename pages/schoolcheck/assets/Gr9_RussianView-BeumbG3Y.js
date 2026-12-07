@@ -1,0 +1,1 @@
+import{_ as e}from"./index-BUN8QiPu.js";import{o as s,c as o}from"./vendor-BZ_Hdry-.js";const t={},r={class:"m-2 rounded-md border-2 border-sky-600 bg-sky-200 p-2 text-xl text-sky-700"};function c(n,_){return s(),o("div",r,' This is component "RussianView" 9 ')}const i=e(t,[["render",c],["__scopeId","data-v-e0df5316"]]);export{i as default};

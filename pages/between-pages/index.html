@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6efe2" />
+    <meta
+      name="description"
+      content="«Между страницами» — электронный селфи-дневник о книгах, тишине и моментах, которые остаются после последней страницы."
+    />
+    <title>Между страницами — мой книжный дневник</title>
+
+    <!-- Шрифты: литературная антиква, спокойный текстовый шрифт и рукописные акценты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <!-- Тонкая полоса прогресса чтения -->
+    <div class="progress" aria-hidden="true">
+      <span class="progress__bar" id="progressBar"></span>
+    </div>
+
+    <header class="header" id="header">
+      <div class="header__inner">
+        <a class="brand" href="#top" data-scroll aria-label="Между страницами — в начало">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M5.5 8.8c4.2-1.3 7.9-.8 10.5 1.6 2.6-2.4 6.3-2.9 10.5-1.6v15.1c-4.2-1.3-7.9-.8-10.5 1.6-2.6-2.4-6.3-2.9-10.5-1.6V8.8Z"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M16 10.4v15.1"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M16 2.5c.5 4.1 3.2 6.8 7.3 7.3-4.1.5-6.8 3.2-7.3 7.3-.5-4.1-3.2-6.8-7.3-7.3 4.1-.5 6.8-3.2 7.3-7.3Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__title">Между страницами</span>
+            <span class="brand__sub">книжный дневник</span>
+          </span>
+        </a>
+
+        <nav class="nav" id="siteNav" aria-label="Основная навигация">
+          <span class="nav__eyebrow">содержание</span>
+          <a class="nav__link" href="#book" data-scroll><span>01</span>Книга</a>
+          <a class="nav__link" href="#impressions" data-scroll><span>02</span>Впечатления</a>
+          <a class="nav__link" href="#between-lines" data-scroll><span>03</span>Между строк</a>
+          <a class="nav__link" href="#moment" data-scroll><span>04</span>Момент</a>
+          <a class="nav__cta" href="#impressions" data-diary-link>
+            Открыть дневник
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M3 10h13M11 5l5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="btn btn--outline btn--small header__cta" href="#impressions" data-diary-link
+            >Открыть дневник</a
+          >
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="siteNav"
+            aria-label="Открыть меню"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+    <main id="main">
+      <!-- ============================================================
+         ГЛАВНЫЙ ЭКРАН
+         ============================================================ -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="hero__grid container">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">
+              <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 1.5c.7 5.9 4.6 9.8 10.5 10.5-5.9.7-9.8 4.6-10.5 10.5C11.3 16.6 7.4 12.7 1.5 12 7.4 11.3 11.3 7.4 12 1.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+              личный дневник читателя
+            </p>
+
+            <h1 class="hero__title" id="hero-title">
+              <span>Между</span>
+              <span class="hero__title-italic">страницами</span>
+            </h1>
+
+            <p class="hero__subtitle">Мой мир, в котором живут книги</p>
+
+            <div class="ornament" aria-hidden="true">
+              <span></span>
+              <svg class="star" viewBox="0 0 24 24">
+                <path
+                  d="M12 1.5c.7 5.9 4.6 9.8 10.5 10.5-5.9.7-9.8 4.6-10.5 10.5C11.3 16.6 7.4 12.7 1.5 12 7.4 11.3 11.3 7.4 12 1.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span></span>
+            </div>
+
+            <p class="hero__greeting">
+              Привет! Добро пожаловать в мой маленький книжный мир. Здесь я хочу поделиться своими
+              впечатлениями, мыслями и моментами, которые связаны с чтением. Ведь иногда одна книга
+              способна подарить целую вселенную.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--solid" href="#impressions" data-diary-link>
+                Читать дневник
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 10h13M11 5l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a class="text-link" href="#book" data-scroll>Книга, которая меня увлекла</a>
+            </div>
+
+            <p class="hero__sign">— тот, кто читает между строк</p>
+          </div>
+
+          <div class="hero__collage">
+            <span class="hero__page-no" aria-hidden="true">01 / 04</span>
+
+            <!--
+            ФОТОГРАФИЯ №2
+            Замените файл photo-2.jpg рядом с index.html.
+            Снимок: парень держит книгу в руках.
+          -->
+            <figure class="photo photo--hero tilt" data-photo>
+              <!-- <button class="photo__button" type="button" data-lightbox aria-label="Увеличить фотографию: парень держит книгу в руках" disabled> -->
+              <span class="photo__media">
+                <img
+                  src="photo-2.jpg"
+                  alt="Парень держит книгу в руках"
+                  width="584"
+                  height="772"
+                  loading="eager"
+                  decoding="async"
+                />
+
+                <!-- <span class="photo__placeholder" aria-hidden="true">
+                  <svg class="photo__drawing" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 19c-5.1-3.8-12.2-4.7-20-3v30.2c7.8-1.7 14.9-.8 20 3 5.1-3.8 12.2-4.7 20-3V16c-7.8-1.7-14.9-.8-20 3Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+                    <path d="M32 19v30.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M18 25c4.9-.7 8.2-.1 10.4 1M18 31c4.9-.7 8.2-.1 10.4 1M46 25c-4.9-.7-8.2-.1-10.4 1M46 31c-4.9-.7-8.2-.1-10.4 1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M50 8c.3 2.6 2 4.3 4.6 4.6-2.6.3-4.3 2-4.6 4.6-.3-2.6-2-4.3-4.6-4.6 2.6-.3 4.3-2 4.6-4.6Z" fill="currentColor" opacity=".7"/>
+                  </svg>
+                  <span class="photo__placeholder-text">история в руках</span>
+                  <span class="photo__file">photo-2.jpg</span>
+                </span> -->
+              </span>
+              <!-- </button> -->
+              <span class="tape tape--hero" aria-hidden="true"></span>
+              <figcaption class="photo__caption">
+                <span class="photo__index">02</span>
+                История, которую хочется сохранить
+              </figcaption>
+            </figure>
+
+            <div class="hero__note">
+              <span class="tape tape--note" aria-hidden="true"></span>
+              <p>Читать — значит<br />на время стать<br />кем-то ещё.</p>
+              <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 1.5c.7 5.9 4.6 9.8 10.5 10.5-5.9.7-9.8 4.6-10.5 10.5C11.3 16.6 7.4 12.7 1.5 12 7.4 11.3 11.3 7.4 12 1.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </div>
+
+            <span class="hero__ribbon" aria-hidden="true">между страницами</span>
+          </div>
+        </div>
+
+        <div class="hero__bottom container">
+          <a class="scroll-cue" href="#book" data-scroll>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+            листать дальше
+          </a>
+          <p class="hero__meta">
+            селфи-дневник <span aria-hidden="true">·</span> <span data-year>2026</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         КНИГА, КОТОРАЯ МЕНЯ УВЛЕКЛА
+         ============================================================ -->
+      <section class="section section--book" id="book" aria-labelledby="book-title">
+        <span class="section-watermark" aria-hidden="true">01</span>
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-label"><span>01</span> Книга, которая меня увлекла</p>
+            <h2 class="section-title" id="book-title">Книга, которая<br /><em>меня увлекла</em></h2>
+          </div>
+
+          <div class="book__layout">
+            <div class="book__visual" data-reveal>
+              <div
+                class="book"
+                role="img"
+                aria-label="Обложка книги «Чучело» Владимира Железникова"
+              >
+                <span class="book__pages" aria-hidden="true"></span>
+                <div class="book__cover" aria-hidden="true">
+                  <span class="book__cover-top">Владимир Железников</span>
+                  <span class="book__cover-star">✦</span>
+                  <span class="book__cover-title">Чучело</span>
+                  <span class="book__cover-rule"></span>
+                  <span class="book__cover-bottom">повесть</span>
+                  <span class="book__cover-imprint">между страницами · избранное</span>
+                </div>
+              </div>
+
+              <div class="book__note" aria-hidden="true">
+                <span class="tape tape--note"></span>
+                <p>перечитываю<br />и слышу иначе</p>
+              </div>
+            </div>
+
+            <article class="book__body" data-reveal>
+              <p class="book__kicker">повесть <span>·</span> Владимир Карпович Железников</p>
+              <h3 class="book__name">Чучело</h3>
+
+              <p class="book__lead">
+                Три года назад повесть Владимира Железникова «Чучело» казалась мне историей о
+                несправедливости. Сегодня я перечитываю её и чувствую, как сжимается сердце. «О чём
+                она?» — кто-то из вас, возможно, спросит. Для меня — о хрупкости человеческой души,
+                о том, как легко окружающие могут «растоптать» того, кто не такой, как все, о том,
+                как важно в кромешной тьме сохранить свет в своей душе.
+              </p>
+              <p>
+                Возвращаясь к этой повести, понимаю: за внешностью «чучела» может скрываться самый
+                чистый человек.
+              </p>
+
+              <blockquote class="book__pull">
+                «За внешностью «чучела» может скрываться самый чистый человек».
+              </blockquote>
+
+              <a class="text-link text-link--arrow" href="#between-lines" data-scroll>
+                Цитата, которая осталась со мной
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 10h13M11 5l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         МОИ ВПЕЧАТЛЕНИЯ
+         ============================================================ -->
+      <section
+        class="section section--impressions"
+        id="impressions"
+        aria-labelledby="impressions-title"
+      >
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-label"><span>02</span> Мои впечатления</p>
+            <h2 class="section-title" id="impressions-title">Мои<br /><em>впечатления</em></h2>
+          </div>
+
+          <div class="impressions__layout">
+            <div class="entries">
+              <article class="entry" data-reveal>
+                <header class="entry__head">
+                  <span class="entry__num" aria-hidden="true">02</span>
+                  <span class="entry__label">после последней страницы</span>
+                </header>
+                <p>
+                  Раскрытая книга в руках, а в голове ещё звучат голоса героев. Тяжесть, светлая
+                  грусть и желание быть добрее. Эта повесть не о школе — она о том, как страшно
+                  остаться одному против всех, как важно, чтобы кто-то в этот момент просто взял за
+                  руку.
+                </p>
+                <p class="entry__margin">
+                  <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 1.5c.7 5.9 4.6 9.8 10.5 10.5-5.9.7-9.8 4.6-10.5 10.5C11.3 16.6 7.4 12.7 1.5 12 7.4 11.3 11.3 7.4 12 1.5Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  на полях: доброта начинается с внимания
+                </p>
+              </article>
+
+              <article class="entry entry--last" data-reveal>
+                <header class="entry__head">
+                  <span class="entry__num" aria-hidden="true">03</span>
+                  <span class="entry__label">то, что осталось</span>
+                </header>
+                <p>
+                  «Надо быть человеком», — вот главная цитата этого произведения. Простые слова, за
+                  которыми — целая жизнь. Теперь эта повесть живёт во мне по-другому. Точно знаю:
+                  эта история не о прошлом, она о нас сегодняшних. Книга прочитана, но осталось
+                  послевкусие, словно горький чай, который пьёшь в одиночестве поздним вечером.
+                </p>
+              </article>
+            </div>
+            <aside class="impressions__aside" data-reveal>
+              <!--
+              ФОТОГРАФИЯ №3
+              Замените файл photo-3.jpg рядом с index.html.
+              Снимок: раскрытая книга в руках, хорошо видны страницы.
+            -->
+              <figure class="photo photo--aside" data-photo>
+                <!-- <button class="photo__button" type="button" data-lightbox aria-label="Увеличить фотографию: раскрытая книга в руках" disabled> -->
+                <span class="photo__media">
+                  <img
+                    src="photo-3.jpg"
+                    alt="Раскрытая книга в руках, хорошо видны её страницы"
+                    width="584"
+                    height="772"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <!-- <span class="photo__placeholder" aria-hidden="true">
+                    <svg class="photo__drawing" viewBox="0 0 64 64" fill="none">
+                      <path d="M32 19c-5.1-3.8-12.2-4.7-20-3v30.2c7.8-1.7 14.9-.8 20 3 5.1-3.8 12.2-4.7 20-3V16c-7.8-1.7-14.9-.8-20 3Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+                      <path d="M32 19v30.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                      <path d="M18 25c4.9-.7 8.2-.1 10.4 1M18 31c4.9-.7 8.2-.1 10.4 1M46 25c-4.9-.7-8.2-.1-10.4 1M46 31c-4.9-.7-8.2-.1-10.4 1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                      <path d="M50 8c.3 2.6 2 4.3 4.6 4.6-2.6.3-4.3 2-4.6 4.6-.3-2.6-2-4.3-4.6-4.6 2.6-.3 4.3-2 4.6-4.6Z" fill="currentColor" opacity=".7"/>
+                    </svg>
+                    <span class="photo__placeholder-text">страница за страницей</span>
+                    <span class="photo__file">photo-3.jpg</span>
+                  </span> -->
+                </span>
+                <!-- </button> -->
+                <span class="tape tape--photo" aria-hidden="true"></span>
+                <figcaption class="photo__caption">
+                  <span class="photo__index">03</span>
+                  В каждой странице скрывается своя история
+                </figcaption>
+              </figure>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         МЕЖДУ СТРОК
+         ============================================================ -->
+      <section class="quote" id="between-lines" aria-labelledby="between-lines-title">
+        <span class="quote__constellation" aria-hidden="true">✦</span>
+        <span class="quote__constellation quote__constellation--two" aria-hidden="true">✧</span>
+
+        <div class="quote__inner container">
+          <div class="quote__top" data-reveal>
+            <p class="section-label section-label--light"><span>03</span> Между строк</p>
+            <span class="quote__bookmark" aria-hidden="true">любимая цитата</span>
+          </div>
+
+          <h2 class="visually-hidden" id="between-lines-title">Между строк</h2>
+
+          <div class="quote__mark" aria-hidden="true">“</div>
+
+          <blockquote class="quote__body" data-reveal>
+            <p>Надо быть человеком.</p>
+            <footer>
+              <cite>Владимир Железников</cite>
+              <span aria-hidden="true">·</span>
+              <cite>«Чучело»</cite>
+            </footer>
+          </blockquote>
+
+          <p class="quote__comment" data-reveal>Теперь эта повесть живёт во мне по-другому.</p>
+
+          <div class="quote__note" data-reveal aria-hidden="true">
+            <span class="tape tape--quote"></span>
+            <p>Простые слова,<br />за которыми —<br />целая жизнь.</p>
+            <svg class="star" viewBox="0 0 24 24">
+              <path
+                d="M12 1.5c.7 5.9 4.6 9.8 10.5 10.5-5.9.7-9.8 4.6-10.5 10.5C11.3 16.6 7.4 12.7 1.5 12 7.4 11.3 11.3 7.4 12 1.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         МОЙ КНИЖНЫЙ МОМЕНТ
+         ============================================================ -->
+      <section class="section section--moment" id="moment" aria-labelledby="moment-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-label"><span>04</span> Мой книжный момент</p>
+            <h2 class="section-title" id="moment-title">Мой книжный<br /><em>момент</em></h2>
+          </div>
+
+          <div class="moment__layout">
+            <!--
+            ФОТОГРАФИЯ №1
+            Замените файл photo-1.jpg рядом с index.html.
+            Снимок: парень сидит за столом и читает книгу.
+          -->
+            <figure class="photo photo--moment" data-photo data-reveal>
+              <!-- <button class="photo__button" type="button" data-lightbox aria-label="Увеличить фотографию: парень за столом читает книгу" disabled> -->
+              <span class="photo__media">
+                <img
+                  src="photo-1.jpg"
+                  alt="Парень сидит за столом и читает книгу"
+                  width="584"
+                  height="772"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <!-- <span class="photo__placeholder" aria-hidden="true">
+                  <svg class="photo__drawing" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 19c-5.1-3.8-12.2-4.7-20-3v30.2c7.8-1.7 14.9-.8 20 3 5.1-3.8 12.2-4.7 20-3V16c-7.8-1.7-14.9-.8-20 3Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+                    <path d="M32 19v30.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M18 25c4.9-.7 8.2-.1 10.4 1M18 31c4.9-.7 8.2-.1 10.4 1M46 25c-4.9-.7-8.2-.1-10.4 1M46 31c-4.9-.7-8.2-.1-10.4 1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M50 8c.3 2.6 2 4.3 4.6 4.6-2.6.3-4.3 2-4.6 4.6-.3-2.6-2-4.3-4.6-4.6 2.6-.3 4.3-2 4.6-4.6Z" fill="currentColor" opacity=".7"/>
+                  </svg>
+                  <span class="photo__placeholder-text">здесь живёт этот момент</span>
+                  <span class="photo__file">photo-1.jpg</span>
+                </span> -->
+              </span>
+              <!-- </button> -->
+              <span class="tape tape--wide" aria-hidden="true"></span>
+              <figcaption class="photo__caption">
+                <span class="photo__index">01</span>
+                Моменты, когда весь мир словно затихает
+              </figcaption>
+            </figure>
+
+            <div class="moment__copy" data-reveal>
+              <article class="entry entry--moment">
+                <header class="entry__head">
+                  <span class="entry__num" aria-hidden="true">01</span>
+                  <span class="entry__label">за столом · пока читаю</span>
+                </header>
+                <p>
+                  Удобно устроился за рабочим столом. Телефон откладываю в сторону: хочется, чтобы
+                  ничто не могло нарушить тишину. Читаю вдумчиво, не спеша, как будто иду по тонкому
+                  льду. Ловлю себя на странном чувстве: знаю, что будет дальше, но всё равно
+                  переживаю так, словно вижу историю впервые. С каждой страницей всё больше ощущаю,
+                  как тяжело Лене, как она одинока. И в этой тишине за столом мне становится
+                  по-настоящему больно от того, что мы часто не замечаем чужих страданий.
+                </p>
+              </article>
+
+              <p class="lead">
+                После «Чучела» я снова думаю о том, как важно вовремя заметить человека рядом.
+                Иногда для этого достаточно не пройти мимо — и, может быть, просто взять за руку.
+              </p>
+              <p>
+                Вот такой он, мой книжный момент: тихий вечер, открытая книга и ощущение, что после
+                последней страницы ты стал немного другим.
+              </p>
+
+              <div class="moment__closing">
+                <p class="moment__thanks">Спасибо, что заглянул между страниц.</p>
+                <p class="moment__sign">— до следующей книги</p>
+                <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 1.5c.7 5.9 4.6 9.8 10.5 10.5-5.9.7-9.8 4.6-10.5 10.5C11.3 16.6 7.4 12.7 1.5 12 7.4 11.3 11.3 7.4 12 1.5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner container">
+        <a class="footer__brand" href="#top" data-scroll aria-label="Вернуться к началу дневника">
+          <span class="footer__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M5.5 8.8c4.2-1.3 7.9-.8 10.5 1.6 2.6-2.4 6.3-2.9 10.5-1.6v15.1c-4.2-1.3-7.9-.8-10.5 1.6-2.6-2.4-6.3-2.9-10.5-1.6V8.8Z"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M16 10.4v15.1"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span>
+            <span class="footer__title">Между страницами</span>
+            <span class="footer__sub">Мой мир, в котором живут книги</span>
+          </span>
+        </a>
+
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#book" data-scroll>Книга</a>
+          <a href="#impressions" data-scroll>Впечатления</a>
+          <a href="#between-lines" data-scroll>Между строк</a>
+          <a href="#moment" data-scroll>Момент</a>
+        </nav>
+
+        <p class="footer__note">Читай медленно.<br />Возвращайся к важному.</p>
+      </div>
+
+      <div class="footer__bottom container">
+        <p>© <span data-year>2026</span> · личный книжный дневник</p>
+        <p>HTML · CSS · немного тишины</p>
+      </div>
+    </footer>
+
+    <!-- Кнопка-закладка: быстрый переход к дневнику -->
+    <a
+      class="diary-tab"
+      href="#impressions"
+      data-diary-link
+      aria-label="Открыть дневник — мои впечатления о книге"
+    >
+      <span class="diary-tab__star" aria-hidden="true">✦</span>
+      <span class="diary-tab__text">открыть дневник</span>
+    </a>
+
+    <!-- Кнопка возврата наверх -->
+    <button class="to-top" id="toTop" type="button" aria-label="Вернуться наверх">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 19V5M6 11l6-6 6 6"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <!-- Просмотр фотографий -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxCaption"
+      hidden
+    >
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+
+      <button
+        class="lightbox__close"
+        type="button"
+        data-lightbox-close
+        aria-label="Закрыть просмотр"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M6 6l12 12M18 6 6 18"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <div class="lightbox__stage">
+        <figure class="lightbox__figure">
+          <img class="lightbox__img" id="lightboxImage" src="" alt="" />
+          <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+        </figure>
+
+        <div class="lightbox__bar">
+          <button
+            class="lightbox__nav"
+            type="button"
+            data-lightbox-prev
+            aria-label="Предыдущая фотография"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <span class="lightbox__counter" id="lightboxCounter">01 / 03</span>
+          <button
+            class="lightbox__nav"
+            type="button"
+            data-lightbox-next
+            aria-label="Следующая фотография"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M9 5l7 7-7 7"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

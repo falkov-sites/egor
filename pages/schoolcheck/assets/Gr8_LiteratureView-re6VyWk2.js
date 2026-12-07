@@ -1,0 +1,1 @@
+import{C as r}from"./CardsGrid-DJJhem7N.js";import{d as e,o,q as t}from"./vendor-BZ_Hdry-.js";import"./FlipCard-BggLSG1m.js";import"./index-BUN8QiPu.js";import"./katex-C2VIrnuv.js";const d=e({__name:"Gr8_LiteratureView",setup(a){return(s,n)=>(o(),t(r,{jsonPath:"./json/grade8/gr8_literature.json"}))}});export{d as default};

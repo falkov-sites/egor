@@ -1,0 +1,1345 @@
+[
+  {
+    "id": 1,
+    "topic": {
+      "id": "topic_01",
+      "title": "Present Simple vs Present Continuous"
+    },
+    "front": {
+      "title": "Для чего мы используем Present Simple?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Для рутинных действий и фактов, которые не меняются.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 2,
+    "topic": {
+      "id": "topic_01",
+      "title": "Present Simple vs Present Continuous"
+    },
+    "front": {
+      "title": "Для чего мы используем Present Continuous?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Для действий, происходящих сейчас, временных ситуаций и процессов развития.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 3,
+    "topic": {
+      "id": "topic_01",
+      "title": "Present Simple vs Present Continuous"
+    },
+    "front": {
+      "title": "Слова-маркеры Present Simple",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "never, often, sometimes, usually, regularly, always.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 4,
+    "topic": {
+      "id": "topic_01",
+      "title": "Present Simple vs Present Continuous"
+    },
+    "front": {
+      "title": "Слова-маркеры Present Continuous",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "at the moment, these days, now, this term/year.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 5,
+    "topic": {
+      "id": "topic_02",
+      "title": "State and Action Verbs"
+    },
+    "front": {
+      "title": "В каких временах мы используем глаголы состояния (state verbs)?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Только в простых временах (simple tenses).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 6,
+    "topic": {
+      "id": "topic_02",
+      "title": "State and Action Verbs"
+    },
+    "front": {
+      "title": "Примеры глаголов состояния",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "believe, belong, hate, know, like, love, need, prefer, see, understand, want.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 7,
+    "topic": {
+      "id": "topic_03",
+      "title": "Expressing Interest"
+    },
+    "front": {
+      "title": "Как выразить интерес с помощью эхо-вопроса, если собеседник сказал: 'I've got three sisters.'",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Have you?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 8,
+    "topic": {
+      "id": "topic_03",
+      "title": "Expressing Interest"
+    },
+    "front": {
+      "title": "Как выразить интерес с помощью эхо-вопроса, если собеседник сказал: 'I'm bilingual.'",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Are you?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 9,
+    "topic": {
+      "id": "topic_04",
+      "title": "Future Plans: going to vs Present Continuous"
+    },
+    "front": {
+      "title": "Для чего мы используем конструкцию 'going to do sth'?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Для выражения будущих намерений, амбиций или незавершенных планов.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 10,
+    "topic": {
+      "id": "topic_04",
+      "title": "Future Plans: going to vs Present Continuous"
+    },
+    "front": {
+      "title": "Для чего мы используем Present Continuous для будущего?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Для выражения определенных планов на ближайшее будущее (обычно с указанием времени и места).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 11,
+    "topic": {
+      "id": "topic_04",
+      "title": "Future Plans: going to vs Present Continuous"
+    },
+    "front": {
+      "title": "Как сказать о планах на досуг (например, порыбачить), используя конструкцию с 'go'?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "I'm going fishing tomorrow. (I'm fishing tomorrow - ошибка).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 12,
+    "topic": {
+      "id": "topic_05",
+      "title": "Asking for Information"
+    },
+    "front": {
+      "title": "Вежливый косвенный вопрос для 'How much does it cost?'",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Could you tell me how much it costs?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 13,
+    "topic": {
+      "id": "topic_05",
+      "title": "Asking for Information"
+    },
+    "front": {
+      "title": "Вежливый косвенный вопрос для 'When does it start?'",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Could you tell me when it starts?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 14,
+    "topic": {
+      "id": "topic_06",
+      "title": "Past Simple"
+    },
+    "front": {
+      "title": "Когда мы используем Past Simple?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Для описания действий, которые начались и закончились в прошлом.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 15,
+    "topic": {
+      "id": "topic_06",
+      "title": "Past Simple"
+    },
+    "front": {
+      "title": "Временные маркеры Past Simple",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "yesterday, last night/year/week/Saturday, when I was five, ten years ago, in 2004/1999, one day/morning.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 16,
+    "topic": {
+      "id": "topic_07",
+      "title": "used to"
+    },
+    "front": {
+      "title": "Что выражает конструкция 'used to'?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Регулярную привычку или состояние в прошлом, которое больше не происходит.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 17,
+    "topic": {
+      "id": "topic_08",
+      "title": "-ed / -ing Adjectives"
+    },
+    "front": {
+      "title": "Окончание прилагательного, если ситуация или человек вызывает чувство (скучный, интересный)",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "-ing (boring, interesting).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 18,
+    "topic": {
+      "id": "topic_08",
+      "title": "-ed / -ing Adjectives"
+    },
+    "front": {
+      "title": "Окончание прилагательного, если вы описываете свое чувство (мне скучно, я заинтересован)",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "-ed (bored, interested).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 19,
+    "topic": {
+      "id": "topic_09",
+      "title": "Asking for Permission"
+    },
+    "front": {
+      "title": "Как спросить разрешения очень вежливо: 'Вы не против, если я открою окно?'",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Do you mind if I open the window?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 20,
+    "topic": {
+      "id": "topic_09",
+      "title": "Giving and Refusing Permission"
+    },
+    "front": {
+      "title": "Если на вопрос 'Do you mind if I sit here?' вам все равно, что нужно ответить?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "No, I don't mind. / No, please do. (Нет, я не против).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 21,
+    "topic": {
+      "id": "topic_10",
+      "title": "Past Continuous"
+    },
+    "front": {
+      "title": "Для чего используется Past Continuous?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "1) Для описания обстановки (scenes) в начале рассказа. 2) Для действия, которое длилось в определенный момент в прошлом.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 22,
+    "topic": {
+      "id": "topic_11",
+      "title": "Past Simple vs Past Continuous"
+    },
+    "front": {
+      "title": "Какое время используется для длительного действия, которое было прервано коротким?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Past Continuous (длинное действие), Past Simple (короткое).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 23,
+    "topic": {
+      "id": "topic_11",
+      "title": "Past Simple vs Past Continuous"
+    },
+    "front": {
+      "title": "Союзы, которые обычно используются перед Past Continuous, когда одно действие прерывает другое.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "while, as",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 24,
+    "topic": {
+      "id": "topic_12",
+      "title": "Recounting a Past Event"
+    },
+    "front": {
+      "title": "Фразы для начала рассказа о прошлом событии (когда это случилось).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "It happened a few years ago. / It was in 2001. / I was about five years old. / I was in my first year of secondary school.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 25,
+    "topic": {
+      "id": "topic_12",
+      "title": "Recounting a Past Event"
+    },
+    "front": {
+      "title": "Слова-связки для последовательного описания этапов истории.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Then, After that, Next, Finally, Later, Eventually.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 26,
+    "topic": {
+      "id": "topic_13",
+      "title": "Comparison of Adjectives"
+    },
+    "front": {
+      "title": "Сравнительная степень односложных прилагательных (old, large).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "older, larger",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 27,
+    "topic": {
+      "id": "topic_13",
+      "title": "Comparison of Adjectives"
+    },
+    "front": {
+      "title": "Превосходная степень двусложных прилагательных, оканчивающихся на -y (crazy, pretty).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "the craziest, the prettiest",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 28,
+    "topic": {
+      "id": "topic_13",
+      "title": "Comparison of Adjectives"
+    },
+    "front": {
+      "title": "Сравнительная степень многосложных прилагательных (expensive, elegant).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "more expensive, more elegant",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 29,
+    "topic": {
+      "id": "topic_13",
+      "title": "Comparison of Adjectives"
+    },
+    "front": {
+      "title": "Превосходная степень прилагательного 'good'.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "the best",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 30,
+    "topic": {
+      "id": "topic_13",
+      "title": "Comparison of Adjectives"
+    },
+    "front": {
+      "title": "Сравнительная степень прилагательного 'bad'.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "worse",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 31,
+    "topic": {
+      "id": "topic_13",
+      "title": "Comparison of Adjectives"
+    },
+    "front": {
+      "title": "Как перефразировать 'The house is too cold', используя 'not ... enough'?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "It's not warm enough.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 32,
+    "topic": {
+      "id": "topic_13",
+      "title": "Comparison of Adjectives"
+    },
+    "front": {
+      "title": "Как перефразировать 'This car is cheaper than that one', используя 'not as ... as'?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "That car is not as cheap as this one.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 33,
+    "topic": {
+      "id": "topic_14",
+      "title": "Relative Pronouns"
+    },
+    "front": {
+      "title": "Какое относительное местоимение используется для людей?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "who / that",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 34,
+    "topic": {
+      "id": "topic_14",
+      "title": "Relative Pronouns"
+    },
+    "front": {
+      "title": "Какое относительное местоимение используется для предметов?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "which / that",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 35,
+    "topic": {
+      "id": "topic_14",
+      "title": "Relative Pronouns"
+    },
+    "front": {
+      "title": "Какое относительное местоимение используется для выражения принадлежности?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "whose",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 36,
+    "topic": {
+      "id": "topic_14",
+      "title": "Relative Pronouns"
+    },
+    "front": {
+      "title": "Какое относительное местоимение используется для мест?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "where",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 37,
+    "topic": {
+      "id": "topic_15",
+      "title": "Describing Pictures"
+    },
+    "front": {
+      "title": "Какое время используется для описания действий людей на фотографии?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Present Continuous.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 38,
+    "topic": {
+      "id": "topic_15",
+      "title": "Describing Pictures"
+    },
+    "front": {
+      "title": "Фразы для описания местоположения объектов на фото (на заднем плане, посередине, на переднем плане).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "in the background / middle / foreground.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 39,
+    "topic": {
+      "id": "topic_16",
+      "title": "Quantifiers"
+    },
+    "front": {
+      "title": "Вопрос с исчисляемым существительным: 'Есть ли яйца?'",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Are there any eggs?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 40,
+    "topic": {
+      "id": "topic_16",
+      "title": "Quantifiers"
+    },
+    "front": {
+      "title": "Вопрос с неисчисляемым существительным: 'Есть ли сыр?'",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Is there any cheese?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 41,
+    "topic": {
+      "id": "topic_16",
+      "title": "Quantifiers"
+    },
+    "front": {
+      "title": "Какое слово используется для обозначения небольшого количества с исчисляемыми существительными (немного, несколько)?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "a few",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 42,
+    "topic": {
+      "id": "topic_16",
+      "title": "Quantifiers"
+    },
+    "front": {
+      "title": "Какое слово используется для обозначения небольшого количества с неисчисляемыми существительными (немного)?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "a little",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 43,
+    "topic": {
+      "id": "topic_17",
+      "title": "Complaining and Apologising"
+    },
+    "front": {
+      "title": "Фраза для жалобы на заказ: 'Это не тот заказ'.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "It's the wrong order.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 44,
+    "topic": {
+      "id": "topic_17",
+      "title": "Complaining and Apologising"
+    },
+    "front": {
+      "title": "Фраза для извинения за ошибку: 'Я сделал это по ошибке'.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "I did it by mistake.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 45,
+    "topic": {
+      "id": "topic_18",
+      "title": "Future: going to vs will"
+    },
+    "front": {
+      "title": "В какой ситуации мы используем 'going to' для будущего?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Когда мы уже видим (или слышим) доказательства того, что что-то должно произойти, и мы уверены в этом.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 46,
+    "topic": {
+      "id": "topic_18",
+      "title": "Future: going to vs will"
+    },
+    "front": {
+      "title": "В какой ситуации мы используем 'will' для будущего?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Для выражения мнений, верований или догадок о будущем.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 47,
+    "topic": {
+      "id": "topic_19",
+      "title": "Talking about Probability"
+    },
+    "front": {
+      "title": "Как сказать о 100% уверенности, что что-то случится? (definitely)",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "It will definitely happen.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 48,
+    "topic": {
+      "id": "topic_19",
+      "title": "Talking about Probability"
+    },
+    "front": {
+      "title": "Как сказать, что что-то возможно? (perhaps, might)",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Perhaps it will happen. / It might happen.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 49,
+    "topic": {
+      "id": "topic_19",
+      "title": "Talking about Probability"
+    },
+    "front": {
+      "title": "Как сделать негативное предположение с 'think' (Я не думаю, что пойдет дождь).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "I don't think it will rain.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 50,
+    "topic": {
+      "id": "topic_20",
+      "title": "First Conditional"
+    },
+    "front": {
+      "title": "Структура первого условного предложения (realistic situation).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "If + Present Simple, will + infinitive.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 51,
+    "topic": {
+      "id": "topic_21",
+      "title": "Verb Patterns"
+    },
+    "front": {
+      "title": "Глаголы, после которых используется форма с -ing (герундий).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "prefer, enjoy, miss, stop, practise, not mind, can't stand, avoid, hate, love, like.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 52,
+    "topic": {
+      "id": "topic_21",
+      "title": "Verb Patterns"
+    },
+    "front": {
+      "title": "Глаголы, после которых используется to + infinitive.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "agree, decide, learn, offer, promise, seem, wish, want, hope, need, would like.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 53,
+    "topic": {
+      "id": "topic_21",
+      "title": "Verb Patterns"
+    },
+    "front": {
+      "title": "Модальные глаголы, после которых используется infinitive without to.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "could, might, should, must, can.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 54,
+    "topic": {
+      "id": "topic_22",
+      "title": "Job vs Work"
+    },
+    "front": {
+      "title": "Какое слово (job/work) является исчисляемым и относится к конкретному месту работы или профессии?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "job",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 55,
+    "topic": {
+      "id": "topic_22",
+      "title": "Job vs Work"
+    },
+    "front": {
+      "title": "Какое слово (job/work) обычно является неисчисляемым и относится к деятельности в целом?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "work",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 56,
+    "topic": {
+      "id": "topic_23",
+      "title": "Taking and Leaving Messages"
+    },
+    "front": {
+      "title": "Фраза для предложения передать сообщение, если человека нет на месте.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Can I take a message?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 57,
+    "topic": {
+      "id": "topic_23",
+      "title": "Taking and Leaving Messages"
+    },
+    "front": {
+      "title": "Фраза, чтобы попросить передать конкретное сообщение.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Can you tell him/her that (name) phoned and (message).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 58,
+    "topic": {
+      "id": "topic_24",
+      "title": "Present Perfect"
+    },
+    "front": {
+      "title": "Когда мы используем Present Perfect?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "1) Для новостей и недавних событий. 2) Для завершенных действий в прошлом, когда точное время не указано.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 59,
+    "topic": {
+      "id": "topic_24",
+      "title": "Present Perfect"
+    },
+    "front": {
+      "title": "Слова-маркеры для Present Perfect: уже, только что, когда-либо, еще не.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "already, just, ever, yet.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 60,
+    "topic": {
+      "id": "topic_24",
+      "title": "Present Perfect"
+    },
+    "front": {
+      "title": "С какими временными выражениями нельзя использовать Present Perfect?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "С выражениями, обозначающими законченный период: last week, a year ago, yesterday.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 61,
+    "topic": {
+      "id": "topic_25",
+      "title": "Present Perfect with 'for' and 'since'"
+    },
+    "front": {
+      "title": "Какой предлог (for/since) используется, чтобы сказать, когда началась ситуация?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "since (с 1956, с понедельника).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 62,
+    "topic": {
+      "id": "topic_25",
+      "title": "Present Perfect with 'for' and 'since'"
+    },
+    "front": {
+      "title": "Какой предлог (for/since) используется, чтобы сказать, как долго длится ситуация?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "for (в течение 10 минут, 50 лет).",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 63,
+    "topic": {
+      "id": "topic_26",
+      "title": "Phrasal Verbs: Relationships"
+    },
+    "front": {
+      "title": "Фразовый глагол, означающий 'поссориться'.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "fall out (with)",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 64,
+    "topic": {
+      "id": "topic_26",
+      "title": "Phrasal Verbs: Relationships"
+    },
+    "front": {
+      "title": "Фразовый глагол, означающий 'ладить с кем-то'.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "get on (with)",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 65,
+    "topic": {
+      "id": "topic_26",
+      "title": "Phrasal Verbs: Relationships"
+    },
+    "front": {
+      "title": "Фразовый глагол, означающий 'разорвать отношения'.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "split up (with)",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 66,
+    "topic": {
+      "id": "topic_26",
+      "title": "Phrasal Verbs: Relationships"
+    },
+    "front": {
+      "title": "Фразовый глагол, означающий 'встречаться с кем-то (романтически)'.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "go out (with)",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 67,
+    "topic": {
+      "id": "topic_27",
+      "title": "Expressing Opinions"
+    },
+    "front": {
+      "title": "Фраза для выражения личного мнения.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Personally, I think ... / In my opinion, ... / It seems to me ...",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 68,
+    "topic": {
+      "id": "topic_27",
+      "title": "Expressing Opinions"
+    },
+    "front": {
+      "title": "Фраза для выражения полного согласия.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "I totally agree.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 69,
+    "topic": {
+      "id": "topic_27",
+      "title": "Expressing Opinions"
+    },
+    "front": {
+      "title": "Фраза для вежливого несогласия.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "That's true, but ... / I see what you mean, but ...",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 70,
+    "topic": {
+      "id": "topic_28",
+      "title": "The Passive Voice"
+    },
+    "front": {
+      "title": "Когда мы используем пассивный залог?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Когда действие или его результат важнее, чем тот, кто его совершил.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 71,
+    "topic": {
+      "id": "topic_28",
+      "title": "The Passive Voice"
+    },
+    "front": {
+      "title": "Как образуется пассивный залог?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "to be + Past Participle (V3)",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 72,
+    "topic": {
+      "id": "topic_28",
+      "title": "The Passive Voice"
+    },
+    "front": {
+      "title": "Пассивная форма Present Simple (The Sun is bought ...)",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "am/is/are + Past Participle",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 73,
+    "topic": {
+      "id": "topic_28",
+      "title": "The Passive Voice"
+    },
+    "front": {
+      "title": "Пассивная форма Past Simple (The printing press was invented ...)",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "was/were + Past Participle",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 74,
+    "topic": {
+      "id": "topic_28",
+      "title": "The Passive Voice"
+    },
+    "front": {
+      "title": "Пассивная форма Present Perfect (Thousands of websites have been created ...)",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "has been/have been + Past Participle",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 75,
+    "topic": {
+      "id": "topic_29",
+      "title": "Taking Part in a Conversation"
+    },
+    "front": {
+      "title": "Фразы для вежливого прерывания собеседника.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "That's interesting, but ... / Can I just say something? / Excuse me, I'd just like to say ...",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 76,
+    "topic": {
+      "id": "topic_29",
+      "title": "Taking Part in a Conversation"
+    },
+    "front": {
+      "title": "Фразы, чтобы выиграть время (hesitation).",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Well, you see, the thing is ... / Let me think ... / How shall I put it?",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 77,
+    "topic": {
+      "id": "topic_29",
+      "title": "Taking Part in a Conversation"
+    },
+    "front": {
+      "title": "Фразы, чтобы попросить объяснения.",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "What do you mean? / I'm not sure I understand.",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 78,
+    "topic": {
+      "id": "topic_30",
+      "title": "Writing a Formal Letter"
+    },
+    "front": {
+      "title": "Как закончить формальное письмо, если вы начали с 'Dear Sir/Madam'?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Yours faithfully,",
+      "formula": "",
+      "img": ""
+    }
+  },
+  {
+    "id": 79,
+    "topic": {
+      "id": "topic_30",
+      "title": "Writing a Formal Letter"
+    },
+    "front": {
+      "title": "Как закончить формальное письмо, если вы начали с 'Dear Mr. Poole'?",
+      "formula": "",
+      "img": ""
+    },
+    "back": {
+      "title": "Yours sincerely,",
+      "formula": "",
+      "img": ""
+    }
+  }
+]

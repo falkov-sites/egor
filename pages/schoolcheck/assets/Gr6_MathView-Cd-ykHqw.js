@@ -1,0 +1,1 @@
+import{_ as e}from"./index-BUN8QiPu.js";import{o as t,c as o}from"./vendor-BZ_Hdry-.js";const c={},r={class:"m-2 rounded-md border-2 border-sky-600 bg-sky-200 p-2 text-xl text-sky-700"};function s(n,_){return t(),o("div",r,' This is component "MathView" 6 ')}const i=e(c,[["render",s],["__scopeId","data-v-25c3c176"]]);export{i as default};

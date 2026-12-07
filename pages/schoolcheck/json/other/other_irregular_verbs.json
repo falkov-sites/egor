@@ -1,0 +1,231 @@
+[
+  { "id": 1, "russian": "возникать", "form1": "arise", "form2": "arose", "form3": "arisen" },
+  { "id": 2, "russian": "пробуждаться", "form1": "awake", "form2": "awoke", "form3": "awoken" },
+  { "id": 3, "russian": "быть", "form1": "be", "form2": "was / were", "form3": "been" },
+  { "id": 4, "russian": "носить, рожать", "form1": "bear", "form2": "bore", "form3": "borne" },
+  { "id": 5, "russian": "бить", "form1": "beat", "form2": "beat", "form3": "beaten" },
+  { "id": 6, "russian": "становиться", "form1": "become", "form2": "became", "form3": "become" },
+  { "id": 7, "russian": "начинать", "form1": "begin", "form2": "began", "form3": "begun" },
+  { "id": 8, "russian": "гнуть", "form1": "bend", "form2": "bent", "form3": "bent" },
+  {
+    "id": 9,
+    "russian": "делать ставку, держать пари",
+    "form1": "bet",
+    "form2": "bet / betted",
+    "form3": "bet / betted"
+  },
+  { "id": 10, "russian": "предлагать", "form1": "bid", "form2": "bid", "form3": "bid" },
+  { "id": 11, "russian": "связывать", "form1": "bind", "form2": "bound", "form3": "bound" },
+  { "id": 12, "russian": "кусать", "form1": "bite", "form2": "bit", "form3": "bitten" },
+  { "id": 13, "russian": "кровоточить", "form1": "bleed", "form2": "bled", "form3": "bled" },
+  { "id": 14, "russian": "дуть", "form1": "blow", "form2": "blew", "form3": "blown" },
+  { "id": 15, "russian": "ломать", "form1": "break", "form2": "broke", "form3": "broken" },
+  { "id": 16, "russian": "разводить", "form1": "breed", "form2": "bred", "form3": "bred" },
+  { "id": 17, "russian": "приносить", "form1": "bring", "form2": "brought", "form3": "brought" },
+  {
+    "id": 18,
+    "russian": "транслировать",
+    "form1": "broadcast",
+    "form2": "broadcast / broadcasted",
+    "form3": "broadcast / broadcasted"
+  },
+  { "id": 19, "russian": "строить", "form1": "build", "form2": "built", "form3": "built" },
+  {
+    "id": 20,
+    "russian": "гореть, жечь",
+    "form1": "burn",
+    "form2": "burnt / burned",
+    "form3": "burnt / burned"
+  },
+  { "id": 21, "russian": "взрываться", "form1": "burst", "form2": "burst", "form3": "burst" },
+  { "id": 22, "russian": "покупать", "form1": "buy", "form2": "bought", "form3": "bought" },
+  { "id": 23, "russian": "бросать", "form1": "cast", "form2": "cast", "form3": "cast" },
+  { "id": 24, "russian": "ловить", "form1": "catch", "form2": "caught", "form3": "caught" },
+  { "id": 25, "russian": "выбирать", "form1": "choose", "form2": "chose", "form3": "chosen" },
+  { "id": 26, "russian": "цепляться", "form1": "cling", "form2": "clung", "form3": "clung" },
+  {
+    "id": 27,
+    "russian": "одевать",
+    "form1": "clothe",
+    "form2": "clothed / clothed",
+    "form3": "clothed / clad"
+  },
+  { "id": 28, "russian": "приходить", "form1": "come", "form2": "came", "form3": "come" },
+  { "id": 29, "russian": "стоить", "form1": "cost", "form2": "cost", "form3": "cost" },
+  { "id": 30, "russian": "ползти", "form1": "creep", "form2": "crept", "form3": "crept" },
+  { "id": 31, "russian": "резать", "form1": "cut", "form2": "cut", "form3": "cut" },
+  { "id": 32, "russian": "делать", "form1": "do", "form2": "did", "form3": "done" },
+  { "id": 33, "russian": "рисовать", "form1": "draw", "form2": "drew", "form3": "drawn" },
+  {
+    "id": 34,
+    "russian": "мечтать",
+    "form1": "dream",
+    "form2": "dreamt / dreamed",
+    "form3": "dreamt / dreamed"
+  },
+  { "id": 35, "russian": "пить", "form1": "drink", "form2": "drank", "form3": "drunk" },
+  { "id": 36, "russian": "водить машину", "form1": "drive", "form2": "drove", "form3": "driven" },
+  {
+    "id": 37,
+    "russian": "жить, обитать",
+    "form1": "dwell",
+    "form2": "dwelt / dwelled",
+    "form3": "dwelt / dwelled"
+  },
+  { "id": 38, "russian": "есть", "form1": "eat", "form2": "ate", "form3": "eaten" },
+  { "id": 39, "russian": "падать", "form1": "fall", "form2": "fell", "form3": "fallen" },
+  { "id": 40, "russian": "кормить", "form1": "feed", "form2": "fed", "form3": "fed" },
+  { "id": 41, "russian": "чувствовать", "form1": "feel", "form2": "felt", "form3": "felt" },
+  { "id": 42, "russian": "сражаться", "form1": "fight", "form2": "fought", "form3": "fought" },
+  { "id": 43, "russian": "находить", "form1": "find", "form2": "found", "form3": "found" },
+  { "id": 44, "russian": "убегать", "form1": "flee", "form2": "fled", "form3": "fled" },
+  {
+    "id": 45,
+    "russian": "бросать (что-то)",
+    "form1": "fling",
+    "form2": "flung",
+    "form3": "flung"
+  },
+  { "id": 46, "russian": "летать", "form1": "fly", "form2": "flew", "form3": "flown" },
+  {
+    "id": 47,
+    "russian": "запрещать",
+    "form1": "forbid",
+    "form2": "forbade",
+    "form3": "forbidden"
+  },
+  {
+    "id": 48,
+    "russian": "предсказывать",
+    "form1": "forecast",
+    "form2": "forecast / forecasted",
+    "form3": "forecast / forecasted"
+  },
+  {
+    "id": 49,
+    "russian": "забывать",
+    "form1": "forget",
+    "form2": "forgot",
+    "form3": "forgotten / forgot"
+  },
+  { "id": 50, "russian": "прощать", "form1": "forgive", "form2": "forgave", "form3": "forgiven" },
+  {
+    "id": 51,
+    "russian": "покидать",
+    "form1": "forsake",
+    "form2": "forsook",
+    "form3": "forsaken"
+  },
+  { "id": 52, "russian": "замерзать", "form1": "freeze", "form2": "froze", "form3": "frozen" },
+  { "id": 53, "russian": "получать", "form1": "get", "form2": "got", "form3": "got / gotten" },
+  { "id": 54, "russian": "давать", "form1": "give", "form2": "gave", "form3": "given" },
+  { "id": 55, "russian": "идти", "form1": "go", "form2": "went", "form3": "gone" },
+  { "id": 56, "russian": "молоть", "form1": "grind", "form2": "ground", "form3": "ground" },
+  { "id": 57, "russian": "расти", "form1": "grow", "form2": "grew", "form3": "grown" },
+  { "id": 58, "russian": "вешать", "form1": "hang", "form2": "hung", "form3": "hung" },
+  { "id": 59, "russian": "иметь", "form1": "have", "form2": "had", "form3": "had" },
+  { "id": 60, "russian": "слышать", "form1": "hear", "form2": "heard", "form3": "heard" },
+  { "id": 61, "russian": "прятать", "form1": "hide", "form2": "hid", "form3": "hidden" },
+  { "id": 62, "russian": "бить", "form1": "hit", "form2": "hit", "form3": "hit" },
+  { "id": 63, "russian": "держать", "form1": "hold", "form2": "held", "form3": "held" },
+  {
+    "id": 64,
+    "russian": "нанести боль; причинять боль",
+    "form1": "hurt",
+    "form2": "hurt",
+    "form3": "hurt"
+  },
+  {
+    "id": 65,
+    "russian": "держать (в руках) сохранить",
+    "form1": "keep",
+    "form2": "kept",
+    "form3": "kept"
+  },
+  {
+    "id": 66,
+    "russian": "коленить",
+    "form1": "kneel",
+    "form2": "knelt / kneeled",
+    "form3": "knelt / kneeled"
+  },
+  { "id": 67, "russian": "знать", "form1": "know", "form2": "knew", "form3": "known" },
+  { "id": 68, "russian": "класть", "form1": "lay", "form2": "laid", "form3": "laid" },
+  { "id": 69, "russian": "вести", "form1": "lead", "form2": "led", "form3": "led" },
+  {
+    "id": 70,
+    "russian": "прыгать",
+    "form1": "leap",
+    "form2": "leaped / leapt",
+    "form3": "leaped / leapt"
+  },
+  {
+    "id": 71,
+    "russian": "учиться",
+    "form1": "learn",
+    "form2": "learned / learnt",
+    "form3": "learned / learnt"
+  },
+  { "id": 72, "russian": "уходить", "form1": "leave", "form2": "left", "form3": "left" },
+  { "id": 73, "russian": "одалживать", "form1": "lend", "form2": "lent", "form3": "lent" },
+  { "id": 74, "russian": "позволять", "form1": "let", "form2": "let", "form3": "let" },
+  { "id": 75, "russian": "лежать", "form1": "lie", "form2": "lay", "form3": "lain" },
+  {
+    "id": 76,
+    "russian": "зажигать",
+    "form1": "light",
+    "form2": "lit / lighted",
+    "form3": "lit / lighted"
+  },
+  { "id": 77, "russian": "терять", "form1": "lose", "form2": "lost", "form3": "lost" },
+  { "id": 78, "russian": "делать", "form1": "make", "form2": "made", "form3": "made" },
+  { "id": 79, "russian": "значить", "form1": "mean", "form2": "meant", "form3": "meant" },
+  { "id": 80, "russian": "встречать", "form1": "meet", "form2": "met", "form3": "met" },
+  { "id": 81, "russian": "косить", "form1": "mow", "form2": "mowed", "form3": "mown / mowed" },
+  {
+    "id": 82,
+    "russian": "компенсировать",
+    "form1": "offset",
+    "form2": "offset",
+    "form3": "offset"
+  },
+  {
+    "id": 83,
+    "russian": "преодолевать",
+    "form1": "overcome",
+    "form2": "overcame",
+    "form3": "overcome"
+  },
+  {
+    "id": 84,
+    "russian": "переползать",
+    "form1": "overrun",
+    "form2": "overran",
+    "form3": "overrun"
+  },
+  {
+    "id": 85,
+    "russian": "наблюдать",
+    "form1": "oversee",
+    "form2": "oversaw",
+    "form3": "overseen"
+  },
+  {
+    "id": 86,
+    "russian": "обгонять",
+    "form1": "overtake",
+    "form2": "overtook",
+    "form3": "overtaken"
+  },
+  { "id": 87, "russian": "платить", "form1": "pay", "form2": "paid", "form3": "paid" },
+  { "id": 88, "russian": "класть", "form1": "put", "form2": "put", "form3": "put" },
+  { "id": 89, "russian": "бросать", "form1": "quit", "form2": "quit", "form3": "quit" },
+  { "id": 90, "russian": "читать", "form1": "read", "form2": "read", "form3": "read" },
+  { "id": 91, "russian": "ехать/ездить", "form1": "ride", "form2": "rode", "form3": "ridden" },
+  { "id": 92, "russian": "звонить", "form1": "ring", "form2": "rang", "form3": "rung" },
+  { "id": 93, "russian": "подниматься", "form1": "rise", "form2": "rose", "form3": "risen" },
+  { "id": 94, "russian": "бегать", "form1": "run", "form2": "ran", "form3": "run" },
+  { "id": 95, "russian": "пилить", "form1": "saw", "form2": "sawed", "form3": "sawn / sawed" },
+  { "id": 96, "russian": "говорить", "form1": "say", "form2": "said", "form3": "said" },
+  { "id": 97, "russian": "видеть", "form1": "see", "form2": "saw", "form3": "seen" }
+]

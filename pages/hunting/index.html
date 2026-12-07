@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta
+      name="description"
+      content="Охота на ботов — игра по медиаграмотности. Найди фейковые аккаунты в ленте комментариев."
+    />
+    <title>Охота на ботов — игра по медиаграмотности</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header__inner">
+        <button
+          class="profile-chip"
+          id="profileButton"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label="Открыть профиль"
+        >
+          <span class="avatar avatar--profile" id="headerAvatar" aria-hidden="true">🕵️</span>
+          <span class="profile-chip__copy">
+            <span class="profile-chip__label">Твой профиль</span>
+            <span class="profile-chip__name" id="headerName">Гость</span>
+          </span>
+        </button>
+
+        <div class="brand" aria-label="Охота на ботов">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 3 19 6v5.2c0 4.25-2.86 7.72-7 9.3-4.14-1.58-7-5.05-7-9.3V6l7-3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m9.2 11.8 1.9 1.9 3.8-4"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand__name">Охота на ботов</span>
+        </div>
+
+        <button class="btn btn--quiet header-rules" id="rulesButton" type="button">
+          <span class="rules-icon" aria-hidden="true">?</span>
+          <span>Правила</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app">
+      <!-- ЭКРАН СТАРТА -->
+      <section class="screen start-screen" id="startScreen">
+        <div class="hero">
+          <span class="eyebrow"
+            ><span class="eyebrow__dot" aria-hidden="true"></span>Медиаграмотность · 5–8
+            классы</span
+          >
+          <h1 class="hero__title">Охота<br /><span class="hero__accent">на ботов</span></h1>
+          <p class="hero__lead">
+            В ленте спрятались фейковые аккаунты. Найди их по никнейму, дате регистрации и шаблонным
+            фразам — и не попадись на уловку.
+          </p>
+
+          <div class="difficulty-selector" id="difficultySelector">
+            <button class="btn difficulty-btn" data-level="easy" type="button">
+              <span class="difficulty-icon">🟢</span>
+              <span class="difficulty-text">
+                <strong>Проще простого</strong>
+                <small>Очевидные маркеры ботов</small>
+              </span>
+            </button>
+            <button class="btn difficulty-btn" data-level="medium" type="button">
+              <span class="difficulty-icon">🟡</span>
+              <span class="difficulty-text">
+                <strong>Оптимальная игра</strong>
+                <small>Нужно быть внимательным</small>
+              </span>
+            </button>
+            <button class="btn difficulty-btn" data-level="hard" type="button">
+              <span class="difficulty-icon">🔴</span>
+              <span class="difficulty-text">
+                <strong>Время безумства</strong>
+                <small>Настоящие медиа-детективы</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" id="startGameButton" type="button" disabled>
+              Выбери уровень ↑
+            </button>
+            <button class="btn btn--ghost btn--lg" id="startRulesButton" type="button">
+              Как играть
+            </button>
+          </div>
+
+          <div class="hero__facts" aria-label="Параметры игры">
+            <div class="hero__fact"><strong>10</strong><span>постов</span></div>
+            <div class="hero__fact"><strong>4</strong><span>комментария</span></div>
+            <div class="hero__fact"><strong>3</strong><span>жизни</span></div>
+          </div>
+        </div>
+
+        <div class="preview-wrap" aria-hidden="true">
+          <div class="orbit-system">
+            <div class="orbit-ring orbit-ring--1"></div>
+            <div class="orbit-ring orbit-ring--2"></div>
+            <div class="orbit-ring orbit-ring--3"></div>
+            <div class="orbit-center">🕵️</div>
+          </div>
+
+          <div class="preview-card">
+            <div class="preview-card__head">
+              <span class="avatar avatar--tone-4">📰</span>
+              <div class="preview-card__author">
+                <strong>Школьные новости</strong>
+                <span>сегодня в 14:20</span>
+              </div>
+              <span class="preview-card__menu">•••</span>
+            </div>
+            <p class="preview-card__text">
+              В школе на следующей неделе отменяют уроки из-за ремонта крыши.
+            </p>
+            <div class="preview-card__divider"></div>
+
+            <div class="mini-comment">
+              <span class="avatar avatar--tone-2">👩</span>
+              <div class="mini-comment__body">
+                <div class="mini-comment__meta"><b>Мария</b><span>3 года назад</span></div>
+                <p>Ого, наконец-то высплюсь!</p>
+              </div>
+            </div>
+
+            <div class="mini-comment mini-comment--bot">
+              <span class="avatar avatar--empty">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" />
+                  <path
+                    d="M4.8 20.5c.5-3.6 3.5-6 7.2-6s6.7 2.4 7.2 6"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <div class="mini-comment__body">
+                <div class="mini-comment__meta"><b>User_98765</b><span>вчера</span></div>
+                <p>Это всё фейк! Никакого ремонта нет!</p>
+              </div>
+              <span class="mini-comment__flag">🛡️</span>
+            </div>
+          </div>
+
+          <span class="float-tag float-tag--top">🔍 Ник с цифрами</span>
+          <span class="float-tag float-tag--bottom">Аккаунт создан вчера</span>
+        </div>
+      </section>
+
+      <!-- ЭКРАН ИГРЫ -->
+      <section class="screen game-screen" id="gameScreen" hidden aria-label="Игра">
+        <div class="game-topbar">
+          <div class="progress-block">
+            <div class="progress-top">
+              <span class="progress-label"
+                >Пост <strong id="roundCurrent">1</strong> из <span id="roundTotal">10</span></span
+              >
+              <span class="score-pill" title="Поймано ботов"
+                >🎯 <strong id="caughtCount">0</strong></span
+              >
+            </div>
+            <div class="progress-track" id="progressBar" role="progressbar">
+              <span class="progress-fill" id="progressFill"></span>
+            </div>
+          </div>
+          <div class="lives-block">
+            <span class="lives-label">Жизни</span>
+            <div class="lives" id="lives" role="img"></div>
+          </div>
+        </div>
+
+        <article class="post-card">
+          <header class="post-card__head">
+            <span class="avatar avatar--lg avatar--tone-4" id="postAvatar" aria-hidden="true"
+              >📰</span
+            >
+            <div class="post-author">
+              <span class="post-author__name" id="postAuthor">Школьные Новости</span>
+              <span class="post-author__meta">Сообщество · только что</span>
+            </div>
+            <span class="post-badge">Пост</span>
+          </header>
+          <p class="post-text" id="postText"></p>
+          <footer class="post-card__footer" aria-hidden="true">
+            <span class="reaction">❤️ 124</span>
+            <span class="reaction">💬 4</span>
+            <span class="post-card__spacer"></span>
+            <span class="reaction">🌐</span>
+          </footer>
+        </article>
+
+        <div class="comments-heading">
+          <div>
+            <h2>Комментарии <span class="comments-count">4</span></h2>
+            <p>Нажми на аккаунт, который считаешь ботом</p>
+          </div>
+          <span class="detective-badge">🕵️ Режим охоты</span>
+        </div>
+
+        <div class="comments-list" id="commentsList"></div>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="next-row">
+          <button class="btn btn--primary btn--lg" id="nextButton" type="button" hidden>
+            Следующий пост <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ЭКРАН РЕЗУЛЬТАТА -->
+      <section class="screen result-screen" id="resultScreen" hidden aria-label="Результат игры">
+        <div class="result-card" id="resultCard">
+          <div class="result-icon" id="resultIcon" aria-hidden="true">🏆</div>
+          <span class="result-kicker" id="resultKicker">Победа</span>
+          <h1 id="resultTitle">Ты раскусил всех ботов!</h1>
+          <p class="result-text" id="resultText"></p>
+
+          <div class="result-stats">
+            <div class="result-stat">
+              <strong id="resultCaught">0</strong>
+              <span>ботов поймано</span>
+            </div>
+            <div class="result-stat">
+              <strong id="resultLives">0</strong>
+              <span>жизней осталось</span>
+            </div>
+            <div class="result-stat">
+              <strong id="resultBest">0</strong>
+              <span>лучший результат</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn--primary btn--lg" id="playAgainButton" type="button">
+              Играть снова
+            </button>
+            <button class="btn btn--ghost btn--lg" id="resultHomeButton" type="button">
+              На главную
+            </button>
+            <button class="btn btn--primary btn--lg" id="shareBtn" type="button">
+              🔗 Поделиться
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Охота на ботов</span>
+      <span>Учимся проверять аккаунты · 5–8 классы</span>
+    </footer>
+
+    <!-- МОДАЛКА ПРАВИЛА -->
+    <div class="modal" id="rulesModal" hidden>
+      <section class="modal__panel" role="dialog">
+        <button class="modal-close" type="button" data-modal-close>✕</button>
+        <span
+          class="setup-icon"
+          style="text-align: center; display: block; font-size: 3rem; margin-bottom: 10px"
+          >📖</span
+        >
+        <h2>Правила игры</h2>
+        <p class="modal-lead">
+          В каждом посте 4 комментатора. Только один из них — бот. Кликай по боту, чтобы поймать
+          его. 3 ошибки — и игра окончена.
+        </p>
+
+        <div class="rules-levels">
+          <div
+            class="rules-level-item"
+            style="border-color: var(--success-soft); background: var(--success-soft)"
+          >
+            <strong style="color: var(--success)">🟢 Проще простого (Легкий)</strong>
+            <p>
+              Боты выдают себя с головой: пустые аватарки, ники с «Bot» или цифрами, аккаунт создан
+              «сегодня».
+            </p>
+          </div>
+          <div class="rules-level-item" style="border-color: #fff8e3; background: #fff8e3">
+            <strong style="color: #e5a01c">🟡 Оптимальная игра (Средний)</strong>
+            <p>
+              Боты хитрее. У них могут быть аватарки, но аккаунт создан вчера, а текст — шаблонный
+              или рекламный.
+            </p>
+          </div>
+          <div
+            class="rules-level-item"
+            style="border-color: var(--danger-soft); background: var(--danger-soft)"
+          >
+            <strong style="color: var(--danger)">🔴 Время безумства (Сложный)</strong>
+            <p>
+              Хардкор. У ботов хорошие аватарки и старые аккаунты. Единственная улика — скрытая
+              реклама, псевдонаука или бред в тексте.
+            </p>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--lg btn--full" type="button" data-modal-close>
+          Понятно
+        </button>
+      </section>
+    </div>
+
+    <!-- МОДАЛКА ПРОФИЛЬ / РЕГИСТРАЦИЯ -->
+    <div class="modal" id="profileModal" hidden>
+      <section class="modal__panel" role="dialog">
+        <button class="modal-close" type="button" data-modal-close>✕</button>
+        <span
+          class="setup-icon"
+          style="text-align: center; display: block; font-size: 3rem; margin-bottom: 10px"
+          id="modalIcon"
+          >🕵️</span
+        >
+
+        <div id="registrationView">
+          <h2>Создай охотника</h2>
+          <p class="modal-lead">
+            Чтобы играть и сохранять прогресс, нужно представиться. Введи имя и выбери детективную
+            аватарку!
+          </p>
+
+          <form id="profileForm" style="margin-top: 20px">
+            <div class="form-field" id="nameFieldWrapper">
+              <label class="form-label" for="playerName">Твоё имя (обязательно)</label>
+              <input
+                class="text-input"
+                id="playerName"
+                type="text"
+                maxlength="20"
+                placeholder="Например, Алекс"
+                required
+              />
+              <p
+                class="field-error"
+                id="nameError"
+                hidden
+                style="color: var(--danger); font-size: 0.8rem; margin-top: 5px"
+              >
+                Напиши своё имя!
+              </p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Выбери аватарку</label>
+              <div class="avatar-picker" id="avatarPicker">
+                <button class="avatar-option is-selected" type="button" data-avatar="🕵️">🕵️</button>
+                <button class="avatar-option" type="button" data-avatar="🔍">🔍</button>
+                <button class="avatar-option" type="button" data-avatar="🤖">🤖</button>
+                <button class="avatar-option" type="button" data-avatar="👽">👽</button>
+                <button class="avatar-option" type="button" data-avatar="🦊">🦊</button>
+                <button class="avatar-option" type="button" data-avatar="🦉">🦉</button>
+              </div>
+            </div>
+
+            <button
+              class="btn btn--primary btn--lg btn--full"
+              type="submit"
+              style="margin-top: 20px"
+            >
+              Начать охоту
+            </button>
+          </form>
+        </div>
+
+        <div id="profileStatsView" hidden>
+          <div class="profile-hero">
+            <span class="avatar avatar--xl" id="profileAvatarBig">🕵️</span>
+            <div>
+              <h2 id="profileNameDisplay" style="margin-bottom: 0">Игрок</h2>
+              <span style="color: var(--muted); font-size: 0.9rem">Охотник на ботов</span>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <strong id="statGames">0</strong><span>Игр сыграно</span>
+            </div>
+            <div class="profile-stat">
+              <strong id="statBots">0</strong><span>Поймано ботов</span>
+            </div>
+            <div class="profile-stat">
+              <strong id="statBest">0</strong><span>Лучший результат</span>
+            </div>
+          </div>
+          <div
+            class="profile-reset"
+            style="margin-top: 20px; border-top: 1px solid var(--line); padding-top: 20px"
+          >
+            <button class="btn btn--danger-ghost" id="resetProfileButton" type="button">
+              Сбросить профиль
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- МОДАЛКА ПОДЕЛИТЬСЯ -->
+    <div class="modal" id="shareModal" hidden>
+      <section class="modal__panel" role="dialog">
+        <button class="modal-close" type="button" data-modal-close>✕</button>
+        <span class="modal-kicker">Похвастайся результатом</span>
+        <h2>Поделиться игрой</h2>
+        <p class="modal-lead">
+          Отправь другу ссылку — он увидит твой результат и сможет сыграть сам.
+        </p>
+
+        <div class="share-preview">
+          <span class="share-preview__avatar" id="shareAvatar">🕵️</span>
+          <div>
+            <strong id="shareName">Игрок</strong>
+            <p>Мой рекорд: <b id="shareScore">0 ботов</b></p>
+          </div>
+        </div>
+
+        <label class="form-label" for="shareLink">Ссылка на игру</label>
+        <div style="display: flex; gap: 8px; margin-top: 5px">
+          <input class="text-input" id="shareLink" type="text" readonly />
+          <button class="btn btn--primary" id="copyLinkBtn" type="button">Копировать</button>
+        </div>
+        <p
+          id="copyStatus"
+          style="color: var(--success); font-size: 0.8rem; margin-top: 8px; font-weight: 600"
+        ></p>
+      </section>
+    </div>
+  </body>
+</html>

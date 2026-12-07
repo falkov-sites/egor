@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>WEBSTART — сайты с помощью ИИ | Егор Крюковский</title>
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+    <style>
+        :root {
+            --bg: #0d0d19; --panel: #19172b; --txt: #f7f5ff; --muted: #b7b3cc;
+            --lime: #c9ff54; --purple: #7653e8; --danger: #ff6b6b; --success: #4ade80;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.6 Arial, sans-serif; overflow-x: hidden; }
+        a { color: inherit; text-decoration: none; }
+        .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
+        
+        /* ===== ПОЛОСА ПРОГРЕССА ===== */
+        #progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: var(--lime); width: 0%; z-index: 9999; transition: width 0.1s ease-out; box-shadow: 0 0 10px rgba(201, 255, 84, 0.5); }
+
+        /* Живой фон */
+        .hero { position: relative; overflow: hidden; padding: 75px 0 60px; background: radial-gradient(ellipse at 85% 20%, #7653e866, transparent 40%); }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; opacity: 0.5; }
+        .blob-1 { background: var(--purple); width: 400px; height: 400px; top: -100px; left: -100px; animation: float1 12s infinite alternate ease-in-out; }
+        .blob-2 { background: var(--lime); width: 350px; height: 350px; bottom: -50px; right: -50px; animation: float2 15s infinite alternate ease-in-out; opacity: 0.3; }
+        @keyframes float1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 40px) scale(1.1); } }
+        @keyframes float2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-60px, -40px) scale(1.2); } }
+        
+        /* Бегущая строка */
+        .marquee-container { overflow: hidden; white-space: nowrap; background: #151526; border-top: 1px solid #ffffff10; border-bottom: 1px solid #ffffff10; padding: 15px 0; position: relative; z-index: 2; }
+        .marquee-content { display: inline-block; animation: marquee 25s linear infinite; font-weight: bold; color: var(--muted); font-size: 1.1rem; letter-spacing: 0.1em; }
+        .marquee-content span { margin-right: 40px; }
+        .marquee-content span i { color: var(--lime); font-style: normal; margin-left: 40px; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Общие стили */
+        nav { position: sticky; top: 0; background: #11111eee; border-bottom: 1px solid #ffffff20; z-index: 10; backdrop-filter: blur(10px); }
+        .navin { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; }
+        .logo { font-size: 1.35rem; font-weight: 900; }
+        .logo span, h1 em { color: var(--lime); }
+        .links { display: flex; gap: 18px; font-size: .9rem; }
+        .btn { display: inline-block; border: 0; border-radius: 999px; background: var(--lime); color: #151522; padding: 12px 19px; font-weight: bold; cursor: pointer; transition: 0.2s; text-align: center; font-family: inherit; font-size: 14px;}
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn.alt { background: transparent; color: white; border: 1px solid #ffffff30; }
+        .btn.tg { background: #229ED9; color: white; }
+        .btn.tg:hover { background: #1a7ba8; }
+        
+        .heroGrid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 35px; align-items: center; position: relative; z-index: 1; }
+        .eyebrow { color: var(--lime); font-size: .82rem; font-weight: bold; letter-spacing: .08em; }
+        h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: .98; letter-spacing: -.05em; margin: 18px 0; }
+        .lead, .muted { color: var(--muted); }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 25px 0; }
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pill { background: #ffffff12; padding: 7px 11px; border-radius: 30px; font-size: .82rem; }
+        
+        .students-counter { display: inline-flex; align-items: center; gap: 10px; background: #ffffff10; border: 1px solid #ffffff20; padding: 8px 16px; border-radius: 30px; margin-top: 20px; font-size: 0.9rem; }
+        .students-counter .avatars { display: flex; }
+        .students-counter .avatars span { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--lime)); margin-left: -8px; border: 2px solid var(--bg); }
+        .students-counter .avatars span:first-child { margin-left: 0; }
+        .students-counter b { color: var(--lime); }
+        
+        /* МАКЕТ БРАУЗЕРА */
+        .mock { border: 1px solid #ffffff25; border-radius: 26px; padding: 20px; background: linear-gradient(145deg, #35276a, #151526); box-shadow: 0 25px 70px #0006; }
+        .browser { background: #0c0c18; border-radius: 16px; padding: 12px; }
+        .dots { color: #a9a1cb; }
+        .fake { background: linear-gradient(135deg, #3d2a77, #19162b); padding: 25px; border-radius: 12px; min-height: 220px; }
+        .fake h3 { font-size: 2rem; line-height: 1.1; margin: 10px 0; min-height: 70px; }
+        .line { height: 7px; width: 70%; background: #ffffff35; border-radius: 9px; margin: 10px 0; }
+        .line.short { width: 45%; }
+        
+        /* ПЕЧАТНАЯ МАШИНКА */
+        .typewriter-text { color: var(--lime); }
+        .typewriter-cursor { display: inline-block; width: 3px; height: 1em; background-color: var(--lime); margin-left: 4px; animation: blink 1s step-end infinite; vertical-align: text-bottom; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        section { padding: 70px 0; }
+        .light { background: #f3f0ff; color: #17152a; }
+        .light .muted, .light p { color: #625e74; }
+        .kicker { color: #9bff3f; font-weight: bold; text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; }
+        .light .kicker { color: #6145c5; }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 10px 0; }
+        .head { max-width: 700px; margin-bottom: 30px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .card { padding: 22px; border-radius: 20px; border: 1px solid #ffffff20; background: linear-gradient(150deg, #201d38, #131320); display: flex; flex-direction: column; position: relative; }
+        .light .card { background: white; border-color: #e4dff1; }
+        .ico { font-size: 1.8rem; background: #7653e833; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; margin-bottom: 15px; }
+        .card p { color: var(--muted); font-size: .93rem; flex-grow: 1; }
+        .light .card p { color: #625e74; }
+        
+        .price { font-size: 1.8rem; font-weight: 900; margin: 14px 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;}
+        .period-text { font-size: 1rem; font-weight: normal; color: var(--muted); }
+        
+        .badge-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+        .badge { display: inline-block; font-size: 0.72rem; padding: 5px 10px; border-radius: 8px; font-weight: bold; white-space: nowrap; }
+        .badge-curador { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid #4ade80; }
+        .badge-self { background: rgba(255, 255, 255, 0.06); color: #b7b3cc; border: 1px solid #ffffff30; }
+        .badge-sale { background: var(--danger); color: #fff; font-weight: 800; animation: pulse-badge 1.5s infinite; box-shadow: 0 0 20px rgba(255, 107, 107, 0.5); }
+        @keyframes pulse-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        
+        .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+        
+        .lab-wrap { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .lab-tabs { display: flex; gap: 8px; background: var(--panel); padding: 6px; border-radius: 14px; border: 1px solid #ffffff20; width: fit-content; }
+        .lab-tab { padding: 10px 20px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: bold; color: var(--muted); transition: 0.2s; border: none; background: transparent; font-family: inherit; }
+        .lab-tab.active { background: var(--lime); color: #151522; }
+        .lab-tab:hover:not(.active) { color: var(--txt); }
+        
+        .lab-panel { display: none; }
+        .lab-panel.active { display: block; animation: fadeSlide 0.3s ease; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+        .formbox { background: var(--panel); padding: 24px; border: 1px solid #ffffff20; border-radius: 20px; }
+        label { display: block; margin: 13px 0 5px; font-weight: bold; font-size: .88rem; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #494362; background: #10101d; color: white; border-radius: 10px; font: inherit; font-size: 14px; }
+        textarea { min-height: 70px; resize: vertical; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lime); }
+        .output { white-space: pre-wrap; background: #0d0c18; border: 1px solid #ffffff20; padding: 16px; border-radius: 12px; margin: 16px 0 12px; color: #e9e4ff; font-size: .88rem; min-height: 120px; max-height: 320px; overflow-y: auto; line-height: 1.5; font-family: monospace; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        .lib-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+        .lib-filter { padding: 8px 16px; border-radius: 20px; border: 1px solid #ffffff30; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; font-family: inherit; transition: 0.2s; }
+        .lib-filter.active { background: var(--lime); color: #151522; border-color: var(--lime); font-weight: bold; }
+        .lib-filter:hover:not(.active) { border-color: var(--lime); color: var(--lime); }
+        
+        .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+        .lib-card { background: var(--panel); border: 1px solid #ffffff20; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; transition: 0.2s; }
+        .lib-card:hover { border-color: var(--lime); transform: translateY(-3px); }
+        .lib-card .lib-cat { font-size: 11px; color: var(--lime); text-transform: uppercase; letter-spacing: 0.08em; font-weight: bold; margin-bottom: 8px; }
+        .lib-card h4 { font-size: 1rem; margin: 0 0 8px 0; line-height: 1.3; }
+        .lib-card .lib-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; flex-grow: 1; }
+        .lib-card .lib-actions { display: flex; gap: 8px; }
+        .lib-card .lib-actions button { flex: 1; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: bold; cursor: pointer; font-family: inherit; transition: 0.2s; border: none; }
+        .lib-card .lib-actions .show-btn { background: transparent; color: var(--lime); border: 1px solid var(--lime); }
+        .lib-card .lib-actions .show-btn:hover { background: rgba(201, 255, 84, 0.1); }
+        .lib-card .lib-actions .copy-btn { background: var(--lime); color: #151522; }
+        .lib-card .lib-actions .copy-btn:hover { background: #b0e63a; }
+        .lib-card .lib-actions .copy-btn.copied { background: var(--success); }
+        
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+        .modal.open { display: flex; }
+        .modal-box { background: var(--panel); border: 1px solid #ffffff30; border-radius: 20px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 30px; position: relative; }
+        .modal-box h3 { margin: 0 0 8px 0; font-size: 1.3rem; }
+        .modal-box .modal-cat { color: var(--lime); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: bold; margin-bottom: 16px; }
+        .modal-box .modal-text { background: #0d0c18; border: 1px solid #ffffff20; padding: 20px; border-radius: 12px; font-family: monospace; font-size: 0.85rem; line-height: 1.6; white-space: pre-wrap; color: #e9e4ff; margin: 16px 0; }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: white; font-size: 24px; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .modal-close:hover { background: #ffffff15; }
+        .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--success); color: #000; padding: 12px 24px; border-radius: 30px; font-weight: bold; opacity: 0; transition: 0.3s; z-index: 3000; pointer-events: none; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        
+        .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+        .step { border-top: 2px solid var(--purple); padding-top: 15px; }
+        .step b { color: var(--lime); display: block; font-size: 1.3rem; }
+        .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .featured { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); position: relative;}
+        .featured::before { content: 'Выбор большинства'; position: absolute; top: -12px; left: 20px; background: var(--lime); color: #000; font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: bold; }
+        
+        ul { padding-left: 20px; color: var(--muted); }
+        li { margin: 8px 0; }
+        
+        .billing-toggle { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 30px; background: var(--panel); padding: 10px 20px; border-radius: 30px; width: fit-content; margin: 0 auto 30px auto; border: 1px solid #ffffff20; }
+        .billing-toggle label { margin: 0; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); font-weight: normal;}
+        .billing-toggle input[type="radio"] { display: none; }
+        .billing-toggle input[type="radio"]:checked + span { color: var(--lime); font-weight: bold; }
+        .billing-toggle .discount { color: #ff6b6b; font-size: 12px; background: rgba(255,107,107,0.1); padding: 2px 8px; border-radius: 10px; margin-left: 5px; }
+        
+        .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .fit-card { padding: 28px; border-radius: 20px; border: 1px solid #ffffff20; background: var(--panel); }
+        .fit-card.yes { border-color: rgba(74, 222, 128, 0.4); background: linear-gradient(150deg, #16241c, #131320); }
+        .fit-card.no { border-color: rgba(255, 107, 107, 0.4); background: linear-gradient(150deg, #2a1818, #131320); }
+        .fit-card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px 0; font-size: 1.3rem; }
+        .fit-card.yes h3 { color: #4ade80; }
+        .fit-card.no h3 { color: var(--danger); }
+        .fit-card ul { list-style: none; padding: 0; margin: 0; }
+        .fit-card li { padding: 10px 0; border-bottom: 1px solid #ffffff10; font-size: 0.95rem; color: #e4e0f0; display: flex; gap: 10px; }
+        .fit-card li:last-child { border-bottom: none; }
+        .fit-card.yes li::before { content: '✓'; color: #4ade80; font-weight: bold; flex-shrink: 0; }
+        .fit-card.no li::before { content: '✕'; color: var(--danger); font-weight: bold; flex-shrink: 0; }
+        
+        .about-author { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; background: var(--panel); border: 1px solid #ffffff20; border-radius: 24px; padding: 40px; }
+        .author-avatar { width: 220px; height: 220px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--lime)); display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; color: #151522; border: 5px solid var(--lime); box-shadow: 0 0 40px rgba(201, 255, 84, 0.3); }
+        .author-info h3 { font-size: 1.8rem; margin: 0 0 10px 0; }
+        .author-info .author-role { color: var(--lime); font-size: 0.95rem; margin-bottom: 18px; font-weight: bold; }
+        .author-info p { color: var(--muted); margin-bottom: 14px; }
+        
+        /* КЕЙСЫ */
+        .case-block { background: linear-gradient(145deg, #1f1b36, #151526); border: 1px solid #7653e855; border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; box-shadow: 0 0 60px rgba(118, 83, 232, 0.15); margin-bottom: 40px; }
+        .case-info h3 { font-size: 1.8rem; margin: 0 0 8px 0; }
+        .case-info .case-sub { color: var(--lime); font-size: 0.9rem; margin-bottom: 20px; font-weight: bold; }
+        .case-steps { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+        .case-step { display: flex; gap: 12px; align-items: flex-start; }
+        .case-step .num { background: var(--lime); color: #000; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; font-size: 0.85rem; }
+        .case-step p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+        .case-step b { color: var(--txt); }
+        .case-result { background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.4); padding: 16px 20px; border-radius: 14px; margin: 20px 0; }
+        .case-result span { color: var(--success); font-weight: bold; font-size: 0.85rem; display: block; margin-bottom: 4px; }
+        .case-result p { margin: 0; color: var(--txt); }
+        .case-preview { background: linear-gradient(135deg, #2a1b4d, #151526); border: 1px solid #ffffff20; border-radius: 18px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; position: relative; overflow: hidden; }
+        .case-preview .big-emoji { font-size: 5rem; margin-bottom: 16px; }
+        .case-preview h4 { font-size: 1.3rem; margin: 0 0 8px 0; }
+        .case-preview p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+        .case-preview .badge-preview { position: absolute; top: 16px; right: 16px; background: var(--lime); color: #000; font-size: 0.7rem; font-weight: bold; padding: 4px 10px; border-radius: 8px; }
+        
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .review-card { background: var(--panel); border: 1px solid #ffffff20; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+        .review-header { display: flex; align-items: center; gap: 12px; }
+        .review-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #35276a, #151526); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--lime); border: 2px solid #ffffff30; }
+        .review-name { font-weight: bold; font-size: 1rem; }
+        .review-role { font-size: 0.8rem; color: var(--muted); }
+        .review-stars { color: var(--lime); font-size: 0.9rem; letter-spacing: 2px; }
+        .review-text { font-size: 0.95rem; color: #e4e0f0; font-style: italic; }
+
+        .quiz-wrap { background: var(--panel); border: 1px solid #ffffff20; border-radius: 24px; padding: 40px; max-width: 760px; margin: 0 auto; }
+        .quiz-step { display: none; }
+        .quiz-step.active { display: block; animation: fadeSlide 0.4s ease; }
+        .quiz-progress { display: flex; gap: 8px; margin-bottom: 24px; }
+        .quiz-progress span { flex: 1; height: 4px; background: #ffffff20; border-radius: 2px; transition: background 0.3s; }
+        .quiz-progress span.done { background: var(--lime); }
+        .quiz-q { font-size: 1.3rem; font-weight: bold; margin-bottom: 20px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+        .quiz-option { padding: 14px 18px; border: 1px solid #ffffff30; border-radius: 12px; background: #10101d; cursor: pointer; transition: 0.2s; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+        .quiz-option:hover { border-color: var(--lime); background: rgba(201, 255, 84, 0.05); }
+        .quiz-option.selected { border-color: var(--lime); background: rgba(201, 255, 84, 0.1); color: var(--lime); }
+        .quiz-option .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #ffffff50; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .quiz-option.selected .radio { border-color: var(--lime); }
+        .quiz-option.selected .radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); }
+        .quiz-btn-row { display: flex; gap: 12px; justify-content: space-between; }
+        .quiz-result { text-align: center; }
+        .quiz-result .res-emoji { font-size: 4rem; margin-bottom: 16px; }
+        .quiz-result h3 { font-size: 1.6rem; margin: 0 0 10px 0; color: var(--lime); }
+        .quiz-result .res-course { font-size: 1.2rem; font-weight: bold; margin: 16px 0 8px 0; }
+        .quiz-result .res-price { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+        .quiz-result .res-desc { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+        .quiz-promo { display: inline-block; background: rgba(201, 255, 84, 0.1); border: 1px dashed var(--lime); color: var(--lime); padding: 10px 20px; border-radius: 12px; font-weight: bold; margin-bottom: 20px; font-size: 0.95rem; }
+        
+        /* КАЛЬКУЛЯТОР */
+        .calc-box { background: var(--panel); border: 1px solid #ffffff20; border-radius: 24px; padding: 40px; max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .calc-input-area label { font-size: 1.1rem; margin-bottom: 15px; display: block; }
+        .calc-slider { width: 100%; -webkit-appearance: none; height: 6px; background: #ffffff20; border-radius: 5px; outline: none; margin: 20px 0; }
+        .calc-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); cursor: pointer; box-shadow: 0 0 10px rgba(201,255,84,0.5); }
+        .calc-val-display { font-size: 1.5rem; font-weight: bold; color: var(--lime); margin-bottom: 20px; }
+        .calc-results { background: #10101d; border: 1px solid #ffffff20; border-radius: 16px; padding: 24px; text-align: center; }
+        .calc-results .res-label { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+        .calc-results .res-number { font-size: 2rem; font-weight: 900; color: var(--success); margin-bottom: 20px; }
+        
+        /* СЛАЙДЕР ДО/ПОСЛЕ */
+        .compare-container { position: relative; width: 100%; max-width: 800px; height: 400px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 2px solid #ffffff20; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .compare-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; }
+        
+        .img-before { background: #fff; color: #000; padding: 30px; font-family: 'Times New Roman', serif; }
+        .img-before h1 { color: red; font-size: 2rem; margin: 0; }
+        .img-before p { color: blue; font-size: 1rem; }
+        .img-before .ugly-box { background: yellow; border: 3px dashed red; padding: 10px; margin-top: 20px; }
+
+        .img-after { background: var(--bg); color: #fff; padding: 30px; font-family: Arial, sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; width: 50%; overflow: hidden; border-right: 3px solid var(--lime); }
+        .img-after h1 { color: var(--lime); font-size: 2.5rem; margin: 0 0 10px 0; font-weight: 900;}
+        .img-after p { color: var(--muted); font-size: 1.1rem; margin-bottom: 20px; }
+        .img-after .btn { font-size: 14px; }
+
+        .compare-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 10; margin: 0; }
+        .compare-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: var(--lime); border-radius: 50%; z-index: 5; pointer-events: none; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000; box-shadow: 0 0 15px rgba(0,0,0,0.5); }
+        .compare-handle::before { content: '↔'; font-size: 20px; }
+
+        #backToTop { position: fixed; bottom: 20px; left: 20px; width: 50px; height: 50px; border-radius: 50%; background: var(--panel); color: var(--lime); border: 2px solid var(--lime); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; box-shadow: 0 10px 30px rgba(201, 255, 84, 0.2); font-weight: bold; }
+        #backToTop.show { opacity: 1; visibility: visible; }
+        #backToTop:hover { transform: translateY(-5px); background: var(--lime); color: #151522; }
+
+        /* НЕЙРОКУРАТОР */
+        #chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: Arial, sans-serif; }
+        #chat-toggle { width: 60px; height: 60px; border-radius: 50%; background: var(--lime); color: #151522; border: none; font-size: 24px; cursor: pointer; box-shadow: 0 10px 30px rgba(201, 255, 84, 0.3); transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+        #chat-toggle:hover { transform: scale(1.05); }
+        #chat-window { display: none; width: 360px; height: 550px; background: var(--panel); border: 1px solid #ffffff30; border-radius: 20px; position: absolute; bottom: 80px; right: 0; box-shadow: 0 20px 50px #0009; overflow: hidden; display: flex; flex-direction: column; }
+        .chat-header { background: #201d38; padding: 15px 20px; border-bottom: 1px solid #ffffff20; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .chat-header button { background: none; border: none; color: white; font-size: 20px; cursor: pointer; }
+        
+        .chat-body { padding: 20px; overflow-y: auto; flex-grow: 1; display: flex; flex-direction: column; gap: 12px; }
+        .bot-msg { background: #2a2743; padding: 12px 16px; border-radius: 16px; border-bottom-left-radius: 4px; font-size: 14px; line-height: 1.4; align-self: flex-start; max-width: 85%; }
+        .user-msg { background: var(--purple); padding: 12px 16px; border-radius: 16px; border-bottom-right-radius: 4px; font-size: 14px; line-height: 1.4; align-self: flex-end; max-width: 85%; }
+        
+        .typing-indicator { display: flex; gap: 4px; padding: 12px 16px; background: #2a2743; border-radius: 16px; border-bottom-left-radius: 4px; align-self: flex-start; width: fit-content; }
+        .typing-indicator span { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: typing 1.4s infinite ease-in-out both; }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+        
+        .chat-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .chat-options button { background: transparent; border: 1px solid var(--lime); color: var(--lime); padding: 6px 12px; border-radius: 12px; font-size: 12px; cursor: pointer; transition: 0.2s; font-family: inherit; }
+        .chat-options button:hover { background: rgba(201, 255, 84, 0.1); }
+        
+        .chat-input-area { display: flex; padding: 15px; border-top: 1px solid #ffffff20; background: #151526; gap: 10px; }
+        .chat-input-area input { flex-grow: 1; padding: 10px 15px; border: 1px solid #494362; background: #10101d; color: white; border-radius: 20px; font-size: 14px; outline: none; }
+        .chat-input-area input:focus { border-color: var(--lime); }
+        .chat-input-area button { background: var(--lime); color: #151522; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: 0.2s; }
+        .chat-input-area button:hover { transform: scale(1.05); }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        
+        @media(max-width: 850px) {
+            .heroGrid, .lab, .contact, .fit-grid, .about-author, .case-block, .calc-box { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: repeat(3, 1fr); }
+            .links { gap: 10px; font-size: .8rem; }
+            .author-avatar { width: 150px; height: 150px; font-size: 3rem; margin: 0 auto; }
+            .about-author { text-align: center; }
+            .compare-container { height: 300px; }
+            .img-after h1 { font-size: 1.5rem; }
+        }
+        @media(max-width: 580px) {
+            .links { display: none; }
+            .navin { flex-wrap: wrap; }
+            .hero { padding: 48px 0; }
+            .steps { grid-template-columns: 1fr; }
+            section { padding: 50px 0; }
+            #chat-window { width: 90vw; right: 5vw; bottom: 90px; }
+            .billing-toggle { flex-direction: column; border-radius: 20px; }
+            .about-author, .case-block, .quiz-wrap, .lab-panel .formbox, .calc-box { padding: 20px; }
+            .lab-tabs { width: 100%; }
+            .lab-tab { flex: 1; padding: 10px 8px; font-size: 13px; }
+            .row-2 { grid-template-columns: 1fr; }
+            #backToTop { width: 40px; height: 40px; bottom: 15px; left: 15px; }
+            .compare-container { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+
+    <nav>
+        <div class="wrap navin">
+            <a class="logo" href="#home">WEB<span>START</span></a>
+            <div class="links">
+                <a href="#about">Обо мне</a>
+                <a href="#case">Кейсы</a>
+                <a href="#compare">До/После</a>
+                <a href="#courses">Курсы</a>
+                <a href="#lab">Prompt Lab</a>
+                <a href="#pricing">Тарифы</a>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <a class="btn tg" href="https://t.me/krugerfreddyr" target="_blank" rel="noopener">✈️ Telegram</a>
+                <a class="btn" href="#pricing">Выбрать тариф</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <div class="wrap heroGrid">
+            <div>
+                <div class="eyebrow">✦ ОНЛАЙН-ШКОЛА · САЙТЫ + ИИ</div>
+                <h1>СОЗДАЙ СВОЙ ПЕРВЫЙ САЙТ <em>ЗА 14 ДНЕЙ</em></h1>
+                <p class="lead">Освой Tilda, научись писать промпты и используй нейросети для текстов, идей и дизайна. Собери проект для портфолио или собственного бизнеса.</p>
+                <div class="actions">
+                    <a class="btn" href="#pricing">Выбрать тариф →</a>
+                    <a class="btn tg" href="https://t.me/krugerfreddyr" target="_blank" rel="noopener">✈️ Задать вопрос</a>
+                </div>
+                <div class="pills">
+                    <span class="pill">◷ 14 дней практики</span>
+                    <span class="pill">✦ Tilda + нейросети</span>
+                    <span class="pill">▣ Проект в портфолио</span>
+                </div>
+                <div class="students-counter">
+                    <div class="avatars"><span></span><span></span><span></span><span></span><span></span></div>
+                    <span><b>500+</b> учеников уже прошли обучение</span>
+                </div>
+            </div>
+            
+            <!-- 3D МАКЕТ С ПЕЧАТНОЙ МАШИНКОЙ -->
+            <div class="mock-wrap" style="perspective: 1000px;">
+                <div class="mock" id="tilt-mock">
+                    <div style="position: absolute; bottom: -20px; right: -20px; width: 100px; height: 200px; background: #1c1826; border: 4px solid #2a2635; border-radius: 20px; z-index: -1; transform: rotate(10deg);"></div>
+                    <div class="browser">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+                            <div class="dots" style="font-size: 10px;">● ● ●</div>
+                            <div style="flex-grow: 1; background: #ffffff10; border-radius: 6px; padding: 4px 12px; font-size: 10px; color: #a9a1cb; display: flex; align-items: center; gap: 6px;">
+                                🔒 egor.falkov.pw/text-trening
+                            </div>
+                        </div>
+                        <div class="fake" style="position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center;">
+                            <div style="position: absolute; top: 15px; right: 15px; display: flex; gap: 10px; opacity: 0.3;">
+                                <span style="font-size: 20px;">✦</span>
+                                <span style="font-size: 20px;">▣</span>
+                            </div>
+                            <small style="color:var(--lime); font-weight: bold; letter-spacing: 1px;">ПРОЕКТ УЧЕНИЦЫ</small>
+                            <h3>Идея превращается<br>в <span class="typewriter-text" id="typewriter"></span><span class="typewriter-cursor"></span></h3>
+                            <div class="line" style="width: 90%;"></div>
+                            <div class="line short" style="width: 60%;"></div>
+                            <a href="https://egor.falkov.pw/text-trening/" target="_blank" rel="noopener" class="btn" style="margin-top: 15px; width: fit-content; font-size: 12px; padding: 8px 16px;">Смотреть проект ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>Tilda <i>✦</i></span>
+            <span>ChatGPT <i>✦</i></span>
+            <span>Figma <i>✦</i></span>
+            <span>Midjourney <i>✦</i></span>
+            <span>Веб-дизайн <i>✦</i></span>
+            <span>Промпт-инжиниринг <i>✦</i></span>
+            <span>Адаптив <i>✦</i></span>
+            <span>Tilda <i>✦</i></span>
+            <span>ChatGPT <i>✦</i></span>
+            <span>Figma <i>✦</i></span>
+            <span>Midjourney <i>✦</i></span>
+            <span>Веб-дизайн <i>✦</i></span>
+            <span>Промпт-инжиниринг <i>✦</i></span>
+            <span>Адаптив <i>✦</i></span>
+        </div>
+    </div>
+
+    <section id="about" class="fade-in">
+        <div class="wrap">
+            <div class="head">
+                <div class="kicker">Знакомство</div>
+                <h2>Обо мне</h2>
+            </div>
+            <div class="about-author">
+                <div class="author-avatar">ЕК</div>
+                <div class="author-info">
+                    <h3>Привет, я — Егор Крюковский 👋</h3>
+                    <p class="author-role">Автор курса WEBSTART · Веб-дизайнер</p>
+                    <p>Я начинал с полного нуля: без IT-образования, без связей, без «волшебной кнопки». Первый сайт собрал сам за вечер в Tilda — и это изменило всё. Появились первые клиенты, первый доход и уверенность в своих силах.</p>
+                    <p>Сейчас я делаю сайты для малого бизнеса, обучаю новичков и веду Telegram <a href="https://t.me/krugerfreddyr" target="_blank" style="color:var(--lime); font-weight:bold;">@krugerfreddyr</a>. В курсе нет выдуманных кейсов — только то, что я проверил на себе и своих учениках.</p>
+                    <a class="btn tg" href="https://t.me/krugerfreddyr" target="_blank" rel="noopener">✈️ Написать мне</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК КЕЙСОВ (ОБНОВЛЕН: Алиса + Николай) -->
+    <section id="case" class="light fade-in" style="background:#ece7ff;">
+        <div class="wrap">
+            <div class="head">
+                <div class="kicker">Реальные результаты</div>
+                <h2>Кейсы учеников</h2>
+                <p class="muted">Как наши ученики с нуля делают интерактивные проекты</p>
+            </div>
+            
+            <!-- КЕЙС 1: АЛИСА -->
+            <div class="case-block" style="background: linear-gradient(145deg, #fff, #f3f0ff); border-color:#7653e855;">
+                <div class="case-info" style="color:#17152a;">
+                    <h3 style="color:#17152a;">Семенова Алиса, 14 лет</h3>
+                    <p class="case-sub" style="color:#7653e8;">Ученица курса «Сайт под ключ»</p>
+                    <div class="case-steps">
+                        <div class="case-step"><div class="num" style="background:#7653e8; color:#fff;">1</div><p style="color:#625e74;"><b style="color:#17152a;">Было:</b> начинала с нуля, не знала, что такое HTML</p></div>
+                        <div class="case-step"><div class="num" style="background:#7653e8; color:#fff;">2</div><p style="color:#625e74;"><b style="color:#17152a;">Что сделала:</b> прошла путь от новичка до создания полезных интерактивных сайтов</p></div>
+                        <div class="case-step"><div class="num" style="background:#7653e8; color:#fff;">3</div><p style="color:#625e74;"><b style="color:#17152a;">Результат:</b> рабочий проект FactCheck — тренажёр для проверки фактов</p></div>
+                    </div>
+                    <div class="case-result" style="background: rgba(118,83,232,0.08); border-color: rgba(118,83,232,0.3);">
+                        <span style="color:#7653e8;">ЧТО УМЕЕТ ПРОЕКТ</span>
+                        <p style="color:#17152a;">Интерактивные задания, проверка ответов, адаптив. Живёт по адресу <b>egor.falkov.pw/factcheck</b>.</p>
+                    </div>
+                    <a class="btn" href="https://egor.falkov.pw/factcheck/" target="_blank" rel="noopener" style="background:#7653e8; color:#fff;">Открыть проект Алисы →</a>
+                </div>
+                <div class="case-preview" style="background: linear-gradient(135deg, #7653e8, #3d2a77);">
+                    <div class="badge-preview">LIVE</div>
+                    <div class="big-emoji">🔍</div>
+                    <h4>Тренажёр FactCheck</h4>
+                    <p>Интерактивные задания и проверка фактов</p>
+                    <a class="btn" href="https://egor.falkov.pw/factcheck/" target="_blank" rel="noopener" style="background:#c9ff54; color:#151522;">Смотреть вживую ↗</a>
+                </div>
+            </div>
+
+            <!-- КЕЙС 2: НИКОЛАЙ -->
+            <div class="case-block" style="background: linear-gradient(145deg, #fff, #f3f0ff); border-color:#7653e855; margin-bottom: 0;">
+                <div class="case-info" style="color:#17152a;">
+                    <h3 style="color:#17152a;">Смаков Николай, 25 лет</h3>
+                    <p class="case-sub" style="color:#7653e8;">Ученик курса «Сайт под ключ»</p>
+                    <div class="case-steps">
+                        <div class="case-step"><div class="num" style="background:#7653e8; color:#fff;">1</div><p style="color:#625e74;"><b style="color:#17152a;">Было:</b> хотел сменить сферу и освоить веб-разработку</p></div>
+                        <div class="case-step"><div class="num" style="background:#7653e8; color:#fff;">2</div><p style="color:#625e74;"><b style="color:#17152a;">Что сделал:</b> освоил структуру, логику и дизайн на курсе с куратором</p></div>
+                        <div class="case-step"><div class="num" style="background:#7653e8; color:#fff;">3</div><p style="color:#625e74;"><b style="color:#17152a;">Результат:</b> проект SchoolCheck — сервис для проверки школ</p></div>
+                    </div>
+                    <div class="case-result" style="background: rgba(118,83,232,0.08); border-color: rgba(118,83,232,0.3);">
+                        <span style="color:#7653e8;">ЧТО УМЕЕТ ПРОЕКТ</span>
+                        <p style="color:#17152a;">Удобный интерфейс, поиск и проверка данных, адаптив под мобилки. Живёт по адресу <b>egor.falkov.pw/schoolcheck</b>.</p>
+                    </div>
+                    <a class="btn" href="https://egor.falkov.pw/schoolcheck/#/" target="_blank" rel="noopener" style="background:#7653e8; color:#fff;">Открыть проект Николая →</a>
+                </div>
+                <div class="case-preview" style="background: linear-gradient(135deg, #2b5876, #4e4376);">
+                    <div class="badge-preview">LIVE</div>
+                    <div class="big-emoji">🏫</div>
+                    <h4>Сервис SchoolCheck</h4>
+                    <p>Проверка и поиск информации о школах</p>
+                    <a class="btn" href="https://egor.falkov.pw/schoolcheck/#/" target="_blank" rel="noopener" style="background:#c9ff54; color:#151522;">Смотреть вживую ↗</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- СЛАЙДЕР ДО/ПОСЛЕ -->
+    <section id="compare" class="fade-in" style="padding: 70px 0;">
+        <div class="wrap">
+            <div class="head" style="text-align:center; margin: 0 auto 30px auto;">
+                <div class="kicker">Магия обучения</div>
+                <h2>Как меняются сайты после курса</h2>
+                <p class="muted">Подвиньте ползунок, чтобы увидеть разницу между «до» и «после»</p>
+            </div>
+            <div class="compare-container">
+                <div class="compare-img img-before">
+                    <h1>Сайт новичка</h1>
+                    <p>Привет! Я делаю сайты быстро и дешево.</p>
+                    <div class="ugly-box">Мои услуги: Сайты, Лендинги, Магазины.</div>
+                    <p style="font-size: 10px; color: grey; margin-top: 20px;">Сделано в конструкторе без дизайна</p>
+                </div>
+                <div class="compare-img img-after" id="after-img">
+                    <h1>СОЗДАЮ САЙТЫ,<br>КОТОРЫЕ ПРОДАЮТ</h1>
+                    <p>Современный дизайн, структура, адаптив под телефоны.</p>
+                    <span class="btn" style="pointer-events:none;">Обсудить проект</span>
+                </div>
+                <input type="range" min="0" max="100" value="50" class="compare-slider" id="compare-slider">
+                <div class="compare-handle" id="compare-handle"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="fade-in">
+        <div class="wrap">
+            <div class="head">
+                <div class="kicker">Мнения учеников</div>
+                <h2>Отзывы тех, кто уже прошёл курс</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">М</div>
+                        <div>
+                            <div class="review-name">Мария, 27 лет</div>
+                            <div class="review-role">Фрилансер</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Пришла с нулевыми знаниями. Егор объясняет всё очень доступно, без сложных терминов. Сделала свой первый сайт для мастера маникюра, уже получила оплату!»</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">Д</div>
+                        <div>
+                            <div class="review-name">Дмитрий, 19 лет</div>
+                            <div class="review-role">Студент</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Куратор очень помог с проверкой домашних заданий. Разобрали все мои ошибки по полочкам. Особенно круто, что есть обратная связь, а не просто "посмотри видео".»</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">С</div>
+                        <div>
+                            <div class="review-name">Светлана, 35 лет</div>
+                            <div class="review-role">Владелец бизнеса</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Делала сайт для своей студии йоги. Боялась, что не разберусь в Tilda. Но всё оказалось интуитивно понятно, а нейросети помогли написать крутые тексты.»</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="fade-in" style="background:#1a0f33;">
+        <div class="wrap">
+            <div class="head" style="text-align:center; margin: 0 auto 30px auto;">
+                <div class="kicker">Подбор за 30 секунд</div>
+                <h2>Какой курс мне подойдёт?</h2>
+                <p class="muted">Ответьте на 3 вопроса — получите рекомендацию и промокод.</p>
+            </div>
+            <div class="quiz-wrap">
+                <div class="quiz-progress">
+                    <span class="active-step done"></span><span></span><span></span>
+                </div>
+                <div class="quiz-step active" data-step="1">
+                    <div class="quiz-q">1. Есть ли у вас опыт в создании сайтов или IT?</div>
+                    <div class="quiz-options" data-name="experience">
+                        <div class="quiz-option" data-value="none"><div class="radio"></div>Совсем нет, я с нуля</div>
+                        <div class="quiz-option" data-value="basic"><div class="radio"></div>Что-то пробовал(а), но мало</div>
+                        <div class="quiz-option" data-value="strong"><div class="radio"></div>Да, уверенно работаю</div>
+                    </div>
+                    <div class="quiz-btn-row"><span></span><button class="btn" type="button" onclick="quizNext(1)" disabled id="btn1">Далее →</button></div>
+                </div>
+                <div class="quiz-step" data-step="2">
+                    <div class="quiz-q">2. Сколько времени в день готовы уделять?</div>
+                    <div class="quiz-options" data-name="time">
+                        <div class="quiz-option" data-value="30min"><div class="radio"></div>30 минут</div>
+                        <div class="quiz-option" data-value="1-2h"><div class="radio"></div>1–2 часа</div>
+                        <div class="quiz-option" data-value="3h+"><div class="radio"></div>3+ часа</div>
+                    </div>
+                    <div class="quiz-btn-row"><button class="btn alt" type="button" onclick="quizBack(2)">← Назад</button><button class="btn" type="button" onclick="quizNext(2)" disabled id="btn2">Далее →</button></div>
+                </div>
+                <div class="quiz-step" data-step="3">
+                    <div class="quiz-q">3. Какая ваша главная цель?</div>
+                    <div class="quiz-options" data-name="goal">
+                        <div class="quiz-option" data-value="self"><div class="radio"></div>Для себя, хобби</div>
+                        <div class="quiz-option" data-value="freelance"><div class="radio"></div>Фриланс и заработок</div>
+                        <div class="quiz-option" data-value="business"><div class="radio"></div>Сайт для своего бизнеса</div>
+                    </div>
+                    <div class="quiz-btn-row"><button class="btn alt" type="button" onclick="quizBack(3)">← Назад</button><button class="btn" type="button" onclick="quizFinish()" disabled id="btn3">Узнать результат →</button></div>
+                </div>
+                <div class="quiz-step" data-step="result" id="quizResult"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lab" class="fade-in" style="background:radial-gradient(ellipse at 10% 30%,#7653e833,transparent 45%)">
+        <div class="wrap">
+            <div class="head">
+                <div class="kicker">Интерактивный инструмент</div>
+                <h2>AI Prompt Lab</h2>
+                <p class="lead">Конструктор промптов + библиотека готовых шаблонов. Выбирай, копируй и вставляй в ChatGPT / Claude / Midjourney.</p>
+            </div>
+
+            <div class="lab-tabs" style="margin-bottom: 24px;">
+                <button class="lab-tab active" data-tab="builder" type="button">🛠 Конструктор</button>
+                <button class="lab-tab" data-tab="library" type="button">📚 Библиотека (14)</button>
+            </div>
+
+            <div class="lab-panel active" id="panel-builder">
+                <div class="lab">
+                    <div class="formbox">
+                        <label for="task">Тип задачи</label>
+                        <select id="task">
+                            <option value="landing">Структура лендинга</option>
+                            <option value="headline">Заголовки и подзаголовки</option>
+                            <option value="services">Описание услуг</option>
+                            <option value="about">Текст «О нас»</option>
+                            <option value="cta">CTA-кнопки и призывы</option>
+                            <option value="colors">Цветовая палитра</option>
+                            <option value="fonts">Шрифтовая пара</option>
+                            <option value="audience">Анализ целевой аудитории</option>
+                            <option value="content">Идеи для контента</option>
+                            <option value="seo">SEO-описание</option>
+                        </select>
+                        <div class="row-2">
+                            <div>
+                                <label for="style">Стиль</label>
+                                <select id="style">
+                                    <option>Минимализм</option>
+                                    <option>Премиальный</option>
+                                    <option>Яркий и экспериментальный</option>
+                                    <option>Технологичный, тёмный</option>
+                                    <option>Дружелюбный и тёплый</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="tone">Тон</label>
+                                <select id="tone">
+                                    <option>Профессиональный</option>
+                                    <option>Дружеский</option>
+                                    <option>Продающий</option>
+                                    <option>Экспертный</option>
+                                    <option>Ироничный</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row-2">
+                            <div>
+                                <label for="length">Длина</label>
+                                <select id="length">
+                                    <option>Коротко (до 100 слов)</option>
+                                    <option>Средне (100–300 слов)</option>
+                                    <option>Развёрнуто (300+ слов)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="format">Формат</label>
+                                <select id="format">
+                                    <option>Список</option>
+                                    <option>Таблица</option>
+                                    <option>Просто текст</option>
+                                    <option>JSON / структура</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label for="aud">Целевая аудитория</label>
+                        <input id="aud" value="Малый бизнес и фрилансеры">
+                        <label for="context">Свой контекст (что важно учесть)</label>
+                        <textarea id="context" placeholder="Например: бренд кофейни, аудитория 20–35, ценят атмосферу и качество"></textarea>
+                        <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+                            <button class="btn" id="generate" type="button">Собрать промпт →</button>
+                            <button class="btn alt" id="copy" type="button">📋 Скопировать</button>
+                        </div>
+                        <p class="muted" id="copyStatus" style="font-size: 0.85rem; margin-top: 8px;"></p>
+                    </div>
+                    <div class="formbox" style="position: sticky; top: 90px;">
+                        <label style="margin-top: 0;">Готовый промпт</label>
+                        <div class="output" id="output"></div>
+                        <p class="muted" style="font-size: 0.82rem;">Вставьте этот текст в ChatGPT, Claude или другую LLM.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lab-panel" id="panel-library">
+                <div class="lib-filters">
+                    <button class="lib-filter active" data-cat="all" type="button">Все</button>
+                    <button class="lib-filter" data-cat="site" type="button">🌐 Сайт</button>
+                    <button class="lib-filter" data-cat="text" type="button">✍️ Тексты</button>
+                    <button class="lib-filter" data-cat="design" type="button">🎨 Дизайн</button>
+                    <button class="lib-filter" data-cat="marketing" type="button">📈 Маркетинг</button>
+                    <button class="lib-filter" data-cat="ai" type="button">🤖 Для ИИ</button>
+                </div>
+                <div class="lib-grid" id="libGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="promptModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()" type="button">×</button>
+            <div class="modal-cat" id="modalCat"></div>
+            <h3 id="modalTitle"></h3>
+            <div class="modal-text" id="modalText"></div>
+            <div class="modal-actions">
+                <button class="btn" onclick="copyModal()" type="button">📋 Скопировать промпт</button>
+                <button class="btn alt" onclick="closeModal()" type="button">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">✅ Скопировано!</div>
+
+    <section id="courses" class="fade-in">
+        <div class="wrap">
+            <div class="head">
+                <div class="kicker">Каталог обучения</div>
+                <h2>Выбери свой курс</h2>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div class="ico">⚡</div>
+                    <div class="badge-group"><span class="badge badge-self">⚪ Без куратора</span></div>
+                    <h3>Сайт-визитка за 2 часа</h3>
+                    <p>Создание простой страницы по шаблону, основные блоки, тексты и публикация.</p>
+                    <div class="price">990 ₽</div>
+                    <a class="btn" href="#pricing">Купить</a>
+                </article>
+                <article class="card" style="border-color: var(--lime); box-shadow: 0 0 20px rgba(201,255,84,0.15);">
+                    <div class="ico">▣</div>
+                    <div class="badge-group">
+                        <span class="badge badge-sale">🔥 Спецпредложение</span>
+                        <span class="badge badge-curador">🟢 С куратором</span>
+                    </div>
+                    <h3>Сайт под ключ за 14 дней</h3>
+                    <p>Полноценный проект: Tilda, структура, дизайн, нейросети, адаптация. Куратор проверяет задания.</p>
+                    <div class="price">25 000 ₽</div>
+                    <a class="btn" href="#pricing">Купить со скидкой →</a>
+                </article>
+                <article class="card">
+                    <div class="ico">✦</div>
+                    <div class="badge-group"><span class="badge badge-self">⚪ Без куратора</span></div>
+                    <h3>Нейросети и промпт-инжиниринг</h3>
+                    <p>Как формулировать запросы, создавать тексты и улучшать результаты ИИ.</p>
+                    <div class="price">4 990 ₽</div>
+                    <a class="btn" href="#lab">Попробовать</a>
+                </article>
+                <article class="card">
+                    <div class="ico">◈</div>
+                    <div class="badge-group"><span class="badge badge-self">⚪ Без куратора</span></div>
+                    <h3>Веб-дизайн с нейросетями</h3>
+                    <p>Композиция, типографика, палитры, прототипирование и визуальный стиль сайта.</p>
+                    <div class="price">7 990 ₽</div>
+                    <a class="btn" href="#pricing">Купить</a>
+                </article>
+                <article class="card">
+                    <div class="ico">💼</div>
+                    <div class="badge-group"><span class="badge badge-curador">🟢 С куратором</span></div>
+                    <h3>Первые клиенты на фрилансе</h3>
+                    <p>Портфолио, общение с заказчиком, бриф и коммерческое предложение.</p>
+                    <div class="price">5 990 ₽</div>
+                    <a class="btn" href="#pricing">Купить</a>
+                </article>
+                <article class="card">
+                    <div class="ico">⚙️</div>
+                    <div class="badge-group"><span class="badge badge-self">⚪ Без куратора</span></div>
+                    <h3>Автоматизация с ИИ</h3>
+                    <p>Практические сценарии для контента и повторяющихся рабочих задач.</p>
+                    <div class="price">6 990 ₽</div>
+                    <a class="btn" href="#pricing">Купить</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="program" class="fade-in">
+        <div class="wrap">
+            <div class="head"><div class="kicker">План обучения</div><h2>От идеи до готового сайта</h2></div>
+            <div class="steps">
+                <div class="step"><b>01</b><strong>Старт и идея</strong><p class="muted">Выбор ниши и цели.</p></div>
+                <div class="step"><b>02</b><strong>Промпты</strong><p class="muted">Тексты и структура с ИИ.</p></div>
+                <div class="step"><b>03</b><strong>Дизайн</strong><p class="muted">Блоки, цвет, типографика.</p></div>
+                <div class="step"><b>04</b><strong>Проверка</strong><p class="muted">Мобильная версия и формы.</p></div>
+                <div class="step"><b>05</b><strong>Портфолио</strong><p class="muted">Публикация и презентация.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="light fade-in">
+        <div class="wrap">
+            <div class="head" style="text-align:center; margin: 0 auto 30px auto;">
+                <div class="kicker">Честно о курсе</div>
+                <h2>Кому подойдёт, а кому — нет</h2>
+            </div>
+            <div class="fit-grid">
+                <div class="fit-card yes" style="background:#f0fdf4;"><h3 style="color:#166534;">✅ Подойдёт, если вы…</h3>
+                    <ul>
+                        <li style="color:#17152a; border-color:#d1fae5;">Готовы уделять 1–2 часа в день</li>
+                        <li style="color:#17152a; border-color:#d1fae5;">Хотите собрать реальный проект</li>
+                        <li style="color:#17152a; border-color:#d1fae5;">Не боитесь задавать вопросы</li>
+                        <li style="color:#17152a; border-color:#d1fae5;">Ищете инструмент для фриланса</li>
+                    </ul>
+                </div>
+                <div class="fit-card no" style="background:#fef2f2;"><h3 style="color:#991b1b;">❌ Не подойдёт, если вы…</h3>
+                    <ul>
+                        <li style="color:#17152a; border-color:#fee2e2;">Хотите сайт за 1 день</li>
+                        <li style="color:#17152a; border-color:#fee2e2;">Ждёте мгновенного заработка</li>
+                        <li style="color:#17152a; border-color:#fee2e2;">Не готовы делать ДЗ</li>
+                        <li style="color:#17152a; border-color:#fee2e2;">Ищете «волшебную кнопку»</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР ОКУПАЕМОСТИ -->
+    <section id="calculator" class="fade-in" style="padding: 70px 0;">
+        <div class="wrap">
+            <div class="head" style="text-align:center; margin: 0 auto 30px auto;">
+                <div class="kicker">Выгодно ли это?</div>
+                <h2>Калькулятор окупаемости</h2>
+                <p class="muted">Узнайте, как быстро окупится курс, если вы начнете брать заказы</p>
+            </div>
+            <div class="calc-box">
+                <div class="calc-input-area">
+                    <label>Сколько сайтов в месяц вы планируете делать?</label>
+                    <div class="calc-val-display"><span id="calc-sites-val">1</span> сайт(а)</div>
+                    <input type="range" min="1" max="5" value="1" class="calc-slider" id="calc-sites">
+                    <p class="muted" style="font-size: 0.85rem;">* Средняя стоимость сайта на фрилансе: <b>15 000 ₽</b></p>
+                </div>
+                <div class="calc-results">
+                    <div class="res-label">Ваш потенциальный доход в месяц:</div>
+                    <div class="res-number" id="calc-income">15 000 ₽</div>
+                    <div class="res-label">Курс «Сайт под ключ» (25 000 ₽) окупится за:</div>
+                    <div class="res-number" id="calc-payback" style="color: var(--lime);">2 сайта</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="fade-in">
+        <div class="wrap">
+            <div class="head" style="text-align:center; margin: 0 auto 30px auto;">
+                <div class="kicker">Стоимость</div>
+                <h2>Выбери свой формат</h2>
+            </div>
+            <div class="billing-toggle">
+                <label><input type="radio" name="billing" value="monthly" checked onchange="updatePrices('monthly')"><span>ЗА 1 МЕСЯЦ (3 платежа)</span></label>
+                <label><input type="radio" name="billing" value="upfront" onchange="updatePrices('upfront')"><span>ЗА 3 МЕСЯЦА <span class="discount">-10%</span></span></label>
+            </div>
+            <div class="pricing">
+                <article class="card">
+                    <h3>Самостоятельный</h3>
+                    <p>Для тех, кто учится в своём темпе.</p>
+                    <div class="price"><span class="price-val" data-monthly="5 000 ₽" data-upfront="13 500 ₽">5 000 ₽</span><span class="period-text"> / за 1 месяц</span></div>
+                    <ul><li>Видеоуроки</li><li>Проект</li><li>Доступ 3 мес.</li><li>Без куратора</li></ul>
+                    <a class="btn alt" href="#contact">Заявка</a>
+                </article>
+                <article class="card featured">
+                    <h3>С куратором</h3>
+                    <p>Обратная связь и разборы.</p>
+                    <div class="price"><span class="price-val" data-monthly="8 333 ₽" data-upfront="22 500 ₽">8 333 ₽</span><span class="period-text"> / за 1 месяц</span></div>
+                    <ul><li><strong>Всё из «Самостоятельного»</strong></li><li>Проверка ДЗ</li><li>3 разбора</li><li>Встречи</li><li>Чат</li></ul>
+                    <a class="btn" href="#contact">Заявка</a>
+                </article>
+                <article class="card">
+                    <h3>Индивидуальный</h3>
+                    <p>Максимум внимания.</p>
+                    <div class="price"><span class="price-val" data-monthly="13 000 ₽" data-upfront="35 100 ₽">13 000 ₽</span><span class="period-text"> / за 1 месяц</span></div>
+                    <ul><li><strong>Всё из «С куратором»</strong></li><li>Персональные созвоны</li><li>Разбор вашего сайта</li><li>Гибкий график</li></ul>
+                    <a class="btn alt" href="#contact">Заявка</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="fade-in" style="background: linear-gradient(135deg, #16241c, #131320); padding: 50px 0;">
+        <div class="wrap" style="display: flex; align-items: center; gap: 30px; flex-wrap: wrap; justify-content: center; text-align: center;">
+            <div style="font-size: 5rem; filter: drop-shadow(0 0 20px rgba(74, 222, 128, 0.4));">🛡️</div>
+            <div style="max-width: 700px;">
+                <h2 style="color: #4ade80; margin-bottom: 10px; font-size: 2rem;">Гарантия возврата 14 дней</h2>
+                <p style="color: var(--txt); font-size: 1.1rem; margin-bottom: 10px;">Мы уверены в качестве обучения. Если вам не подойдёт формат или вы поймёте, что это «не ваше» — просто напишите нам в течение 14 дней после старта.</p>
+                <p style="color: var(--muted); font-size: 0.95rem;"><b>Вернём 100% оплаты без лишних вопросов.</b> Ваш риск равен нулю.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="light" style="background: #e8e3ff;">
+        <div class="wrap">
+            <div class="head"><div class="kicker">Наставничество</div><h2>Как работает куратор</h2></div>
+            <div class="benefits">
+                <div><div class="ico">⏱</div><b>Проверка ДЗ</b><p>2 рабочих дня.</p></div>
+                <div><div class="ico">📋</div><b>3 разбора</b><p>По этапам проекта.</p></div>
+                <div><div class="ico">📅</div><b>1 встреча/нед</b><p>Групповой созвон.</p></div>
+                <div><div class="ico">💬</div><b>Общий чат</b><p>Оперативные вопросы.</p></div>
+                <div><div class="ico">✅</div><b>Чек-лист</b><p>Оценка качества.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="wrap">
+            <div class="head"><div class="kicker">FAQ</div><h2>Частые вопросы</h2></div>
+            <details><summary>Нужен ли опыт программирования?</summary><p>Нет, достаточно базовых навыков работы с компьютером. Я сам начинал с нуля, поэтому знаю, как объяснить сложное простыми словами.</p></details>
+            <details><summary>Разница между курсами за 990 и 25 000?</summary><p>990 ₽ — самостоятельный мини-курс. 25 000 ₽ — полная программа с куратором, где проверяют домашние задания.</p></details>
+            <details><summary>Гарантирует ли курс заработок?</summary><p>Нет. Курс даёт вам навыки и портфолио. Доход зависит только от вашего желания искать клиентов и применять знания.</p></details>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="wrap contact">
+            <div>
+                <div class="kicker">Первый шаг</div>
+                <h2>Есть идея для сайта?</h2>
+                <p class="lead">Оставь заявку — обсудим цель и подберём формат.</p>
+                <a class="btn tg" href="https://t.me/krugerfreddyr" target="_blank" rel="noopener" style="margin-top: 10px;">✈️ @krugerfreddyr</a>
+            </div>
+            <form class="formbox" id="form">
+                <label for="name">Имя</label><input id="name" required placeholder="Имя">
+                <label for="contact">Email или Telegram</label><input id="contact" required placeholder="Контакт">
+                <label for="course">Курс</label>
+                <select id="course">
+                    <option>Сайт под ключ (25 000 ₽)</option>
+                    <option>Сайт-визитка (990 ₽)</option>
+                    <option>Нейросети и промпты (4 990 ₽)</option>
+                    <option>Веб-дизайн с ИИ (7 990 ₽)</option>
+                    <option>Первые клиенты (5 990 ₽)</option>
+                    <option>Автоматизация с ИИ (6 990 ₽)</option>
+                </select>
+                <label for="msg">Комментарий</label>
+                <textarea id="msg" placeholder="Цель (необязательно)"></textarea>
+                <button class="btn" type="submit">Подготовить заявку →</button>
+                <p class="muted" id="status">Демо-форма не отправляет данные на сервер.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <a class="logo" href="#home">WEB<span>START</span></a>
+            <p>Создавай. Развивайся. Практикуйся. · Автор: Егор Крюковский</p>
+            <p style="margin-top:10px;"><a href="https://t.me/krugerfreddyr" target="_blank" style="color: var(--lime);">✈️ @krugerfreddyr</a></p>
+        </div>
+    </footer>
+
+    <button id="backToTop" title="Наверх" aria-label="Наверх">↑</button>
+
+    <!-- НЕЙРОКУРАТОР -->
+    <div id="chat-widget">
+        <div id="chat-window">
+            <div class="chat-header">
+                <span>Нейрокуратор</span>
+                <button id="chat-close" type="button">×</button>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="bot-msg">Привет! Я нейрокуратор Егора. Могу рассказать про курсы, цены или помочь с выбором. О чем поговорим?</div>
+                <div class="chat-options" id="chat-options">
+                    <button type="button" data-query="цены">Сколько стоит?</button>
+                    <button type="button" data-query="куратор">Кто такой куратор?</button>
+                    <button type="button" data-query="сложно">Мне сложно дается</button>
+                    <button type="button" data-query="связь">Связаться с Егором</button>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Напишите сообщение..." autocomplete="off">
+                <button type="button" id="chat-send">➤</button>
+            </div>
+        </div>
+        <button id="chat-toggle" type="button">💬</button>
+    </div>
+
+    <script>
+        // ===== 1. ПЕЧАТНАЯ МАШИНКА =====
+        const words = ["сайт", "бизнес", "портфолио", "будущее"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById("typewriter");
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const pauseEnd = 2000;
+        const pauseStart = 500;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) {
+                typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let delay = isDeleting ? deletingSpeed : typingSpeed;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                delay = pauseEnd;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                delay = pauseStart;
+            }
+            setTimeout(type, delay);
+        }
+        setTimeout(type, 1000);
+
+        // ===== 2. СЛАЙДЕР ДО/ПОСЛЕ =====
+        const compareSlider = document.getElementById('compare-slider');
+        const afterImg = document.getElementById('after-img');
+        const compareHandle = document.getElementById('compare-handle');
+
+        compareSlider.addEventListener('input', (e) => {
+            const value = e.target.value;
+            afterImg.style.width = `${value}%`;
+            compareHandle.style.left = `${value}%`;
+        });
+
+        // ===== 3. КАЛЬКУЛЯТОР ОКУПАЕМОСТИ =====
+        const calcSlider = document.getElementById('calc-sites');
+        const calcSitesVal = document.getElementById('calc-sites-val');
+        const calcIncome = document.getElementById('calc-income');
+        const calcPayback = document.getElementById('calc-payback');
+        const avgPrice = 15000;
+        const coursePrice = 25000;
+
+        calcSlider.addEventListener('input', (e) => {
+            const sites = parseInt(e.target.value);
+            calcSitesVal.textContent = sites;
+            
+            const income = sites * avgPrice;
+            calcIncome.textContent = income.toLocaleString('ru-RU') + ' ₽';
+
+            const payback = coursePrice / income;
+            if (payback <= 1) {
+                calcPayback.textContent = 'Меньше 1 месяца!';
+            } else {
+                calcPayback.textContent = payback.toFixed(1) + ' месяца';
+            }
+        });
+
+        // ===== ОСТАЛЬНАЯ ЛОГИКА САЙТА =====
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+
+            if (scrollTop > 400) {
+                document.getElementById('backToTop').classList.add('show');
+            } else {
+                document.getElementById('backToTop').classList.remove('show');
+            }
+        });
+
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function updatePrices(mode) {
+            document.querySelectorAll('.price').forEach(el => {
+                const priceVal = el.querySelector('.price-val');
+                const periodText = el.querySelector('.period-text');
+                if (!priceVal) return;
+                if (mode === 'monthly') {
+                    priceVal.textContent = priceVal.getAttribute('data-monthly');
+                    if (periodText) periodText.textContent = ' / за 1 месяц';
+                } else {
+                    priceVal.textContent = priceVal.getAttribute('data-upfront');
+                    if (periodText) periodText.textContent = ' / за 3 месяца';
+                }
+            });
+        }
+
+        const $ = id => document.getElementById(id);
+
+        document.querySelectorAll('.lab-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.lab-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.lab-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                $('panel-' + tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        const taskTemplates = {
+            landing: (d) => `Ты — опытный UX/UI дизайнер и копирайтер. Составь структуру лендинга для проекта: "${d.context || 'сайт для малого бизнеса'}".\nАудитория: ${d.aud}\nСтиль: ${d.style}\nТон: ${d.tone}\nФормат ответа: ${d.format}\n\nДай:\n1. Список из 7–10 блоков сверху вниз с целью каждого\n2. Для каждого блока — заголовок и 1–2 предложения текста (${d.length})\n3. Рекомендации по визуалу и CTA\nНе выдумывай факты о компании — если чего-то не хватает, задай уточняющие вопросы.`,
+            headline: (d) => `Ты — профессиональный копирайтер. Придумай 10 заголовков и 5 подзаголовков для сайта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nАудитория: ${d.aud}\nСтиль: ${d.style}\nТон: ${d.tone}\nФормат: ${d.format}\n\nТребования:\n- Каждый заголовок до 8 слов\n- Используй разные приёмы: выгода, вопрос, цифра, эмоция, интрига\n- Покажи, какой заголовок для какого случая лучше\nОбъясни коротко, почему каждый работает.`,
+            services: (d) => `Ты — маркетолог и копирайтер. Напиши описания услуг для сайта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nАудитория: ${d.aud}\nТон: ${d.tone}\nДлина: ${d.length}\n\nДля каждой услуги:\n- Название (до 5 слов)\n- Подзаголовок (1 предложение)\n- Описание (3–5 предложений) с акцентом на выгоду клиента\n- CTA\n\nДай 5 услуг, которые логично предложить в этой нише.`,
+            about: (d) => `Ты — копирайтер с опытом в брендинге. Напиши текст «О нас» для сайта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nАудитория: ${d.aud}\nСтиль: ${d.style}\nТон: ${d.tone}\nДлина: ${d.length}\n\nСтруктура:\n1. Цепляющее первое предложение\n2. Кто мы и зачем (2–3 предложения)\n3. Что отличает от конкурентов (2–3 пункта)\n4. Призыв к действию\n\nНе используй клише «команда профессионалов». Пиши живо и по делу.`,
+            cta: (d) => `Ты — специалист по конверсии. Придумай CTA-кнопки и тексты-призывы для сайта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nАудитория: ${d.aud}\nТон: ${d.tone}\nФормат: ${d.format}\n\nДай:\n- 10 вариантов кнопок (до 4 слов)\n- 5 вариантов подписей под кнопкой\n- 5 вариантов заголовков перед CTA-блоком\n- Для каждого — коротко объясни, почему работает\n\nИзбегай «Отправить», «Купить» — используй выгоду и любопытство.`,
+            colors: (d) => `Ты — арт-директор. Подбери цветовую палитру для сайта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nСтиль: ${d.style}\nАудитория: ${d.aud}\nТон: ${d.tone}\n\nДай:\n1. Основной цвет (HEX + название)\n2. Акцентный цвет (HEX)\n3. Фон (светлый и тёмный варианты)\n4. Цвет текста\n5. Дополнительные 2–3 цвета\n\nДля каждого объясни, что он передаёт. Покажи пример сочетания. Дай рекомендации по контрасту для доступности.`,
+            fonts: (d) => `Ты — типограф. Подбери шрифтовую пару для сайта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nСтиль: ${d.style}\nТон: ${d.tone}\n\nДай:\n- Заголовочный шрифт (название + почему подходит + альтернативы)\n- Текстовый шрифт (название + почему)\n- Размеры: H1, H2, H3, body, small\n- Межстрочный интервал и трекинг\n- Пример применения на первом экране\n\nОба шрифта — с Google Fonts или кириллицей.`,
+            audience: (d) => `Ты — маркетолог-аналитик. Проведи анализ целевой аудитории для проекта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nНиша: ${d.aud}\nФормат: ${d.format}\nДлина: ${d.length}\n\nОпиши:\n1. 2–3 портрета ЦА (возраст, профессия, боли, желания)\n2. Главные триггеры покупки\n3. Возражения и как их снять\n4. Каналы, где их искать\n5. Ключевые фразы, которые они используют\n\nБудь конкретен, не пиши общие фразы.`,
+            content: (d) => `Ты — контент-стратег. Предложи план контента для соцсетей проекта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nАудитория: ${d.aud}\nТон: ${d.tone}\nФормат: ${d.format}\n\nДай:\n1. 3 рубрики с описанием\n2. 10 конкретных идей постов\n3. 3 идеи Reels/Shorts\n4. 3 идеи для сторис\n5. Хэштеги (10–15)\n\nУчитывай, что аудитория: ${d.aud}.`,
+            seo: (d) => `Ты — SEO-специалист. Составь SEO-описание для страницы сайта.\nПроект: ${d.context || 'сайт для малого бизнеса'}\nАудитория: ${d.aud}\nТон: ${d.tone}\nДлина: ${d.length}\n\nДай:\n1. Title (до 60 символов)\n2. Meta description (до 155 символов)\n3. H1\n4. 3–5 подзаголовков H2\n5. Список из 15–20 ключевых запросов (с указанием частотности)\n6. Рекомендации по внутренним ссылкам\n\nНе спамь ключами.`,
+        };
+
+        function buildPrompt() {
+            const task = $("task").value;
+            const data = { aud: $("aud").value, style: $("style").value, tone: $("tone").value, length: $("length").value, format: $("format").value, context: $("context").value };
+            return (taskTemplates[task] || (() => "Промпт не найден"))(data);
+        }
+        function refresh() { $("output").textContent = buildPrompt(); }
+
+        ["task","aud","style","tone","length","format","context"].forEach(id => { $(id).addEventListener("input", refresh); });
+        $("generate").addEventListener("click", refresh);
+        $("copy").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(buildPrompt());
+                $("copyStatus").textContent = "✅ Скопировано в буфер обмена";
+                showToast("✅ Промпт скопирован!");
+                setTimeout(() => $("copyStatus").textContent = "", 3000);
+            } catch(e) { $("copyStatus").textContent = "❌ Не удалось скопировать."; }
+        });
+        refresh();
+
+        const promptsLibrary = [
+            { id: 1, cat: "site", catName: "🌐 Сайт", title: "Структура лендинга", desc: "Полный каркас лендинга с блоками, целями и текстом", text: `Ты — опытный UX/UI дизайнер и копирайтер. Составь структуру лендинга для проекта: "сайт кофейни в центре Москвы".\nАудитория: жители района 20–35 лет, ценят атмосферу и качество.\nСтиль: премиальный минимализм.\nТон: дружеский, но уверенный.\n\nДай:\n1. Список из 7–10 блоков сверху вниз с целью каждого\n2. Для каждого блока — заголовок и 1–2 предложения текста\n3. Рекомендации по визуалу и CTA\nНе выдумывай факты о компании — если чего-то не хватает, задай уточняющие вопросы.` },
+            { id: 2, cat: "text", catName: "✍️ Текст", title: "10 заголовков для лендинга", desc: "Цепляющие заголовки разными приёмами + объяснение, почему работают", text: `Ты — профессиональный копирайтер. Придумай 10 заголовков и 5 подзаголовков для сайта.\nПроект: онлайн-школа веб-дизайна.\nАудитория: новички 20–40 лет, хотят сменить профессию.\nТон: дружеский, но экспертный.\n\nТребования:\n- Каждый заголовок до 8 слов\n- Используй разные приёмы: выгода, вопрос, цифра, эмоция, интрига\n- Покажи, какой заголовок для какого случая лучше\nОбъясни коротко, почему каждый работает.` },
+            { id: 3, cat: "text", catName: "✍️ Текст", title: "Текст «О нас» без клише", desc: "Живой текст о компании, который не звучит как шаблон", text: `Ты — копирайтер с опытом в брендинге. Напиши текст «О нас» для сайта.\nПроект: студия веб-дизайна из 4 человек.\nАудитория: малый бизнес.\nСтиль: дружелюбный.\nТон: человеческий, без официоза.\nДлина: 150–200 слов.\n\nСтруктура:\n1. Цепляющее первое предложение\n2. Кто мы и зачем (2–3 предложения)\n3. Что отличает от конкурентов (2–3 пункта)\n4. Призыв к действию\n\nНе используй клише «команда профессионалов», «динамично развивающаяся». Пиши живо и по делу.` },
+            { id: 4, cat: "text", catName: "✍️ Текст", title: "CTA-кнопки, которые кликают", desc: "20+ вариантов кнопок и подписей с объяснением конверсии", text: `Ты — специалист по конверсии. Придумай CTA-кнопки и тексты-призывы для сайта.\nПроект: сайт психолога-консультанта.\nАудитория: женщины 25–45, тревожность, выгорание.\nТон: тёплый, поддерживающий.\n\nДай:\n- 10 вариантов кнопок (до 4 слов)\n- 5 вариантов подписей под кнопкой\n- 5 вариантов заголовков перед CTA-блоком\n- Для каждого — коротко объясни, почему работает\n\nИзбегай «Отправить», «Купить» — используй выгоду и заботу.` },
+            { id: 5, cat: "design", catName: "🎨 Дизайн", title: "Цветовая палитра под нишу", desc: "5 цветов с HEX, объяснением и проверкой контраста", text: `Ты — арт-директор. Подбери цветовую палитру для сайта.\nПроект: премиальный барбершоп.\nСтиль: брутальный минимализм, тёмная тема.\nАудитория: мужчины 25–45.\n\nДай:\n1. Основной цвет (HEX + название)\n2. Акцентный цвет (HEX)\n3. Фон (светлый и тёмный варианты)\n4. Цвет текста\n5. Дополнительные 2–3 цвета\n\nДля каждого объясни, что он передаёт. Покажи пример сочетания (кнопка + фон + текст). Дай рекомендации по контрасту для доступности (WCAG AA).` },
+            { id: 6, cat: "design", catName: "🎨 Дизайн", title: "Шрифтовая пара", desc: "Заголовочный + текстовый шрифт с размерами и примером", text: `Ты — типограф. Подбери шрифтовую пару для сайта.\nПроект: онлайн-журнал о дизайне.\nСтиль: современный, редакционный.\nТон: интеллектуальный, но не снобистский.\n\nДай:\n- Заголовочный шрифт (название + почему подходит + альтернативы)\n- Текстовый шрифт (название + почему)\n- Размеры: H1, H2, H3, body, small\n- Межстрочный интервал и трекинг\n- Пример применения на первом экране\n\nОба шрифта — с Google Fonts или кириллицей.` },
+            { id: 7, cat: "design", catName: "🎨 Дизайн", title: "Структура первого экрана", desc: "Что должно быть на Hero, чтобы не уходили", text: `Ты — UX-дизайнер. Спроектируй первый экран (Hero) для сайта.\nПроект: SaaS-сервис для автоматизации рассылок.\nАудитория: маркетологи в малом бизнесе.\nЦель: подписка на триал.\n\nДай:\n1. Структуру (заголовок, подзаголовок, кнопка, визуал)\n2. 3 варианта заголовков\n3. 3 варианта CTA\n4. Что показать на иллюстрации/скриншоте (и почему)\n5. Типичные ошибки, которых нужно избежать\n\nОбъясни, почему именно так — со ссылкой на принципы UX.` },
+            { id: 8, cat: "marketing", catName: "📈 Маркетинг", title: "Анализ целевой аудитории", desc: "2–3 портрета ЦА с болями, триггерами и каналами", text: `Ты — маркетолог-аналитик. Проведи анализ целевой аудитории.\nПроект: курс по созданию сайтов на Tilda.\nНиша: онлайн-образование.\n\nОпиши:\n1. 2–3 портрета ЦА (возраст, профессия, боли, желания)\n2. Главные триггеры покупки\n3. Возражения и как их снять\n4. Каналы, где их искать\n5. Ключевые фразы, которые они используют (для копирайтинга)\n\nБудь конкретен, не пиши общие фразы.` },
+            { id: 9, cat: "marketing", catName: "📈 Маркетинг", title: "План контента на месяц", desc: "Рубрики, 10 идей постов, Reels, сторис и хэштеги", text: `Ты — контент-стратег. Предложи план контента для соцсетей.\nПроект: онлайн-школа веб-дизайна.\nАудитория: новички 20–35 лет.\nТон: дружеский, с юмором.\n\nДай:\n1. 3 рубрики с описанием\n2. 10 конкретных идей постов (тема + 1-я строка)\n3. 3 идеи Reels/Shorts\n4. 3 идеи для сторис\n5. Хэштеги (10–15)\n\nУчитывай, что аудитория молодая — избегай канцелярита.` },
+            { id: 10, cat: "marketing", catName: "📈 Маркетинг", title: "SEO-описание страницы", desc: "Title, description, H1-H2, ключи с частотностью", text: `Ты — SEO-специалист. Составь SEO-описание для страницы сайта.\nПроект: услуги веб-дизайна в Казани.\nАудитория: малый бизнес.\n\nДай:\n1. Title (до 60 символов)\n2. Meta description (до 155 символов)\n3. H1\n4. 3–5 подзаголовков H2\n5. Список из 15–20 ключевых запросов (с указанием частотности: высоко/средне/низко)\n6. Рекомендации по внутренним ссылкам\n\nНе спамь ключами.` },
+            { id: 11, cat: "text", catName: "✍️ Текст", title: "Пост для Telegram / соцсетей", desc: "Структура поста с хуком, телом и CTA", text: `Ты — SMM-копирайтер. Напиши пост для Telegram-канала.\nТема: "5 ошибок новичка в веб-дизайне".\nАудитория: начинающие дизайнеры.\nТон: дружеский, но экспертный.\nДлина: 800–1200 знаков.\n\nСтруктура:\n1. Хук (1–2 предложения, цепляет с первой строки)\n2. Тело (список с 5 пунктами — коротко, по делу)\n3. Вывод (1–2 предложения)\n4. CTA (мягкий призыв, например, к комментарию или переходу по ссылке)\n\nДобавь 3–5 эмодзи по смыслу (не в каждой строке).` },
+            { id: 12, cat: "ai", catName: "🤖 Для ИИ", title: "Промпт для Midjourney / DALL-E", desc: "Структура запроса для генерации изображения", text: `Ты — специалист по промптам для Midjourney. Составь промпт для генерации.\nЗадача: обложка для статьи о веб-дизайне.\nСтиль: минимализм, тёмная тема, неоновые акценты.\n\nДай:\n1. Готовый промпт на английском (одна строка)\n2. Расшифровку: что каждый блок значит\n3. Параметры (--ar 16:9, --v 6 и т.д.)\n4. 2 альтернативных варианта с другим настроением\n\nИзбегай клише (например, "cyberpunk city" — уже избито).` },
+            { id: 13, cat: "ai", catName: "🤖 Для ИИ", title: "Улучшить текст с помощью ИИ", desc: "Промпт, который сделает ваш текст лучше, а не перепишет", text: `Ты — редактор с 10-летним опытом. Улучши мой текст, НЕ переписывая его полностью.\n\nЗадача:\n1. Найди 3–5 слабых мест (канцелярит, повторы, вода)\n2. Предложи точечные правки (не переписывай всё)\n3. Оцени текст по шкале 1–10 по критериям: ясность, живость, убедительность\n4. В конце дай финальную версию с внесёнными правками\n\nМой текст: [ВСТАВЬТЕ СВОЙ ТЕКСТ]` },
+            { id: 14, cat: "ai", catName: "🤖 Для ИИ", title: "Промпт для code review", desc: "Проверка кода / верстки с рекомендациями", text: `Ты — senior frontend-разработчик. Сделай code review.\n\nЧто проверить:\n1. Семантика HTML\n2. Доступность (a11y)\n3. Производительность\n4. Читаемость\n5. Потенциальные баги\n\nФормат:\n- Список проблем с указанием строки\n- Уровень критичности (critical / major / minor)\n- Как исправить (с примером кода)\n\nМой код:\n[ВСТАВЬТЕ КОД]` },
+        ];
+
+        function renderLibrary(filter = "all") {
+            const grid = $("libGrid");
+            const filtered = filter === "all" ? promptsLibrary : promptsLibrary.filter(p => p.cat === filter);
+            grid.innerHTML = filtered.map(p => `
+                <div class="lib-card">
+                    <div class="lib-cat">${p.catName}</div>
+                    <h4>${p.title}</h4>
+                    <p class="lib-desc">${p.desc}</p>
+                    <div class="lib-actions">
+                        <button class="show-btn" type="button" onclick="showPrompt(${p.id})">👁 Открыть</button>
+                        <button class="copy-btn" type="button" onclick="copyPrompt(${p.id}, this)">📋 Копировать</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        renderLibrary();
+
+        document.querySelectorAll('.lib-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.lib-filter').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderLibrary(btn.dataset.cat);
+            });
+        });
+
+        let currentModalId = null;
+        function showPrompt(id) {
+            const p = promptsLibrary.find(x => x.id === id);
+            if (!p) return;
+            currentModalId = id;
+            $("modalCat").textContent = p.catName;
+            $("modalTitle").textContent = p.title;
+            $("modalText").textContent = p.text;
+            $("promptModal").classList.add('open');
+        }
+        function closeModal() {
+            $("promptModal").classList.remove('open');
+            currentModalId = null;
+        }
+        $("promptModal").addEventListener('click', (e) => { if (e.target.id === 'promptModal') closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        async function copyModal() {
+            if (!currentModalId) return;
+            const p = promptsLibrary.find(x => x.id === currentModalId);
+            try {
+                await navigator.clipboard.writeText(p.text);
+                showToast("✅ Промпт скопирован!");
+            } catch(e) { showToast("❌ Ошибка копирования"); }
+        }
+
+        async function copyPrompt(id, btn) {
+            const p = promptsLibrary.find(x => x.id === id);
+            try {
+                await navigator.clipboard.writeText(p.text);
+                btn.classList.add('copied');
+                btn.textContent = '✓ Скопировано';
+                showToast("✅ Промпт скопирован!");
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.textContent = '📋 Копировать';
+                }, 2000);
+            } catch(e) { showToast("❌ Ошибка копирования"); }
+        }
+
+        function showToast(text) {
+            const toast = $("toast");
+            toast.textContent = text;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // КВИЗ
+        const quizAnswers = { experience: null, time: null, goal: null };
+        const quizSteps = document.querySelectorAll('.quiz-step');
+        document.querySelectorAll('.quiz-options').forEach(optionsBlock => {
+            const name = optionsBlock.getAttribute('data-name');
+            optionsBlock.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    optionsBlock.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    quizAnswers[name] = opt.getAttribute('data-value');
+                    const step = optionsBlock.closest('.quiz-step');
+                    const btn = step.querySelector('.quiz-btn-row .btn:last-child');
+                    if (btn) btn.disabled = false;
+                });
+            });
+        });
+        function updateProgress(step) {
+            document.querySelectorAll('.quiz-progress span').forEach((bar, i) => {
+                bar.classList.toggle('done', i < step);
+            });
+        }
+        function quizNext(step) {
+            quizSteps.forEach(s => s.classList.remove('active'));
+            const next = document.querySelector(`.quiz-step[data-step="${step + 1}"]`);
+            if (next) next.classList.add('active');
+            updateProgress(step + 1);
+        }
+        function quizBack(step) {
+            quizSteps.forEach(s => s.classList.remove('active'));
+            const prev = document.querySelector(`.quiz-step[data-step="${step - 1}"]`);
+            if (prev) prev.classList.add('active');
+            updateProgress(step - 1);
+        }
+        function quizFinish() {
+            const { experience, time, goal } = quizAnswers;
+            let result;
+            if (experience === 'none' && (time === '30min' || time === '1-2h') && goal === 'self') {
+                result = { emoji:'⚡', title:'Вам подойдёт «Сайт-визитка за 2 часа»', course:'Сайт-визитка', price:'990 ₽', desc:'Быстрый старт без давления.', link:'#pricing' };
+            } else if (goal === 'freelance' || goal === 'business') {
+                result = { emoji:'🚀', title:'Ваш выбор — «Сайт под ключ»', course:'Сайт под ключ (с куратором)', price:'от 8 333 ₽/мес', desc:'Полная программа с проверкой ДЗ.', link:'#pricing' };
+            } else if (experience === 'strong' && time === '3h+') {
+                result = { emoji:'🎯', title:'Вам подойдёт «Индивидуальный»', course:'Индивидуальное обучение', price:'от 13 000 ₽/мес', desc:'Максимум внимания.', link:'#pricing' };
+            } else {
+                result = { emoji:'✦', title:'Рекомендуем «Нейросети и промпты»', course:'Нейросети и промпты', price:'4 990 ₽', desc:'Хороший вход в профессию.', link:'#pricing' };
+            }
+            document.querySelector('.quiz-step[data-step="3"]').classList.remove('active');
+            const resultStep = $('quizResult');
+            resultStep.innerHTML = `
+                <div class="quiz-result">
+                    <div class="res-emoji">${result.emoji}</div>
+                    <h3>${result.title}</h3>
+                    <div class="res-course">${result.course}</div>
+                    <div class="res-price">${result.price}</div>
+                    <p class="res-desc">${result.desc}</p>
+                    <div class="quiz-promo">🎁 Промокод QUIZ10 — скидка 10%</div>
+                    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                        <a class="btn" href="${result.link}">Перейти к тарифам →</a>
+                        <button class="btn alt" onclick="location.reload()">Пройти заново</button>
+                    </div>
+                </div>
+            `;
+            resultStep.classList.add('active');
+            updateProgress(3);
+        }
+
+        // НЕЙРОКУРАТОР
+        const chatWindow = $("chat-window"), chatToggle = $("chat-toggle"), chatClose = $("chat-close"), chatBody = $("chat-body");
+        const chatInput = $("chat-input"), chatSend = $("chat-send");
+
+        chatToggle.addEventListener("click", () => { chatWindow.style.display = chatWindow.style.display === "flex" ? "none" : "flex"; });
+        chatClose.addEventListener("click", () => { chatWindow.style.display = "none"; });
+
+        function addMessage(text, className) {
+            const div = document.createElement("div");
+            div.className = className; div.textContent = text;
+            chatBody.appendChild(div); chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function showTyping() {
+            const div = document.createElement("div");
+            div.className = "typing-indicator"; div.id = "typing-indicator";
+            div.innerHTML = "<span></span><span></span><span></span>";
+            chatBody.appendChild(div); chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function removeTyping() {
+            const indicator = $("typing-indicator");
+            if (indicator) indicator.remove();
+        }
+
+        function getBotResponse(userText) {
+            const text = userText.toLowerCase();
+            if (text.match(/привет|здравствуй|хай|добрый/)) return "Привет! Рад тебя видеть. Я могу рассказать про наши курсы, цены или помочь определиться с выбором. Что тебя интересует?";
+            if (text.match(/цена|стоимость|сколько|оплат|руб|деньг|тариф/)) return "У нас есть 3 тарифа: Самостоятельный (от 5000 ₽/мес), С куратором (от 8333 ₽/мес) и Индивидуальный (от 13000 ₽/мес). Мини-курсы от 990 ₽. Можно оплатить сразу за 3 месяца со скидкой 10%. Подробнее в блоке «Тарифы»!";
+            if (text.match(/куратор|проверк|помощ|наставник/)) return "Куратор — это практикующий веб-дизайнер. Он проверяет ДЗ в течение 2 дней, объясняет ошибки, проводит 3 разбора проекта и отвечает на вопросы. Это как личный наставник!";
+            if (text.match(/сложно|не получается|тупой|тяжело|бросить|не понимаю/)) return "Не переживай, это нормально! Все начинают с нуля. В курсе мы разбиваем сложные темы на маленькие шаги. А если застрянешь — куратор всегда поможет. Главное — не бросать!";
+            if (text.match(/связ|телеграм|написать|человек|егор|автор/)) return "Конечно! Ты можешь написать автору курса Егору напрямую в Telegram: @krugerfreddyr. Он ответит на любые вопросы.";
+            if (text.match(/тильда|tilda|конструктор/)) return "Tilda — это очень простой конструктор сайтов. Работает по принципу «перетащи и отпусти». Программировать не нужно! Мы учим собирать на ней красивые сайты с нуля.";
+            if (text.match(/сертификат|диплом|документ/)) return "Да, после успешной защиты финального проекта ты получишь именной сертификат о прохождении курса. Его можно добавить в портфолио!";
+            return "Хм, интересный вопрос. Я пока еще учусь и не всё понимаю. Но я могу передать твой вопрос Егору! Напиши ему в Telegram: @krugerfreddyr. Или выбери одну из тем ниже:";
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            const optionsMenu = $("chat-options");
+            if (optionsMenu) optionsMenu.style.display = "none";
+            addMessage(text, "user-msg");
+            chatInput.value = "";
+            showTyping();
+            setTimeout(() => {
+                removeTyping();
+                addMessage(getBotResponse(text), "bot-msg");
+            }, 1000);
+        }
+
+        chatSend.addEventListener("click", sendMessage);
+        chatInput.addEventListener("keypress", (e) => { if (e.key === "Enter") sendMessage(); });
+
+        $("chat-options").addEventListener("click", (e) => {
+            if (e.target.tagName === "BUTTON") {
+                const query = e.target.getAttribute("data-query") || e.target.textContent;
+                $("chat-options").style.display = "none";
+                addMessage(e.target.textContent, "user-msg");
+                showTyping();
+                setTimeout(() => {
+                    removeTyping();
+                    addMessage(getBotResponse(query), "bot-msg");
+                }, 800);
+            }
+        });
+
+        // Анимация появления
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

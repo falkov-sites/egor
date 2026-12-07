@@ -1,0 +1,1 @@
+import{C as o}from"./CardsGrid-DJJhem7N.js";import{d as r,o as e,q as t}from"./vendor-BZ_Hdry-.js";import"./FlipCard-BggLSG1m.js";import"./index-BUN8QiPu.js";import"./katex-C2VIrnuv.js";const d=r({__name:"Gr8_GeometryView",setup(a){return(s,m)=>(e(),t(o,{jsonPath:"./json/grade8/gr8_geometry.json"}))}});export{d as default};

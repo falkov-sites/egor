@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon">
+    <title>Задание 3 ЕГЭ — Анализ текста</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="app-card">
+        <header class="card-top">
+          <div class="title-block">
+            <p class="eyebrow">ЕГЭ · Русский язык</p>
+            <h1 class="main-title">Задание 3: анализ текста</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn" id="themeBtn" type="button" title="Сменить тему">☀️</button>
+            <button class="rules-btn" id="diaryBtn" type="button" title="Дневник ошибок">📝 Дневник ошибок</button>
+            <button class="rules-btn" id="resetBtn" type="button">Сбросить прогресс</button>
+            <button class="rules-btn" id="rulesBtn" type="button">Правила игры</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Верно</span><strong id="correctCount">0</strong></div>
+            <div class="stat"><span class="stat-label">Ошибки</span><strong id="wrongCount">0</strong></div>
+            <div class="stat wide">
+              <span class="stat-label" id="progressLabel">Выбор класса</span>
+              <span class="stat-value" id="progressPercent">0%</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="grade-tabs" id="gradeTabs"></nav>
+
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+        <div class="workspace">
+          <aside class="sidebar" id="sidebar"></aside>
+          <main class="content" id="screen"></main>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модалка правил -->
+    <div class="modal-overlay hidden" id="rulesModal">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h2>Правила игры</h2>
+          <button class="modal-close" id="modalClose" type="button">✕</button>
+        </div>
+        <div class="modal-body">
+          <h3>1. Выбери класс</h3>
+          <p>Сверху — три вкладки: <b>4–5</b>, <b>7–8</b> и <b>10–11 классы</b>. Также на экране выбора класса есть <b>Тренажёр слабых тем</b>.</p>
+          <h3>2. Работай с текстом</h3>
+          <p>Слева — меню: <b>Задания</b>, <b>Теория</b> и (для 10–11) <b>Лайфхак</b>. Читаешь текст, отвечаешь на вопрос.</p>
+          <h3>3. Отметь верные утверждения</h3>
+          <p>Под текстом — пять утверждений. Нажми на те, что считаешь <b>верными</b>. Выбранные — жёлтые.</p>
+          <h3>4. Нажми «Проверить»</h3>
+          <p>Кнопка активируется только после выбора. Или нажми <b>Enter</b>.</p>
+          <h3>5. Читай разбор</h3>
+          <p>После проверки появится разбор. Каждый пункт <b>можно нажать</b> — раскроется объяснение, почему утверждение верное или неверное.</p>
+          <h3>6. Горячие клавиши</h3>
+          <ul>
+            <li><b>1–5</b> — выбрать / снять утверждение</li>
+            <li><b>Enter</b> — проверить или перейти к следующему</li>
+            <li><b>Esc</b> — закрыть модалку</li>
+          </ul>
+          <h3>7. Дневник ошибок</h3>
+          <p>Кнопка <b>📝 Дневник ошибок</b> в шапке — все утверждения, где ты ошибался, с объяснениями.</p>
+          <h3>8. Умная подсказка</h3>
+          <p>После <b>3 ошибок подряд</b> игра сама предложит открыть теорию.</p>
+          <h3>9. Тренажёр слабых тем</h3>
+          <p>Отдельный режим на экране выбора класса — собирает задания только по темам, где ты чаще всего ошибался.</p>
+          <h3>10. Прогресс</h3>
+          <p>Всё сохраняется в браузере — можно закрыть вкладку и вернуться.</p>
+          <div class="tip">
+            <b>Совет:</b> ловушки — в словах «только», «все», «отсутствует» и в утверждениях про стиль речи. Всегда проверяй по тексту.
+          </div>
+          <div class="modal-actions">
+            <button class="primary-btn gold" id="modalOk" type="button">Понятно</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модалка умной подсказки -->
+    <div class="modal-overlay hidden" id="hintModal">
+      <div class="modal" role="dialog" aria-modal="true" style="max-width: 480px;">
+        <div class="modal-header">
+          <h2>💡 Умная подсказка</h2>
+          <button class="modal-close" id="hintClose" type="button">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:1.05rem;"><b>Три ошибки подряд.</b></p>
+          <p>Возможно, стоит повторить теорию, прежде чем продолжать? В разделе <b>Теория</b> разобраны все стили, типы речи и языковые средства.</p>
+          <div class="modal-actions">
+            <button class="primary-btn" id="hintTheoryBtn" type="button">Открыть теорию</button>
+            <button class="primary-btn gold" id="hintOkBtn" type="button">Продолжу так</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модалка дневника ошибок -->
+    <div class="modal-overlay hidden" id="errorModal">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h2>📝 Дневник ошибок</h2>
+          <button class="modal-close" id="errorClose" type="button">✕</button>
+        </div>
+        <div class="modal-body" id="errorBody"></div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

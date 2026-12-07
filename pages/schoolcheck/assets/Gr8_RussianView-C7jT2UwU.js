@@ -1,0 +1,1 @@
+import{C as r}from"./CardsGrid-DJJhem7N.js";import{d as o,o as s,q as a}from"./vendor-BZ_Hdry-.js";import"./FlipCard-BggLSG1m.js";import"./index-BUN8QiPu.js";import"./katex-C2VIrnuv.js";const d=o({__name:"Gr8_RussianView",setup(e){return(t,n)=>(s(),a(r,{jsonPath:"./json/grade8/gr8_russian.json"}))}});export{d as default};

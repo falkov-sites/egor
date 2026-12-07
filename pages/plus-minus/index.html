@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f5fb" />
+    <meta
+      name="description"
+      content="Генератор линейных, квадратных, биквадратных и дробно-рациональных уравнений: по 25 вариантов, подробные решения и проверка каждого ответа."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+
+    <title>Генератор уравнений — математика с решениями</title>
+    <script>
+      // Тема применяется до отрисовки страницы, чтобы не было вспышки светлого фона.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('math-theme')
+          var systemDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.dataset.theme = saved || (systemDark ? 'dark' : 'light')
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">√x</span>
+          <div>
+            <h1>Генератор уравнений</h1>
+            <p>4 типа · по 25 вариантов · подробные решения с проверкой</p>
+          </div>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Тёмная тема">
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+            ></path>
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label" id="themeLabel">Тёмная тема</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="panel controls" aria-labelledby="controlsTitle">
+          <h2 class="sr-only" id="controlsTitle">Выбор уравнения</h2>
+
+          <div class="control-block">
+            <div class="control-heading">
+              <span class="control-label">Тип уравнения</span>
+              <span class="control-hint" id="typeHint">Уравнение первой степени</span>
+            </div>
+
+            <div class="type-tabs" id="typeTabs" role="group" aria-label="Тип уравнения">
+              <button class="type-tab" type="button" data-type="linear" aria-pressed="true">
+                <span class="type-tab-name">Линейные</span>
+                <span class="type-tab-formula">ax + b = 0</span>
+              </button>
+              <button class="type-tab" type="button" data-type="quadratic" aria-pressed="false">
+                <span class="type-tab-name">Квадратные</span>
+                <span class="type-tab-formula">ax² + bx + c = 0</span>
+              </button>
+              <button class="type-tab" type="button" data-type="biquadratic" aria-pressed="false">
+                <span class="type-tab-name">Биквадратные</span>
+                <span class="type-tab-formula">ax⁴ + bx² + c = 0</span>
+              </button>
+              <button class="type-tab" type="button" data-type="rational" aria-pressed="false">
+                <span class="type-tab-name">Дробно-рациональные</span>
+                <span class="type-tab-formula">P(x) / Q(x) = 0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-heading">
+              <span class="control-label">Вариант</span>
+              <span class="control-hint" id="progressText">Просмотрено 0 из 25</span>
+            </div>
+            <div
+              class="variant-grid"
+              id="variantGrid"
+              role="group"
+              aria-label="Номер варианта"
+            ></div>
+          </div>
+
+          <div class="control-actions">
+            <button class="btn btn-primary" id="generateBtn" type="button">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <path d="M21 3v6h-6"></path>
+              </svg>
+              Сгенерировать
+            </button>
+            <p class="control-note">
+              Кнопка выбирает случайный вариант из 25. Или нажмите номер выше.
+            </p>
+          </div>
+        </section>
+
+        <div id="taskPanel" class="task-panel">
+          <!-- Карточка уравнения строится в script.js -->
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>100 уравнений · все ответы проверены подстановкой</span>
+        <span>Для школьников 8–9 класса</span>
+      </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

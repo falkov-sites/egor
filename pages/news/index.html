@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="news.js" defer></script>
+    <script src="script.js" defer></script>
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+    <title>Архив новостей: правда или фейк</title>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="game-card" id="gameCard" aria-live="polite">
+        <header class="card-top">
+          <div class="title-block">
+            <p class="eyebrow">Секретный архив</p>
+            <h1 class="main-title">Правда или фейк</h1>
+          </div>
+
+          <div class="stats" aria-label="Статистика игры">
+            <div class="stat">
+              <span class="stat-label">Верно</span>
+              <strong id="correctCount">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Ошибки</span>
+              <strong id="wrongCount">0</strong>
+            </div>
+            <div class="stat wide">
+              <span class="stat-label" id="progressLabel">Выбор уровня</span>
+              <span class="stat-value" id="progressPercent">0%</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="top-bar">
+          <button class="rules-btn" id="rulesBtn" type="button">📖 Правила игры</button>
+        </div>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <section id="screen"></section>
+      </section>
+    </main>
+
+    <!-- Модальное окно с правилами -->
+    <div
+      class="modal-overlay hidden"
+      id="rulesModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rulesTitle"
+    >
+      <div class="modal-box">
+        <button class="modal-close" id="rulesClose" type="button" aria-label="Закрыть">✕</button>
+
+        <h2 class="modal-title" id="rulesTitle">Как играть в «Правда или фейк»</h2>
+
+        <p>
+          Привет! Сейчас ты попадёшь в секретный архив новостей. Здесь собраны настоящие новости и
+          выдуманные фейки. Твоя задача — понять, где правда, а где обман.
+        </p>
+
+        <p><strong>Сначала выбери уровень:</strong></p>
+        <ul>
+          <li><strong>Академия для чайников</strong> — простые новости и очевидные фейки.</li>
+          <li><strong>Золотая Середина</strong> — правдоподобные фейки и обычные новости.</li>
+          <li><strong>Царство Хаоса</strong> — тонкие фейки и скучные реальные новости.</li>
+        </ul>
+
+        <p><strong>Что делать в игре:</strong></p>
+        <ol>
+          <li>Прочитай заголовок новости.</li>
+          <li>Подумай: это может быть правдой или это фейк?</li>
+          <li>
+            Нажми одну из двух кнопок: <strong>«Реальная новость»</strong> или
+            <strong>«Фейк»</strong>.
+          </li>
+        </ol>
+
+        <p><strong>Что будет после ответа:</strong></p>
+        <ul>
+          <li>Если ты угадал, увидишь зелёную надпись «Правильно».</li>
+          <li>Если ошибся, увидишь красную надпись «Неверно» и поймёшь, где был подвох.</li>
+          <li>В любом случае ты узнаешь источник новости и короткую справку.</li>
+        </ul>
+
+        <p><strong>Как считается результат:</strong></p>
+        <p>
+          Игра идёт до конца списка новостей. В финале ты увидишь, сколько раз ответил верно и
+          сколько ошибся. Ещё получишь звание:
+        </p>
+        <ul>
+          <li><strong>Мастер медиаграмотности</strong> — почти не ошибаешься.</li>
+          <li><strong>Фактчекер</strong> — хорошо разбираешься в новостях.</li>
+          <li><strong>Внимательный читатель</strong> — неплохо, но есть куда расти.</li>
+          <li><strong>Есть над чем поработать</strong> — стоит потренироваться.</li>
+          <li><strong>Осторожно, вас легко обмануть</strong> — нужно быть внимательнее.</li>
+        </ul>
+
+        <p>
+          <strong>Совет:</strong> не спеши. Громкий заголовок не всегда значит, что новость
+          настоящая. Иногда фейки специально делают яркими и странными, чтобы ты поверил.
+        </p>
+
+        <p class="modal-footer">Удачи! 🕵️</p>
+
+        <div class="actions" style="justify-content: center">
+          <button class="primary-btn" id="rulesStart" type="button">Понятно, начинаем!</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>РПП: правда или миф 🌿</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ГЛАВНОЕ МЕНЮ -->
+      <section id="main-menu" class="screen active">
+        <div class="menu-header">
+          <h1>Территория здоровья 🌿</h1>
+          <p class="subtitle">Выбирай полезное, проверяй факты, заботься о себе!</p>
+        </div>
+        <div class="mode-cards" style="justify-content: center">
+          <!-- Новая карточка -->
+          <div class="mode-card">
+            <div class="card-illustration">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <!-- Иконка: Щит с галочкой и знаком вопроса -->
+                <path
+                  d="M50 10 L85 25 V50 Q85 75 50 90 Q15 75 15 50 V25 Z"
+                  fill="#c8e6c9"
+                  stroke="#66bb6a"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M35 50 L45 60 L65 40"
+                  stroke="#2e7d32"
+                  stroke-width="6"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="70" cy="35" r="14" fill="#ffca28" />
+                <text
+                  x="70"
+                  y="41"
+                  text-anchor="middle"
+                  font-size="18"
+                  font-weight="bold"
+                  fill="#5d4037"
+                >
+                  ?
+                </text>
+              </svg>
+            </div>
+            <h2>РПП: правда или миф</h2>
+            <p class="target">Для 9 класса</p>
+            <p class="description">
+              Разгадай 10 популярных суждений о расстройствах пищевого поведения. Узнай, где правда,
+              а где опасный миф.
+            </p>
+            <button class="btn btn-primary start-game-btn" data-mode="rpp">Начать игру</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЭКРАН ПРАВИЛ -->
+      <section id="rules-screen" class="screen">
+        <div class="rules-card">
+          <button class="btn btn-back" id="rules-back-btn">← На главную</button>
+          <h2 id="rules-title">Правила игры</h2>
+          <div id="rules-content"></div>
+          <div class="action-buttons">
+            <button class="btn btn-primary" id="rules-start-btn">Понятно, начать!</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ИГРОВОЙ ЭКРАН -->
+      <section id="game-screen" class="screen">
+        <header class="game-header">
+          <button class="btn btn-back" id="back-to-menu-btn">← На главную</button>
+          <div class="game-info">
+            <span id="game-title"></span>
+            <span id="progress-indicator">Суждение 1 из 10</span>
+            <span id="score-display">Очки: 0</span>
+          </div>
+        </header>
+        <div class="stage-progress">
+          <div class="stage-progress-fill" id="stage-progress-fill"></div>
+        </div>
+        <div id="game-content"></div>
+      </section>
+
+      <!-- ЭКРАН РЕЗУЛЬТАТОВ -->
+      <section id="result-screen" class="screen">
+        <div class="result-card">
+          <h2 id="result-title">Игра завершена!</h2>
+          <p id="result-message"></p>
+          <div class="result-score" id="result-score"></div>
+          <div id="awards-box" class="awards-box"></div>
+          <div class="result-buttons">
+            <button class="btn btn-primary" id="play-again-btn">Играть заново</button>
+            <button class="btn btn-secondary" id="result-to-menu-btn">На главную</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

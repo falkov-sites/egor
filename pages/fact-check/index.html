@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./script.js"></script>
+    <link rel="icon" href="/favicon-1.png" type="image/x-icon" />
+    <title>Факт-чек: редакторский тренажер</title>
+  </head>
+  <body>
+    <div class="game-wrapper" id="app">
+      <div class="header">
+        <div class="editor-info">
+          <div class="avatar">📰</div>
+          <div class="editor-detail">
+            <div class="editor-name">Главный редактор</div>
+            <div class="rating-stars" id="ratingDisplay">
+              <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+              <span style="margin-left: 6px; font-weight: 500">5.0</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="subscribers" id="subscribersDisplay">👥 245 000 подписчиков</div>
+          <button class="rules-toggle" id="rulesBtn">📖 Правила</button>
+          <button class="theme-toggle" id="themeToggle">🌙 Тёмная</button>
+        </div>
+      </div>
+
+      <div class="article-block" id="articleBlock">
+        <div class="article-headline" id="headlineDisplay">
+          В Москве полностью запретят электросамокаты с понедельника
+        </div>
+        <div class="article-meta" id="metaDisplay">
+          <span>📅 18 июля 2026</span>
+          <span>✍️ Автор: Пресс-служба</span>
+          <span>🌐 msk-news.ru</span>
+        </div>
+
+        <div class="sources" id="sourceList">
+          <span class="source-item checked">☑ Администрация Москвы</span>
+          <span class="source-item unchecked">☐ Telegram-канал</span>
+          <span class="source-item checked">☑ Проект постановления</span>
+          <span class="source-item unchecked">☐ Скриншот без автора</span>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="checkBtn">🔍 Проверить</button>
+          <button class="btn btn-outline" id="publishBtn">📢 Опубликовать</button>
+          <button class="btn btn-outline" id="delayBtn">⏳ Отложить</button>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div
+          id="resultMessage"
+          class="text-sm"
+          style="font-weight: 500; min-height: 28px; flex: 1"
+        ></div>
+        <button class="next-news-btn" id="nextNewsBtn">⏩ Следующая новость</button>
+      </div>
+
+      <div id="finalReport" class="final-report hidden">
+        <h3 style="font-size: 1.4rem">📊 Итог игры</h3>
+        <div id="reportContent" style="margin-top: 10px"></div>
+      </div>
+    </div>
+
+    <!-- МОДАЛКА ФАКТ-ЧЕКА -->
+    <div class="modal-overlay" id="factModal">
+      <div class="modal-card">
+        <h3>🔎 Факт-чек</h3>
+        <div
+          style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px"
+          id="modalBadges"
+        >
+          <span class="badge">📄 Официальный документ</span>
+          <span class="badge">📅 Дата: 17.07.2026</span>
+          <span class="badge">👤 Автор: Департамент</span>
+          <span class="badge">🌐 сайт: docs.gov</span>
+        </div>
+
+        <div class="fact-list" id="modalFactList">
+          <li>
+            <span class="fact-emoji">📌</span> Документ —
+            <strong>только проект</strong>
+          </li>
+          <li>
+            <span class="fact-emoji">⚖️</span> Закон ещё
+            <strong>не принят</strong>
+          </li>
+          <li><span class="fact-emoji">🗓️</span> Вступление в силу: не определено</li>
+        </div>
+
+        <div class="highlight-box" id="modalHighlight">
+          <span style="font-weight: 600">Оказывается,</span> документ — только проект. Закон ещё не
+          приняли.
+        </div>
+
+        <div style="font-weight: 600; margin-bottom: 6px">✏️ Выберите новый заголовок:</div>
+        <div class="new-headline-option" id="headlineOptions">
+          <!-- Заполняется динамически -->
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="closeModalBtn">Закрыть</button>
+          <button class="btn btn-success" id="applyHeadlineBtn">✅ Применить заголовок</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- МОДАЛКА ПРАВИЛ -->
+    <div class="modal-overlay" id="rulesModal">
+      <div class="modal-card rules-card">
+        <h3>📖 Как играть</h3>
+
+        <p>
+          Ты — главный редактор новостного портала. У тебя есть рейтинг доверия (от 1 до 5 звёзд) и
+          подписчики. Твоя задача — публиковать только проверенные новости и не терять доверие
+          читателей.
+        </p>
+
+        <p><strong>Что делать:</strong></p>
+        <ol class="rules-list">
+          <li>Прочитай заголовок новости и данные о ней: дату, автора, сайт.</li>
+          <li>Посмотри список источников. ☑ — проверенный, ☐ — непроверенный.</li>
+          <li>Нажми <strong>«🔍 Проверить»</strong>. Откроется окно факт-чека.</li>
+          <li>В окне ты увидишь, что подтвердилось, а что нет.</li>
+          <li>Выбери новый заголовок — точный или кликбейтный.</li>
+          <li>Нажми <strong>«✅ Применить заголовок»</strong>.</li>
+          <li>Реши: <strong>опубликовать</strong> новость или <strong>отложить</strong>.</li>
+        </ol>
+
+        <p><strong>Что происходит с рейтингом:</strong></p>
+        <ul class="rules-list">
+          <li>Опубликовал без проверки — рейтинг падает, подписчики уходят.</li>
+          <li>Выбрал кликбейтный заголовок — тоже теряешь рейтинг.</li>
+          <li>Выбрал точный заголовок — получаешь бонус и новых подписчиков.</li>
+        </ul>
+
+        <p><strong>Следующая новость:</strong> нажми «⏩ Следующая новость» внизу.</p>
+
+        <p>
+          <strong>Финал:</strong> после публикации или откладывания появится итоговый отчёт с
+          рейтингом и советом.
+        </p>
+
+        <p>
+          <strong>Совет:</strong> кликбейт приносит просмотры, но разрушает доверие. Всегда проверяй
+          источники.
+        </p>
+
+        <p class="rules-footer">Удачи! 📰</p>
+
+        <div class="modal-actions">
+          <button class="btn btn-success" id="rulesCloseBtn">Понятно, играем!</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FF941A">
+  <meta name="description" content="Пресс-центр 5В — внутренний дашборд школьной редакции: задачи, дедлайны, рейтинг, архив материалов и вложения.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Пресс-центр 5В">
+  <title>Пресс-центр 5В</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23FF941A%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22340%22%20font-size%3D%22300%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%B0%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23FF941A%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22340%22%20font-size%3D%22300%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%B0%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Иконки интерфейса -->
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.3 4.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 1 1 0 12"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.7a4.3 4.3 0 0 0-4.3-4.3H6.3A4.3 4.3 0 0 0 2 18.3V20"/><circle cx="9" cy="7" r="3.4"/><path d="M22 20v-1.7a4.3 4.3 0 0 0-3.2-4.1M16.3 3.9a3.4 3.4 0 0 1 0 6.2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.2 12.3-1.4 8.2 5.2-3 5.2 3-1.4-8.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.6 2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-main">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">📰</span>
+          <div class="brand-copy">
+            <span class="brand-title">Пресс-центр 5В</span>
+            <span class="brand-subtitle" id="participantSummary">Редакция · 8 участников</span>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="header-date" id="todayLabel"></span>
+          <button class="install-btn" id="installBtn" type="button" hidden>
+            <span aria-hidden="true">📲</span>
+            <span class="install-btn__label">Установить приложение</span>
+          </button>
+          <span class="save-status" id="saveStatus">
+            <span class="save-dot" aria-hidden="true"></span>
+            <span id="saveStatusText">Данные сохранены</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="nav-shell">
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Разделы пресс-центра">
+          <button class="tab-btn" type="button" role="tab" id="tab-rubrics" aria-selected="false" aria-controls="panel-rubrics" data-tab="rubrics">
+            <span class="tab-icon" aria-hidden="true">🧩</span>
+            <span class="tab-label"><span class="tab-label-full">Рубрики</span><span class="tab-label-short">Рубрики</span></span>
+          </button>
+          <button class="tab-btn is-active" type="button" role="tab" id="tab-tasks" aria-selected="true" aria-controls="panel-tasks" data-tab="tasks">
+            <span class="tab-icon" aria-hidden="true">🗓️</span>
+            <span class="tab-label"><span class="tab-label-full">ТЗ и дедлайны</span><span class="tab-label-short">ТЗ</span></span>
+            <span class="tab-badge" id="badgeTasks">0</span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-rating" aria-selected="false" aria-controls="panel-rating" data-tab="rating">
+            <span class="tab-icon" aria-hidden="true">🏆</span>
+            <span class="tab-label"><span class="tab-label-full">Рейтинг участников</span><span class="tab-label-short">Рейтинг</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-archive" aria-selected="false" aria-controls="panel-archive" data-tab="archive">
+            <span class="tab-icon" aria-hidden="true">🗂️</span>
+            <span class="tab-label"><span class="tab-label-full">Архив материалов</span><span class="tab-label-short">Архив</span></span>
+            <span class="tab-badge" id="badgeArchive">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="idb-warning" id="idbWarning" hidden role="status">
+      <span aria-hidden="true">⚠️</span>
+      <span>Вложения недоступны в этом браузере. Остальные функции работают.</span>
+    </div>
+
+    <main class="main-content">
+      <div class="container">
+
+        <!-- 1. Рубрики -->
+        <section class="panel" id="panel-rubrics" data-panel="rubrics" role="tabpanel" aria-labelledby="tab-rubrics" hidden>
+          <div id="rubricsContent"></div>
+          <button class="btn btn-primary hidden" type="button" id="addRubricBtn" data-action="add-rubric">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            Добавить рубрику
+          </button>
+        </section>
+
+        <!-- 2. Задачи -->
+        <section class="panel is-active" id="panel-tasks" data-panel="tasks" role="tabpanel" aria-labelledby="tab-tasks">
+          <div class="section-head">
+            <div class="section-title">
+              <p class="eyebrow">Планирование редакции</p>
+              <h1>ТЗ и дедлайны</h1>
+              <p class="section-desc">Что нужно сделать, кому поручено и успевает ли редакция в срок.</p>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-primary" type="button" data-action="add-task">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                Добавить задачу
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="taskStats" aria-live="polite"></div>
+
+          <div class="filter-panel">
+            <div class="filter-grid">
+              <label class="search-field" for="taskSearch">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input type="search" id="taskSearch" placeholder="Поиск по названию" autocomplete="off">
+              </label>
+              <label class="select-field">
+                <span>Ответственный</span>
+                <select id="taskAssigneeFilter">
+                  <option value="all">Все участники</option>
+                </select>
+              </label>
+              <label class="select-field">
+                <span>Статус</span>
+                <select id="taskStatusFilter">
+                  <option value="all">Все статусы</option>
+                  <option value="in-progress">В работе</option>
+                  <option value="overdue">Просрочено</option>
+                  <option value="on-time">Выполнено вовремя</option>
+                  <option value="late">Выполнено с опозданием</option>
+                </select>
+              </label>
+              <label class="select-field">
+                <span>Период</span>
+                <select id="taskPeriodFilter">
+                  <option value="all">Все</option>
+                  <option value="overdue">Просроченные</option>
+                  <option value="week">На этой неделе</option>
+                </select>
+              </label>
+            </div>
+            <div class="filter-extra">
+              <label class="check-field">
+                <input type="checkbox" id="taskFavoritesFilter">
+                <span>⭐ Только избранные задачи</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="list-meta">
+            <span id="taskResultInfo"></span>
+            <span class="meta-note">Сроки указаны по местному времени</span>
+          </div>
+          <div class="task-list" id="tasksList"></div>
+        </section>
+
+        <!-- 3. Рейтинг -->
+        <section class="panel" id="panel-rating" data-panel="rating" role="tabpanel" aria-labelledby="tab-rating" hidden>
+          <div class="section-head">
+            <div class="section-title">
+              <p class="eyebrow">Дисциплина и результат</p>
+              <h1>Рейтинг участников</h1>
+              <p class="section-desc">Кто сдаёт материалы вовремя, а кому стоит внимательнее следить за дедлайнами.</p>
+            </div>
+            <div class="section-actions">
+              <label class="compact-select">
+                <span>Сортировка</span>
+                <select id="ratingSort">
+                  <option value="score">По итоговому баллу</option>
+                  <option value="discipline">По дисциплине</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="stats-grid stats-grid--4" id="ratingSummary" aria-live="polite"></div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h2>Выполнено вовремя по неделям</h2>
+                <p>За последние 8 недель</p>
+              </div>
+              <span class="chart-badge">📊 SVG-график</span>
+            </div>
+            <div class="chart-wrap" id="completionChart"></div>
+          </div>
+
+          <div class="podium" id="ratingPodium"></div>
+
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="rating-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Место</th>
+                    <th scope="col">Участник</th>
+                    <th scope="col">Всего</th>
+                    <th scope="col">Вовремя</th>
+                    <th scope="col">Просрочено</th>
+                    <th scope="col">Дисциплина</th>
+                    <th scope="col">Балл</th>
+                  </tr>
+                </thead>
+                <tbody id="ratingBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="formula-note">
+            Балл дисциплины: <strong>+10</strong> за задачу, сданную вовремя, <strong>+5</strong> за задачу с опозданием, <strong>−5</strong> за просрочку без сдачи.
+            Процент дисциплины — доля задач, выполненных вовремя, от общего числа задач участника.
+            В колонке «Просрочено» учитываются и задачи, сданные после дедлайна.
+          </p>
+        </section>
+
+        <!-- 4. Архив -->
+        <section class="panel" id="panel-archive" data-panel="archive" role="tabpanel" aria-labelledby="tab-archive" hidden>
+          <div class="section-head">
+            <div class="section-title">
+              <p class="eyebrow">Готовые работы</p>
+              <h1>Архив материалов</h1>
+              <p class="section-desc">Все опубликованные и сданные материалы редакции в одном месте.</p>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-primary" type="button" data-action="add-material">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                Добавить материал
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-panel">
+            <div class="filter-grid">
+              <label class="search-field" for="archiveSearch">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input type="search" id="archiveSearch" placeholder="Поиск по названию" autocomplete="off">
+              </label>
+              <label class="select-field">
+                <span>Автор</span>
+                <select id="archiveAuthorFilter">
+                  <option value="all">Все авторы</option>
+                </select>
+              </label>
+              <label class="select-field">
+                <span>Дата сдачи</span>
+                <select id="archiveDateFilter">
+                  <option value="all">За всё время</option>
+                  <option value="current">Этот месяц</option>
+                  <option value="last">Прошлый месяц</option>
+                  <option value="custom">Свой диапазон</option>
+                </select>
+              </label>
+              <label class="select-field">
+                <span>Сортировка</span>
+                <select id="archiveSort">
+                  <option value="date-desc">Сначала новые</option>
+                  <option value="author">По автору</option>
+                  <option value="title">По названию</option>
+                </select>
+              </label>
+            </div>
+            <div class="filter-extra">
+              <label class="check-field">
+                <input type="checkbox" id="archiveFavoritesFilter">
+                <span>⭐ Только избранные материалы</span>
+              </label>
+            </div>
+            <div class="custom-range" id="archiveCustomRange" hidden>
+              <label class="select-field">
+                <span>С даты</span>
+                <input type="date" id="archiveFrom">
+              </label>
+              <label class="select-field">
+                <span>По дату</span>
+                <input type="date" id="archiveTo">
+              </label>
+            </div>
+          </div>
+
+          <div class="list-meta">
+            <span id="archiveResultInfo"></span>
+            <span class="meta-note">Даты в формате ДД.ММ.ГГГГ</span>
+          </div>
+          <div class="archive-grid" id="archiveList"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Модальное окно задачи -->
+  <div class="modal" id="taskModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="taskModal"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">ТЗ и дедлайны</p>
+          <h2 id="taskModalTitle">Новая задача</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="taskModal" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <form class="modal-body" id="taskForm" novalidate>
+        <input type="hidden" id="taskId">
+        <div class="form-grid">
+          <label class="form-field form-field--full">
+            <span>Название задачи</span>
+            <input type="text" id="taskTitle" maxlength="140" required placeholder="Что нужно сделать">
+          </label>
+          <label class="form-field">
+            <span>Ответственный</span>
+            <select id="taskAssignee" required></select>
+          </label>
+          <label class="form-field">
+            <span>Дедлайн</span>
+            <input type="datetime-local" id="taskDeadline" required>
+          </label>
+          <label class="form-field form-field--full">
+            <span>Описание ТЗ</span>
+            <textarea id="taskDescription" rows="4" maxlength="1200" required placeholder="Требования, объём, формат результата"></textarea>
+          </label>
+          <label class="form-field form-field--full">
+            <span>📎 Вложения</span>
+            <input type="file" id="taskFiles" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt">
+            <span class="form-hint">Фото, PDF, DOCX или другой файл. Вложения хранятся в IndexedDB.</span>
+          </label>
+        </div>
+        <div class="pending-files" id="taskPendingFiles" aria-live="polite"></div>
+        <p class="form-error" id="taskFormError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="taskModal">Отмена</button>
+          <button class="btn btn-primary" type="submit">Сохранить задачу</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно материала -->
+  <div class="modal" id="materialModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="materialModal"></div>
+    <div class="modal-dialog modal-dialog--wide" role="dialog" aria-modal="true" aria-labelledby="materialModalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Архив материалов</p>
+          <h2 id="materialModalTitle">Новый материал</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="materialModal" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <form class="modal-body" id="materialForm" novalidate>
+        <input type="hidden" id="materialId">
+        <div class="form-grid">
+          <label class="form-field form-field--full">
+            <span>Название материала</span>
+            <input type="text" id="materialTitle" maxlength="160" required placeholder="Заголовок работы">
+          </label>
+          <label class="form-field">
+            <span>Автор</span>
+            <select id="materialAuthor" required></select>
+          </label>
+          <label class="form-field">
+            <span>Дата сдачи</span>
+            <input type="date" id="materialDate" required>
+          </label>
+          <label class="form-field">
+            <span>Оценка оформления</span>
+            <select id="materialFormat">
+              <option value="ok">✅ Отлично</option>
+              <option value="warn">⚠️ Есть замечания</option>
+              <option value="bad">❌ Нужно доработать</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Рубрика — свободный текст</span>
+            <input type="text" id="materialRubric" maxlength="100" placeholder="Например, без рубрики">
+          </label>
+          <label class="form-field form-field--full">
+            <span>Ссылка на материал</span>
+            <input type="url" id="materialUrl" placeholder="https://...">
+          </label>
+          <label class="form-field form-field--full">
+            <span>Текст материала</span>
+            <textarea id="materialText" rows="5" maxlength="6000" placeholder="Вставьте текст, если материал хранится в журнале"></textarea>
+          </label>
+          <label class="form-field form-field--full">
+            <span>📎 Вложения</span>
+            <input type="file" id="materialFiles" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt">
+            <span class="form-hint">Можно прикрепить файл к материалу. Вложения хранятся в IndexedDB.</span>
+          </label>
+        </div>
+        <div class="pending-files" id="materialPendingFiles" aria-live="polite"></div>
+        <p class="form-hint">Заполните ссылку или текст — на карточке появится кнопка просмотра.</p>
+        <p class="form-error" id="materialFormError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="materialModal">Отмена</button>
+          <button class="btn btn-primary" type="submit">Сохранить материал</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Просмотр образца поста рубрики -->
+  <div class="modal" id="rubricPostModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="rubricPostModal"></div>
+    <div class="modal-dialog modal-dialog--wide" role="dialog" aria-modal="true" aria-labelledby="rubricPostModalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Рубрики · образец поста</p>
+          <h2 id="rubricPostModalTitle">Образец поста</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="rubricPostModal" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="rubricPostModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Заготовка модального окна рубрики. Активируется вместе с разделом. -->
+  <div class="modal" id="rubricModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="rubricModal"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rubricModalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Будущий раздел</p>
+          <h2 id="rubricModalTitle">Новая рубрика</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="rubricModal" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <form class="modal-body" id="rubricForm" novalidate>
+        <input type="hidden" id="rubricId">
+        <div class="form-grid">
+          <label class="form-field form-field--full">
+            <span>Название рубрики</span>
+            <input type="text" id="rubricName" maxlength="100" required>
+          </label>
+          <label class="form-field form-field--full">
+            <span>Описание</span>
+            <textarea id="rubricDescription" rows="3" maxlength="500"></textarea>
+          </label>
+        </div>
+        <p class="form-error" id="rubricFormError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="rubricModal">Отмена</button>
+          <button class="btn btn-primary" type="submit">Сохранить рубрику</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Подтверждение удаления -->
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-backdrop" data-confirm-cancel></div>
+    <div class="modal-dialog modal-dialog--small" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <div class="confirm-content">
+        <span class="confirm-icon" aria-hidden="true">⚠️</span>
+        <h2 id="confirmTitle">Удалить запись?</h2>
+        <p id="confirmMessage">Это действие нельзя отменить.</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" id="confirmCancel" data-confirm-cancel>Отмена</button>
+          <button class="btn btn-danger" type="button" id="confirmOk">Удалить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомления -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon" aria-hidden="true">✓</span>
+    <span class="toast-text" id="toastText"></span>
+    <button class="toast-close" type="button" id="toastClose" aria-label="Закрыть уведомление">×</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

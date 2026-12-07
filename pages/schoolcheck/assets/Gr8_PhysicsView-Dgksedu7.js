@@ -1,0 +1,1 @@
+import{C as o}from"./CardsGrid-DJJhem7N.js";import{d as r,o as s,q as e}from"./vendor-BZ_Hdry-.js";import"./FlipCard-BggLSG1m.js";import"./index-BUN8QiPu.js";import"./katex-C2VIrnuv.js";const d=r({__name:"Gr8_PhysicsView",setup(t){return(a,n)=>(s(),e(o,{jsonPath:"./json/grade8/gr8_physics.json"}))}});export{d as default};

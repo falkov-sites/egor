@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./script.js"></script>
+    <link rel="icon" href="./favicon-1.png" type="image/x-icon" />
+    <title>Сюжетная игра: Soft Skills</title>
+  </head>
+  <body>
+    <div class="game-wrap" id="app">
+      <!-- ШАПКА -->
+      <div class="header">
+        <div class="header-left">
+          <span class="title">🎬 Сюжетная игра</span>
+          <div class="counter-box">
+            <span style="font-size: 20px">⭐</span>
+            <span style="font-weight: 600; color: #1a237e">Сцен пройдено:</span>
+            <span class="counter-number" id="counterNumber">0/5</span>
+          </div>
+        </div>
+        <div class="hero-box">
+          <span class="hero-name" id="heroName">Миша</span>
+        </div>
+      </div>
+
+      <!-- ПРОГРЕСС -->
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+
+      <!-- СТАНЦИИ -->
+      <div class="stations" id="stationsContainer"></div>
+
+      <!-- СЦЕНА -->
+      <div class="comic-panel">
+        <div class="comic-scene-wrapper" id="sceneWrapper">
+          <div class="comic-scene active" id="comicScene">
+            <div id="sceneContent"></div>
+          </div>
+          <div class="nav-arrows">
+            <div class="nav-arrow nav-arrow-left" id="arrowLeft">◀</div>
+            <div class="nav-arrow nav-arrow-right" id="arrowRight">▶</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOFT SKILLS -->
+      <div class="soft-skill-box" id="softSkillBox">
+        <div class="skill-title" id="skillTitle">🧠 Название навыка</div>
+        <div class="skill-desc" id="skillDesc">Описание</div>
+        <div class="skill-tip" id="skillTip">💡 Совет</div>
+      </div>
+
+      <!-- КАРТОЧКИ -->
+      <div class="cards-area">
+        <div class="drop-zone" id="dropZone">
+          <span style="color: #bcaaa4; font-weight: 600">⬇️ Перетащи по порядку</span>
+        </div>
+        <div class="cards-row" id="cardsRow"></div>
+      </div>
+
+      <!-- ПОДСКАЗКА -->
+      <div class="hint-box" id="hintBox"></div>
+
+      <!-- КНОПКИ -->
+      <div class="btn-group">
+        <button class="btn orange" id="resetBtn">🔄 Заново</button>
+        <button class="btn green" id="nextBtn" disabled>➡️ Далее</button>
+      </div>
+
+      <div id="winContainer" style="margin-top: 12px"></div>
+    </div>
+  </body>
+</html>

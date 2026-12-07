@@ -1,0 +1,5072 @@
+[
+  {
+    "id": 1,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Австралия",
+      "name_en": "Australia"
+    },
+    "capital": {
+      "name_ru": "Канберра",
+      "name_en": "Canberra"
+    },
+    "population": 25710000,
+    "currency": "Australian Dollar (AUD)",
+    "timezone": "UTC+8 to UTC+10:30",
+    "flag_url": "https://flagcdn.com/au.svg",
+    "code": "AU",
+    "language": "Английский",
+    "area_km2": 7692024
+  },
+  {
+    "id": 2,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Австрия",
+      "name_en": "Austria"
+    },
+    "capital": {
+      "name_ru": "Вена",
+      "name_en": "Vienna"
+    },
+    "population": 8900000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/at.svg",
+    "code": "AT",
+    "language": "Немецкий",
+    "area_km2": 83879
+  },
+  {
+    "id": 3,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Азербайджан",
+      "name_en": "Azerbaijan"
+    },
+    "capital": {
+      "name_ru": "Баку",
+      "name_en": "Baku"
+    },
+    "population": 10100000,
+    "currency": "Azerbaijani Manat (AZN)",
+    "timezone": "UTC+4",
+    "flag_url": "https://flagcdn.com/az.svg",
+    "code": "AZ",
+    "language": "Азербайджанский",
+    "area_km2": 86600
+  },
+  {
+    "id": 4,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Албания",
+      "name_en": "Albania"
+    },
+    "capital": {
+      "name_ru": "Тирана",
+      "name_en": "Tirana"
+    },
+    "population": 2846000,
+    "currency": "Albanian Lek (ALL)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/al.svg",
+    "code": "AL",
+    "language": "Албанский",
+    "area_km2": 28748
+  },
+  {
+    "id": 5,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Алжир",
+      "name_en": "Algeria"
+    },
+    "capital": {
+      "name_ru": "Алжир",
+      "name_en": "Algiers"
+    },
+    "population": 43800000,
+    "currency": "Algerian Dinar (DZD)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/dz.svg",
+    "code": "DZ",
+    "language": "Арабский, Берберский",
+    "area_km2": 2381741
+  },
+  {
+    "id": 6,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Ангола",
+      "name_en": "Angola"
+    },
+    "capital": {
+      "name_ru": "Луанда",
+      "name_en": "Luanda"
+    },
+    "population": 32800000,
+    "currency": "Angolan Kwanza (AOA)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/ao.svg",
+    "code": "AO",
+    "language": "Португальский",
+    "area_km2": 1246700
+  },
+  {
+    "id": 7,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Андорра",
+      "name_en": "Andorra"
+    },
+    "capital": {
+      "name_ru": "Андорра-ла-Велья",
+      "name_en": "Andorra la Vella"
+    },
+    "population": 77000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/ad.svg",
+    "code": "AD",
+    "language": "Каталанский",
+    "area_km2": 468
+  },
+  {
+    "id": 8,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Антигуа и Барбуда",
+      "name_en": "Antigua and Barbuda"
+    },
+    "capital": {
+      "name_ru": "Сент-Джонс",
+      "name_en": "St. John's"
+    },
+    "population": 98000,
+    "currency": "East Caribbean Dollar (XCD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/ag.svg",
+    "code": "AG",
+    "language": "Английский",
+    "area_km2": 442
+  },
+  {
+    "id": 9,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Аргентина",
+      "name_en": "Argentina"
+    },
+    "capital": {
+      "name_ru": "Буэнос-Айрес",
+      "name_en": "Buenos Aires"
+    },
+    "population": 45380000,
+    "currency": "Argentine Peso (ARS)",
+    "timezone": "UTC-3",
+    "flag_url": "https://flagcdn.com/ar.svg",
+    "code": "AR",
+    "language": "Испанский",
+    "area_km2": 2780400
+  },
+  {
+    "id": 10,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Армения",
+      "name_en": "Armenia"
+    },
+    "capital": {
+      "name_ru": "Ереван",
+      "name_en": "Yerevan"
+    },
+    "population": 2963000,
+    "currency": "Armenian Dram (AMD)",
+    "timezone": "UTC+4",
+    "flag_url": "https://flagcdn.com/am.svg",
+    "code": "AM",
+    "language": "Армянский",
+    "area_km2": 29743
+  },
+  {
+    "id": 11,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Афганистан",
+      "name_en": "Afghanistan"
+    },
+    "capital": {
+      "name_ru": "Кабул",
+      "name_en": "Kabul"
+    },
+    "population": 38930000,
+    "currency": "Afghan Afghani (AFN)",
+    "timezone": "UTC+4:30",
+    "flag_url": "https://flagcdn.com/af.svg",
+    "code": "AF",
+    "language": "Пушту, Дари",
+    "area_km2": 652230
+  },
+  {
+    "id": 12,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Багамские Острова",
+      "name_en": "Bahamas"
+    },
+    "capital": {
+      "name_ru": "Нассау",
+      "name_en": "Nassau"
+    },
+    "population": 393000,
+    "currency": "Bahamian Dollar (BSD)",
+    "timezone": "UTC-5",
+    "flag_url": "https://flagcdn.com/bs.svg",
+    "code": "BS",
+    "language": "Английский",
+    "area_km2": 13878
+  },
+  {
+    "id": 13,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Бангладеш",
+      "name_en": "Bangladesh"
+    },
+    "capital": {
+      "name_ru": "Дакка",
+      "name_en": "Dhaka"
+    },
+    "population": 165000000,
+    "currency": "Bangladeshi Taka (BDT)",
+    "timezone": "UTC+6",
+    "flag_url": "https://flagcdn.com/bd.svg",
+    "code": "BD",
+    "language": "Бенгальский",
+    "area_km2": 147570
+  },
+  {
+    "id": 14,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Барбадос",
+      "name_en": "Barbados"
+    },
+    "capital": {
+      "name_ru": "Бриджтаун",
+      "name_en": "Bridgetown"
+    },
+    "population": 287000,
+    "currency": "Barbadian Dollar (BBD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/bb.svg",
+    "code": "BB",
+    "language": "Английский",
+    "area_km2": 430
+  },
+  {
+    "id": 15,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Бахрейн",
+      "name_en": "Bahrain"
+    },
+    "capital": {
+      "name_ru": "Манама",
+      "name_en": "Manama"
+    },
+    "population": 1700000,
+    "currency": "Bahraini Dinar (BHD)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/bh.svg",
+    "code": "BH",
+    "language": "Арабский",
+    "area_km2": 765
+  },
+  {
+    "id": 16,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Беларусь",
+      "name_en": "Belarus"
+    },
+    "capital": {
+      "name_ru": "Минск",
+      "name_en": "Minsk"
+    },
+    "population": 9399000,
+    "currency": "Belarusian Ruble (BYN)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/by.svg",
+    "code": "BY",
+    "language": "Белорусский, Русский",
+    "area_km2": 207600
+  },
+  {
+    "id": 17,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Белиз",
+      "name_en": "Belize"
+    },
+    "capital": {
+      "name_ru": "Бельмопан",
+      "name_en": "Belmopan"
+    },
+    "population": 398000,
+    "currency": "Belize Dollar (BZD)",
+    "timezone": "UTC-6",
+    "flag_url": "https://flagcdn.com/bz.svg",
+    "code": "BZ",
+    "language": "Английский",
+    "area_km2": 22966
+  },
+  {
+    "id": 18,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Бельгия",
+      "name_en": "Belgium"
+    },
+    "capital": {
+      "name_ru": "Брюссель",
+      "name_en": "Brussels"
+    },
+    "population": 11590000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/be.svg",
+    "code": "BE",
+    "language": "Нидерландский, Французский, Немецкий",
+    "area_km2": 30528
+  },
+  {
+    "id": 19,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Бенин",
+      "name_en": "Benin"
+    },
+    "capital": {
+      "name_ru": "Порто-Ново",
+      "name_en": "Porto-Novo"
+    },
+    "population": 12120000,
+    "currency": "West African CFA Franc (XOF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/bj.svg",
+    "code": "BJ",
+    "language": "Французский",
+    "area_km2": 112622
+  },
+  {
+    "id": 20,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Болгария",
+      "name_en": "Bulgaria"
+    },
+    "capital": {
+      "name_ru": "София",
+      "name_en": "Sofia"
+    },
+    "population": 6900000,
+    "currency": "Bulgarian Lev (BGN)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/bg.svg",
+    "code": "BG",
+    "language": "Болгарский",
+    "area_km2": 110879
+  },
+  {
+    "id": 21,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Боливия",
+      "name_en": "Bolivia"
+    },
+    "capital": {
+      "name_ru": "Сукре",
+      "name_en": "Sucre"
+    },
+    "population": 11670000,
+    "currency": "Bolivian Boliviano (BOB)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/bo.svg",
+    "code": "BO",
+    "language": "Испанский, Кечуа, Аймара",
+    "area_km2": 1098581
+  },
+  {
+    "id": 22,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Босния и Герцеговина",
+      "name_en": "Bosnia and Herzegovina"
+    },
+    "capital": {
+      "name_ru": "Сараево",
+      "name_en": "Sarajevo"
+    },
+    "population": 3281000,
+    "currency": "Convertible Mark (BAM)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/ba.svg",
+    "code": "BA",
+    "language": "Боснийский, Сербский, Хорватский",
+    "area_km2": 51197
+  },
+  {
+    "id": 23,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Ботсвана",
+      "name_en": "Botswana"
+    },
+    "capital": {
+      "name_ru": "Габороне",
+      "name_en": "Gaborone"
+    },
+    "population": 2350000,
+    "currency": "Botswana Pula (BWP)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/bw.svg",
+    "code": "BW",
+    "language": "Английский, Тсвана",
+    "area_km2": 581730
+  },
+  {
+    "id": 24,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Бразилия",
+      "name_en": "Brazil"
+    },
+    "capital": {
+      "name_ru": "Бразилиа",
+      "name_en": "Brasília"
+    },
+    "population": 213000000,
+    "currency": "Brazilian Real (BRL)",
+    "timezone": "UTC-2 to UTC-5",
+    "flag_url": "https://flagcdn.com/br.svg",
+    "code": "BR",
+    "language": "Португальский",
+    "area_km2": 8515767
+  },
+  {
+    "id": 25,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Бруней",
+      "name_en": "Brunei"
+    },
+    "capital": {
+      "name_ru": "Бандар-Сери-Бегаван",
+      "name_en": "Bandar Seri Begawan"
+    },
+    "population": 437000,
+    "currency": "Brunei Dollar (BND)",
+    "timezone": "UTC+8",
+    "flag_url": "https://flagcdn.com/bn.svg",
+    "code": "BN",
+    "language": "Малайский",
+    "area_km2": 5765
+  },
+  {
+    "id": 26,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Буркина-Фасо",
+      "name_en": "Burkina Faso"
+    },
+    "capital": {
+      "name_ru": "Уагадугу",
+      "name_en": "Ouagadougou"
+    },
+    "population": 20900000,
+    "currency": "West African CFA Franc (XOF)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/bf.svg",
+    "code": "BF",
+    "language": "Французский",
+    "area_km2": 274200
+  },
+  {
+    "id": 27,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Бурунди",
+      "name_en": "Burundi"
+    },
+    "capital": {
+      "name_ru": "Гитега",
+      "name_en": "Gitega"
+    },
+    "population": 11900000,
+    "currency": "Burundian Franc (BIF)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/bi.svg",
+    "code": "BI",
+    "language": "Кирунди, Французский",
+    "area_km2": 27834
+  },
+  {
+    "id": 28,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Бутан",
+      "name_en": "Bhutan"
+    },
+    "capital": {
+      "name_ru": "Тхимпху",
+      "name_en": "Thimphu"
+    },
+    "population": 771000,
+    "currency": "Bhutanese Ngultrum (BTN)",
+    "timezone": "UTC+6",
+    "flag_url": "https://flagcdn.com/bt.svg",
+    "code": "BT",
+    "language": "Дзонг-кэ",
+    "area_km2": 38394
+  },
+  {
+    "id": 29,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Вануату",
+      "name_en": "Vanuatu"
+    },
+    "capital": {
+      "name_ru": "Порт-Вила",
+      "name_en": "Port Vila"
+    },
+    "population": 307000,
+    "currency": "Vanuatu Vatu (VUV)",
+    "timezone": "UTC+11",
+    "flag_url": "https://flagcdn.com/vu.svg",
+    "code": "VU",
+    "language": "Бислама, Английский, Французский",
+    "area_km2": 12189
+  },
+  {
+    "id": 30,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Великобритания",
+      "name_en": "United Kingdom"
+    },
+    "capital": {
+      "name_ru": "Лондон",
+      "name_en": "London"
+    },
+    "population": 67220000,
+    "currency": "British Pound (GBP)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/gb.svg",
+    "code": "GB",
+    "language": "Английский",
+    "area_km2": 242495
+  },
+  {
+    "id": 31,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Венгрия",
+      "name_en": "Hungary"
+    },
+    "capital": {
+      "name_ru": "Будапешт",
+      "name_en": "Budapest"
+    },
+    "population": 9760000,
+    "currency": "Hungarian Forint (HUF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/hu.svg",
+    "code": "HU",
+    "language": "Венгерский",
+    "area_km2": 93028
+  },
+  {
+    "id": 32,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Венесуэла",
+      "name_en": "Venezuela"
+    },
+    "capital": {
+      "name_ru": "Каракас",
+      "name_en": "Caracas"
+    },
+    "population": 28440000,
+    "currency": "Venezuelan Bolívar (VES)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/ve.svg",
+    "code": "VE",
+    "language": "Испанский",
+    "area_km2": 916445
+  },
+  {
+    "id": 33,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Восточный Тимор",
+      "name_en": "Timor-Leste"
+    },
+    "capital": {
+      "name_ru": "Дили",
+      "name_en": "Dili"
+    },
+    "population": 1318000,
+    "currency": "United States Dollar (USD)",
+    "timezone": "UTC+9",
+    "flag_url": "https://flagcdn.com/tl.svg",
+    "code": "TL",
+    "language": "Тетум, Португальский",
+    "area_km2": 14874
+  },
+  {
+    "id": 34,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Вьетнам",
+      "name_en": "Vietnam"
+    },
+    "capital": {
+      "name_ru": "Ханой",
+      "name_en": "Hanoi"
+    },
+    "population": 97340000,
+    "currency": "Vietnamese Dong (VND)",
+    "timezone": "UTC+7",
+    "flag_url": "https://flagcdn.com/vn.svg",
+    "code": "VN",
+    "language": "Вьетнамский",
+    "area_km2": 331212
+  },
+  {
+    "id": 35,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Габон",
+      "name_en": "Gabon"
+    },
+    "capital": {
+      "name_ru": "Либревиль",
+      "name_en": "Libreville"
+    },
+    "population": 2226000,
+    "currency": "Central African CFA Franc (XAF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/ga.svg",
+    "code": "GA",
+    "language": "Французский",
+    "area_km2": 267668
+  },
+  {
+    "id": 36,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Гаити",
+      "name_en": "Haiti"
+    },
+    "capital": {
+      "name_ru": "Порт-о-Пренс",
+      "name_en": "Port-au-Prince"
+    },
+    "population": 11400000,
+    "currency": "Haitian Gourde (HTG)",
+    "timezone": "UTC-5",
+    "flag_url": "https://flagcdn.com/ht.svg",
+    "code": "HT",
+    "language": "Французский, Гаитянский креольский",
+    "area_km2": 27750
+  },
+  {
+    "id": 37,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Гайана",
+      "name_en": "Guyana"
+    },
+    "capital": {
+      "name_ru": "Джорджтаун",
+      "name_en": "Georgetown"
+    },
+    "population": 787000,
+    "currency": "Guyanese Dollar (GYD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/gy.svg",
+    "code": "GY",
+    "language": "Английский",
+    "area_km2": 214969
+  },
+  {
+    "id": 38,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Гамбия",
+      "name_en": "Gambia"
+    },
+    "capital": {
+      "name_ru": "Банжул",
+      "name_en": "Banjul"
+    },
+    "population": 2417000,
+    "currency": "Gambian Dalasi (GMD)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/gm.svg",
+    "code": "GM",
+    "language": "Английский",
+    "area_km2": 10689
+  },
+  {
+    "id": 39,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Гана",
+      "name_en": "Ghana"
+    },
+    "capital": {
+      "name_ru": "Аккра",
+      "name_en": "Accra"
+    },
+    "population": 31070000,
+    "currency": "Ghanaian Cedi (GHS)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/gh.svg",
+    "code": "GH",
+    "language": "Английский",
+    "area_km2": 238533
+  },
+  {
+    "id": 40,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Гватемала",
+      "name_en": "Guatemala"
+    },
+    "capital": {
+      "name_ru": "Гватемала",
+      "name_en": "Guatemala City"
+    },
+    "population": 17920000,
+    "currency": "Guatemalan Quetzal (GTQ)",
+    "timezone": "UTC-6",
+    "flag_url": "https://flagcdn.com/gt.svg",
+    "code": "GT",
+    "language": "Испанский",
+    "area_km2": 108889
+  },
+  {
+    "id": 41,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Гвинея",
+      "name_en": "Guinea"
+    },
+    "capital": {
+      "name_ru": "Конакри",
+      "name_en": "Conakry"
+    },
+    "population": 13130000,
+    "currency": "Guinean Franc (GNF)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/gn.svg",
+    "code": "GN",
+    "language": "Французский",
+    "area_km2": 245857
+  },
+  {
+    "id": 42,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Гвинея-Бисау",
+      "name_en": "Guinea-Bissau"
+    },
+    "capital": {
+      "name_ru": "Бисау",
+      "name_en": "Bissau"
+    },
+    "population": 1968000,
+    "currency": "West African CFA Franc (XOF)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/gw.svg",
+    "code": "GW",
+    "language": "Португальский",
+    "area_km2": 36125
+  },
+  {
+    "id": 43,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Германия",
+      "name_en": "Germany"
+    },
+    "capital": {
+      "name_ru": "Берлин",
+      "name_en": "Berlin"
+    },
+    "population": 83240000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/de.svg",
+    "code": "DE",
+    "language": "Немецкий",
+    "area_km2": 357022
+  },
+  {
+    "id": 44,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Гондурас",
+      "name_en": "Honduras"
+    },
+    "capital": {
+      "name_ru": "Тегусигальпа",
+      "name_en": "Tegucigalpa"
+    },
+    "population": 9905000,
+    "currency": "Honduran Lempira (HNL)",
+    "timezone": "UTC-6",
+    "flag_url": "https://flagcdn.com/hn.svg",
+    "code": "HN",
+    "language": "Испанский",
+    "area_km2": 112492
+  },
+  {
+    "id": 45,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Гренада",
+      "name_en": "Grenada"
+    },
+    "capital": {
+      "name_ru": "Сент-Джорджес",
+      "name_en": "St. George's"
+    },
+    "population": 113000,
+    "currency": "East Caribbean Dollar (XCD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/gd.svg",
+    "code": "GD",
+    "language": "Английский",
+    "area_km2": 344
+  },
+  {
+    "id": 46,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Греция",
+      "name_en": "Greece"
+    },
+    "capital": {
+      "name_ru": "Афины",
+      "name_en": "Athens"
+    },
+    "population": 10720000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/gr.svg",
+    "code": "GR",
+    "language": "Греческий",
+    "area_km2": 131990
+  },
+  {
+    "id": 47,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Грузия",
+      "name_en": "Georgia"
+    },
+    "capital": {
+      "name_ru": "Тбилиси",
+      "name_en": "Tbilisi"
+    },
+    "population": 3717000,
+    "currency": "Georgian Lari (GEL)",
+    "timezone": "UTC+4",
+    "flag_url": "https://flagcdn.com/ge.svg",
+    "code": "GE",
+    "language": "Грузинский",
+    "area_km2": 69700
+  },
+  {
+    "id": 48,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Дания",
+      "name_en": "Denmark"
+    },
+    "capital": {
+      "name_ru": "Копенгаген",
+      "name_en": "Copenhagen"
+    },
+    "population": 5831000,
+    "currency": "Danish Krone (DKK)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/dk.svg",
+    "code": "DK",
+    "language": "Датский",
+    "area_km2": 43094
+  },
+  {
+    "id": 49,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Джибути",
+      "name_en": "Djibouti"
+    },
+    "capital": {
+      "name_ru": "Джибути",
+      "name_en": "Djibouti"
+    },
+    "population": 988000,
+    "currency": "Djiboutian Franc (DJF)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/dj.svg",
+    "code": "DJ",
+    "language": "Арабский, Французский",
+    "area_km2": 23200
+  },
+  {
+    "id": 50,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Доминика",
+      "name_en": "Dominica"
+    },
+    "capital": {
+      "name_ru": "Розо",
+      "name_en": "Roseau"
+    },
+    "population": 72000,
+    "currency": "East Caribbean Dollar (XCD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/dm.svg",
+    "code": "DM",
+    "language": "Английский",
+    "area_km2": 751
+  },
+  {
+    "id": 51,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Доминиканская Республика",
+      "name_en": "Dominican Republic"
+    },
+    "capital": {
+      "name_ru": "Санто-Доминго",
+      "name_en": "Santo Domingo"
+    },
+    "population": 10850000,
+    "currency": "Dominican Peso (DOP)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/do.svg",
+    "code": "DO",
+    "language": "Испанский",
+    "area_km2": 48671
+  },
+  {
+    "id": 52,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Египет",
+      "name_en": "Egypt"
+    },
+    "capital": {
+      "name_ru": "Каир",
+      "name_en": "Cairo"
+    },
+    "population": 102300000,
+    "currency": "Egyptian Pound (EGP)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/eg.svg",
+    "code": "EG",
+    "language": "Арабский",
+    "area_km2": 1002450
+  },
+  {
+    "id": 53,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Замбия",
+      "name_en": "Zambia"
+    },
+    "capital": {
+      "name_ru": "Лусака",
+      "name_en": "Lusaka"
+    },
+    "population": 18380000,
+    "currency": "Zambian Kwacha (ZMW)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/zm.svg",
+    "code": "ZM",
+    "language": "Английский",
+    "area_km2": 752612
+  },
+  {
+    "id": 54,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Зимбабве",
+      "name_en": "Zimbabwe"
+    },
+    "capital": {
+      "name_ru": "Хараре",
+      "name_en": "Harare"
+    },
+    "population": 14860000,
+    "currency": "United States Dollar (USD)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/zw.svg",
+    "code": "ZW",
+    "language": "Английский, Шона, Северный ндебеле",
+    "area_km2": 390757
+  },
+  {
+    "id": 55,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Израиль",
+      "name_en": "Israel"
+    },
+    "capital": {
+      "name_ru": "Иерусалим",
+      "name_en": "Jerusalem"
+    },
+    "population": 9350000,
+    "currency": "Israeli New Shekel (ILS)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/il.svg",
+    "code": "IL",
+    "language": "Иврит, Арабский",
+    "area_km2": 20770
+  },
+  {
+    "id": 56,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Индия",
+      "name_en": "India"
+    },
+    "capital": {
+      "name_ru": "Нью-Дели",
+      "name_en": "New Delhi"
+    },
+    "population": 1380000000,
+    "currency": "Indian Rupee (INR)",
+    "timezone": "UTC+5:30",
+    "flag_url": "https://flagcdn.com/in.svg",
+    "code": "IN",
+    "language": "Хинди, Английский",
+    "area_km2": 3287263
+  },
+  {
+    "id": 57,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Индонезия",
+      "name_en": "Indonesia"
+    },
+    "capital": {
+      "name_ru": "Джакарта",
+      "name_en": "Jakarta"
+    },
+    "population": 273500000,
+    "currency": "Indonesian Rupiah (IDR)",
+    "timezone": "UTC+7 to UTC+9",
+    "flag_url": "https://flagcdn.com/id.svg",
+    "code": "ID",
+    "language": "Индонезийский",
+    "area_km2": 1904569
+  },
+  {
+    "id": 58,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Иордания",
+      "name_en": "Jordan"
+    },
+    "capital": {
+      "name_ru": "Амман",
+      "name_en": "Amman"
+    },
+    "population": 10270000,
+    "currency": "Jordanian Dinar (JOD)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/jo.svg",
+    "code": "JO",
+    "language": "Арабский",
+    "area_km2": 89342
+  },
+  {
+    "id": 59,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Ирак",
+      "name_en": "Iraq"
+    },
+    "capital": {
+      "name_ru": "Багдад",
+      "name_en": "Baghdad"
+    },
+    "population": 40220000,
+    "currency": "Iraqi Dinar (IQD)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/iq.svg",
+    "code": "IQ",
+    "language": "Арабский, Курдский",
+    "area_km2": 438317
+  },
+  {
+    "id": 60,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Иран",
+      "name_en": "Iran"
+    },
+    "capital": {
+      "name_ru": "Тегеран",
+      "name_en": "Tehran"
+    },
+    "population": 83990000,
+    "currency": "Iranian Rial (IRR)",
+    "timezone": "UTC+3:30",
+    "flag_url": "https://flagcdn.com/ir.svg",
+    "code": "IR",
+    "language": "Персидский",
+    "area_km2": 1648195
+  },
+  {
+    "id": 61,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Ирландия",
+      "name_en": "Ireland"
+    },
+    "capital": {
+      "name_ru": "Дублин",
+      "name_en": "Dublin"
+    },
+    "population": 4977000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/ie.svg",
+    "code": "IE",
+    "language": "Ирландский, Английский",
+    "area_km2": 70273
+  },
+  {
+    "id": 62,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Исландия",
+      "name_en": "Iceland"
+    },
+    "capital": {
+      "name_ru": "Рейкьявик",
+      "name_en": "Reykjavik"
+    },
+    "population": 366000,
+    "currency": "Icelandic Króna (ISK)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/is.svg",
+    "code": "IS",
+    "language": "Исландский",
+    "area_km2": 103000
+  },
+  {
+    "id": 63,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Испания",
+      "name_en": "Spain"
+    },
+    "capital": {
+      "name_ru": "Мадрид",
+      "name_en": "Madrid"
+    },
+    "population": 47350000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/es.svg",
+    "code": "ES",
+    "language": "Испанский",
+    "area_km2": 505992
+  },
+  {
+    "id": 64,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Италия",
+      "name_en": "Italy"
+    },
+    "capital": {
+      "name_ru": "Рим",
+      "name_en": "Rome"
+    },
+    "population": 59550000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/it.svg",
+    "code": "IT",
+    "language": "Итальянский",
+    "area_km2": 301340
+  },
+  {
+    "id": 65,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Йемен",
+      "name_en": "Yemen"
+    },
+    "capital": {
+      "name_ru": "Сана",
+      "name_en": "Sana'a"
+    },
+    "population": 29830000,
+    "currency": "Yemeni Rial (YER)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/ye.svg",
+    "code": "YE",
+    "language": "Арабский",
+    "area_km2": 527968
+  },
+  {
+    "id": 66,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Кабо-Верде",
+      "name_en": "Cabo Verde"
+    },
+    "capital": {
+      "name_ru": "Прая",
+      "name_en": "Praia"
+    },
+    "population": 556000,
+    "currency": "Cape Verdean Escudo (CVE)",
+    "timezone": "UTC-1",
+    "flag_url": "https://flagcdn.com/cv.svg",
+    "code": "CV",
+    "language": "Португальский",
+    "area_km2": 4033
+  },
+  {
+    "id": 67,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Казахстан",
+      "name_en": "Kazakhstan"
+    },
+    "capital": {
+      "name_ru": "Нур-Султан",
+      "name_en": "Nur-Sultan"
+    },
+    "population": 18780000,
+    "currency": "Kazakhstani Tenge (KZT)",
+    "timezone": "UTC+5 to UTC+6",
+    "flag_url": "https://flagcdn.com/kz.svg",
+    "code": "KZ",
+    "language": "Казахский, Русский",
+    "area_km2": 2724900
+  },
+  {
+    "id": 68,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Камбоджа",
+      "name_en": "Cambodia"
+    },
+    "capital": {
+      "name_ru": "Пномпень",
+      "name_en": "Phnom Penh"
+    },
+    "population": 16720000,
+    "currency": "Cambodian Riel (KHR)",
+    "timezone": "UTC+7",
+    "flag_url": "https://flagcdn.com/kh.svg",
+    "code": "KH",
+    "language": "Кхмерский",
+    "area_km2": 181035
+  },
+  {
+    "id": 69,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Камерун",
+      "name_en": "Cameroon"
+    },
+    "capital": {
+      "name_ru": "Яунде",
+      "name_en": "Yaoundé"
+    },
+    "population": 26550000,
+    "currency": "Central African CFA Franc (XAF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/cm.svg",
+    "code": "CM",
+    "language": "Французский, Английский",
+    "area_km2": 475442
+  },
+  {
+    "id": 70,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Канада",
+      "name_en": "Canada"
+    },
+    "capital": {
+      "name_ru": "Оттава",
+      "name_en": "Ottawa"
+    },
+    "population": 38010000,
+    "currency": "Canadian Dollar (CAD)",
+    "timezone": "UTC-3:30 to UTC-8",
+    "flag_url": "https://flagcdn.com/ca.svg",
+    "code": "CA",
+    "language": "Английский, Французский",
+    "area_km2": 9984670
+  },
+  {
+    "id": 71,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Катар",
+      "name_en": "Qatar"
+    },
+    "capital": {
+      "name_ru": "Доха",
+      "name_en": "Doha"
+    },
+    "population": 2881000,
+    "currency": "Qatari Riyal (QAR)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/qa.svg",
+    "code": "QA",
+    "language": "Арабский",
+    "area_km2": 11586
+  },
+  {
+    "id": 72,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Кения",
+      "name_en": "Kenya"
+    },
+    "capital": {
+      "name_ru": "Найроби",
+      "name_en": "Nairobi"
+    },
+    "population": 53770000,
+    "currency": "Kenyan Shilling (KES)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/ke.svg",
+    "code": "KE",
+    "language": "Суахили, Английский",
+    "area_km2": 580367
+  },
+  {
+    "id": 73,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Кипр",
+      "name_en": "Cyprus"
+    },
+    "capital": {
+      "name_ru": "Никосия",
+      "name_en": "Nicosia"
+    },
+    "population": 1207000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/cy.svg",
+    "code": "CY",
+    "language": "Греческий, Турецкий",
+    "area_km2": 9251
+  },
+  {
+    "id": 74,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Киргизия",
+      "name_en": "Kyrgyzstan"
+    },
+    "capital": {
+      "name_ru": "Бишкек",
+      "name_en": "Bishkek"
+    },
+    "population": 6524000,
+    "currency": "Kyrgyzstani Som (KGS)",
+    "timezone": "UTC+6",
+    "flag_url": "https://flagcdn.com/kg.svg",
+    "code": "KG",
+    "language": "Киргизский, Русский",
+    "area_km2": 199951
+  },
+  {
+    "id": 75,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Кирибати",
+      "name_en": "Kiribati"
+    },
+    "capital": {
+      "name_ru": "Южная Тарава",
+      "name_en": "South Tarawa"
+    },
+    "population": 119000,
+    "currency": "Australian Dollar (AUD)",
+    "timezone": "UTC+12 to UTC+14",
+    "flag_url": "https://flagcdn.com/ki.svg",
+    "code": "KI",
+    "language": "Английский, Кирибати",
+    "area_km2": 811
+  },
+  {
+    "id": 76,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Китай",
+      "name_en": "China"
+    },
+    "capital": {
+      "name_ru": "Пекин",
+      "name_en": "Beijing"
+    },
+    "population": 1402000000,
+    "currency": "Chinese Yuan (CNY)",
+    "timezone": "UTC+8",
+    "flag_url": "https://flagcdn.com/cn.svg",
+    "code": "CN",
+    "language": "Китайский (Путунхуа)",
+    "area_km2": 9596961
+  },
+  {
+    "id": 77,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Колумбия",
+      "name_en": "Colombia"
+    },
+    "capital": {
+      "name_ru": "Богота",
+      "name_en": "Bogotá"
+    },
+    "population": 50880000,
+    "currency": "Colombian Peso (COP)",
+    "timezone": "UTC-5",
+    "flag_url": "https://flagcdn.com/co.svg",
+    "code": "CO",
+    "language": "Испанский",
+    "area_km2": 1141748
+  },
+  {
+    "id": 78,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Коморы",
+      "name_en": "Comoros"
+    },
+    "capital": {
+      "name_ru": "Морони",
+      "name_en": "Moroni"
+    },
+    "population": 870000,
+    "currency": "Comorian Franc (KMF)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/km.svg",
+    "code": "KM",
+    "language": "Коморский, Арабский, Французский",
+    "area_km2": 1862
+  },
+  {
+    "id": 79,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Республика Конго",
+      "name_en": "Republic of the Congo"
+    },
+    "capital": {
+      "name_ru": "Браззавиль",
+      "name_en": "Brazzaville"
+    },
+    "population": 5518000,
+    "currency": "Central African CFA Franc (XAF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/cg.svg",
+    "code": "CG",
+    "language": "Французский",
+    "area_km2": 342000
+  },
+  {
+    "id": 80,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Демократическая Республика Конго",
+      "name_en": "Democratic Republic of the Congo"
+    },
+    "capital": {
+      "name_ru": "Киншаса",
+      "name_en": "Kinshasa"
+    },
+    "population": 89560000,
+    "currency": "Congolese Franc (CDF)",
+    "timezone": "UTC+1 to UTC+2",
+    "flag_url": "https://flagcdn.com/cd.svg",
+    "code": "CD",
+    "language": "Французский",
+    "area_km2": 2344858
+  },
+  {
+    "id": 81,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Корейская Народно-Демократическая Республика (КНДР)",
+      "name_en": "North Korea"
+    },
+    "capital": {
+      "name_ru": "Пхеньян",
+      "name_en": "Pyongyang"
+    },
+    "population": 25780000,
+    "currency": "North Korean Won (KPW)",
+    "timezone": "UTC+9",
+    "flag_url": "https://flagcdn.com/kp.svg",
+    "code": "KP",
+    "language": "Корейский",
+    "area_km2": 120538
+  },
+  {
+    "id": 82,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Республика Корея",
+      "name_en": "South Korea"
+    },
+    "capital": {
+      "name_ru": "Сеул",
+      "name_en": "Seoul"
+    },
+    "population": 51780000,
+    "currency": "South Korean Won (KRW)",
+    "timezone": "UTC+9",
+    "flag_url": "https://flagcdn.com/kr.svg",
+    "code": "KR",
+    "language": "Корейский",
+    "area_km2": 100210
+  },
+  {
+    "id": 83,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Коста-Рика",
+      "name_en": "Costa Rica"
+    },
+    "capital": {
+      "name_ru": "Сан-Хосе",
+      "name_en": "San José"
+    },
+    "population": 5094000,
+    "currency": "Costa Rican Colón (CRC)",
+    "timezone": "UTC-6",
+    "flag_url": "https://flagcdn.com/cr.svg",
+    "code": "CR",
+    "language": "Испанский",
+    "area_km2": 51100
+  },
+  {
+    "id": 84,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Кот-д'Ивуар",
+      "name_en": "Ivory Coast"
+    },
+    "capital": {
+      "name_ru": "Ямусукро",
+      "name_en": "Yamoussoukro"
+    },
+    "population": 26380000,
+    "currency": "West African CFA Franc (XOF)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/ci.svg",
+    "code": "CI",
+    "language": "Французский",
+    "area_km2": 322463
+  },
+  {
+    "id": 85,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Куба",
+      "name_en": "Cuba"
+    },
+    "capital": {
+      "name_ru": "Гавана",
+      "name_en": "Havana"
+    },
+    "population": 11330000,
+    "currency": "Cuban Peso (CUP)",
+    "timezone": "UTC-5",
+    "flag_url": "https://flagcdn.com/cu.svg",
+    "code": "CU",
+    "language": "Испанский",
+    "area_km2": 109884
+  },
+  {
+    "id": 86,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Кувейт",
+      "name_en": "Kuwait"
+    },
+    "capital": {
+      "name_ru": "Эль-Кувейт",
+      "name_en": "Kuwait City"
+    },
+    "population": 4271000,
+    "currency": "Kuwaiti Dinar (KWD)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/kw.svg",
+    "code": "KW",
+    "language": "Арабский",
+    "area_km2": 17818
+  },
+  {
+    "id": 87,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Лаос",
+      "name_en": "Laos"
+    },
+    "capital": {
+      "name_ru": "Вьентьян",
+      "name_en": "Vientiane"
+    },
+    "population": 7276000,
+    "currency": "Lao Kip (LAK)",
+    "timezone": "UTC+7",
+    "flag_url": "https://flagcdn.com/la.svg",
+    "code": "LA",
+    "language": "Лаосский",
+    "area_km2": 236800
+  },
+  {
+    "id": 88,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Латвия",
+      "name_en": "Latvia"
+    },
+    "capital": {
+      "name_ru": "Рига",
+      "name_en": "Riga"
+    },
+    "population": 1908000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/lv.svg",
+    "code": "LV",
+    "language": "Латышский",
+    "area_km2": 64589
+  },
+  {
+    "id": 89,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Лесото",
+      "name_en": "Lesotho"
+    },
+    "capital": {
+      "name_ru": "Масеру",
+      "name_en": "Maseru"
+    },
+    "population": 2142000,
+    "currency": "Lesotho Loti (LSL)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/ls.svg",
+    "code": "LS",
+    "language": "Сесото, Английский",
+    "area_km2": 30355
+  },
+  {
+    "id": 90,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Либерия",
+      "name_en": "Liberia"
+    },
+    "capital": {
+      "name_ru": "Монровия",
+      "name_en": "Monrovia"
+    },
+    "population": 5058000,
+    "currency": "Liberian Dollar (LRD)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/lr.svg",
+    "code": "LR",
+    "language": "Английский",
+    "area_km2": 111369
+  },
+  {
+    "id": 91,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Ливан",
+      "name_en": "Lebanon"
+    },
+    "capital": {
+      "name_ru": "Бейрут",
+      "name_en": "Beirut"
+    },
+    "population": 6825000,
+    "currency": "Lebanese Pound (LBP)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/lb.svg",
+    "code": "LB",
+    "language": "Арабский",
+    "area_km2": 10452
+  },
+  {
+    "id": 92,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Ливия",
+      "name_en": "Libya"
+    },
+    "capital": {
+      "name_ru": "Триполи",
+      "name_en": "Tripoli"
+    },
+    "population": 6871000,
+    "currency": "Libyan Dinar (LYD)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/ly.svg",
+    "code": "LY",
+    "language": "Арабский",
+    "area_km2": 1759540
+  },
+  {
+    "id": 93,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Литва",
+      "name_en": "Lithuania"
+    },
+    "capital": {
+      "name_ru": "Вильнюс",
+      "name_en": "Vilnius"
+    },
+    "population": 2795000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/lt.svg",
+    "code": "LT",
+    "language": "Литовский",
+    "area_km2": 65300
+  },
+  {
+    "id": 94,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Лихтенштейн",
+      "name_en": "Liechtenstein"
+    },
+    "capital": {
+      "name_ru": "Вадуц",
+      "name_en": "Vaduz"
+    },
+    "population": 38100,
+    "currency": "Swiss Franc (CHF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/li.svg",
+    "code": "LI",
+    "language": "Немецкий",
+    "area_km2": 160
+  },
+  {
+    "id": 95,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Люксембург",
+      "name_en": "Luxembourg"
+    },
+    "capital": {
+      "name_ru": "Люксембург",
+      "name_en": "Luxembourg"
+    },
+    "population": 625000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/lu.svg",
+    "code": "LU",
+    "language": "Люксембургский, Немецкий, Французский",
+    "area_km2": 2586
+  },
+  {
+    "id": 96,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Маврикий",
+      "name_en": "Mauritius"
+    },
+    "capital": {
+      "name_ru": "Порт-Луи",
+      "name_en": "Port Louis"
+    },
+    "population": 1272000,
+    "currency": "Mauritian Rupee (MUR)",
+    "timezone": "UTC+4",
+    "flag_url": "https://flagcdn.com/mu.svg",
+    "code": "MU",
+    "language": "Английский, Французский",
+    "area_km2": 2040
+  },
+  {
+    "id": 97,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Мавритания",
+      "name_en": "Mauritania"
+    },
+    "capital": {
+      "name_ru": "Нуакшот",
+      "name_en": "Nouakchott"
+    },
+    "population": 4649000,
+    "currency": "Mauritanian Ouguiya (MRU)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/mr.svg",
+    "code": "MR",
+    "language": "Арабский",
+    "area_km2": 1030700
+  },
+  {
+    "id": 98,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Мадагаскар",
+      "name_en": "Madagascar"
+    },
+    "capital": {
+      "name_ru": "Антананариву",
+      "name_en": "Antananarivo"
+    },
+    "population": 27690000,
+    "currency": "Malagasy Ariary (MGA)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/mg.svg",
+    "code": "MG",
+    "language": "Малагасийский, Французский",
+    "area_km2": 587041
+  },
+  {
+    "id": 99,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Малави",
+      "name_en": "Malawi"
+    },
+    "capital": {
+      "name_ru": "Лилонгве",
+      "name_en": "Lilongwe"
+    },
+    "population": 19130000,
+    "currency": "Malawian Kwacha (MWK)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/mw.svg",
+    "code": "MW",
+    "language": "Английский, Чичева",
+    "area_km2": 118484
+  },
+  {
+    "id": 100,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Малайзия",
+      "name_en": "Malaysia"
+    },
+    "capital": {
+      "name_ru": "Куала-Лумпур",
+      "name_en": "Kuala Lumpur"
+    },
+    "population": 32370000,
+    "currency": "Malaysian Ringgit (MYR)",
+    "timezone": "UTC+8",
+    "flag_url": "https://flagcdn.com/my.svg",
+    "code": "MY",
+    "language": "Малайский",
+    "area_km2": 330803
+  },
+  {
+    "id": 101,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Мали",
+      "name_en": "Mali"
+    },
+    "capital": {
+      "name_ru": "Бамако",
+      "name_en": "Bamako"
+    },
+    "population": 20250000,
+    "currency": "West African CFA Franc (XOF)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/ml.svg",
+    "code": "ML",
+    "language": "Французский",
+    "area_km2": 1240192
+  },
+  {
+    "id": 102,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Мальдивы",
+      "name_en": "Maldives"
+    },
+    "capital": {
+      "name_ru": "Мале",
+      "name_en": "Malé"
+    },
+    "population": 521000,
+    "currency": "Maldivian Rufiyaa (MVR)",
+    "timezone": "UTC+5",
+    "flag_url": "https://flagcdn.com/mv.svg",
+    "code": "MV",
+    "language": "Дивехи",
+    "area_km2": 298
+  },
+  {
+    "id": 103,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Мальта",
+      "name_en": "Malta"
+    },
+    "capital": {
+      "name_ru": "Валлетта",
+      "name_en": "Valletta"
+    },
+    "population": 514000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/mt.svg",
+    "code": "MT",
+    "language": "Мальтийский, Английский",
+    "area_km2": 316
+  },
+  {
+    "id": 104,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Марокко",
+      "name_en": "Morocco"
+    },
+    "capital": {
+      "name_ru": "Рабат",
+      "name_en": "Rabat"
+    },
+    "population": 36910000,
+    "currency": "Moroccan Dirham (MAD)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/ma.svg",
+    "code": "MA",
+    "language": "Арабский, Берберский",
+    "area_km2": 446550
+  },
+  {
+    "id": 105,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Маршалловы Острова",
+      "name_en": "Marshall Islands"
+    },
+    "capital": {
+      "name_ru": "Маджуро",
+      "name_en": "Majuro"
+    },
+    "population": 59200,
+    "currency": "United States Dollar (USD)",
+    "timezone": "UTC+12",
+    "flag_url": "https://flagcdn.com/mh.svg",
+    "code": "MH",
+    "language": "Маршалльский, Английский",
+    "area_km2": 181
+  },
+  {
+    "id": 106,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Мексика",
+      "name_en": "Mexico"
+    },
+    "capital": {
+      "name_ru": "Мехико",
+      "name_en": "Mexico City"
+    },
+    "population": 128900000,
+    "currency": "Mexican Peso (MXN)",
+    "timezone": "UTC-5 to UTC-8",
+    "flag_url": "https://flagcdn.com/mx.svg",
+    "code": "MX",
+    "language": "Испанский",
+    "area_km2": 1964375
+  },
+  {
+    "id": 107,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Мозамбик",
+      "name_en": "Mozambique"
+    },
+    "capital": {
+      "name_ru": "Мапуту",
+      "name_en": "Maputo"
+    },
+    "population": 31260000,
+    "currency": "Mozambican Metical (MZN)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/mz.svg",
+    "code": "MZ",
+    "language": "Португальский",
+    "area_km2": 801590
+  },
+  {
+    "id": 108,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Молдавия",
+      "name_en": "Moldova"
+    },
+    "capital": {
+      "name_ru": "Кишинев",
+      "name_en": "Chișinău"
+    },
+    "population": 2613000,
+    "currency": "Moldovan Leu (MDL)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/md.svg",
+    "code": "MD",
+    "language": "Румынский (Молдавский)",
+    "area_km2": 33846
+  },
+  {
+    "id": 109,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Монако",
+      "name_en": "Monaco"
+    },
+    "capital": {
+      "name_ru": "Монако",
+      "name_en": "Monaco"
+    },
+    "population": 39200,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/mc.svg",
+    "code": "MC",
+    "language": "Французский",
+    "area_km2": 2.02
+  },
+  {
+    "id": 110,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Монголия",
+      "name_en": "Mongolia"
+    },
+    "capital": {
+      "name_ru": "Улан-Батор",
+      "name_en": "Ulaanbaatar"
+    },
+    "population": 3278000,
+    "currency": "Mongolian Tögrög (MNT)",
+    "timezone": "UTC+7 to UTC+8",
+    "flag_url": "https://flagcdn.com/mn.svg",
+    "code": "MN",
+    "language": "Монгольский",
+    "area_km2": 1564110
+  },
+  {
+    "id": 111,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Мьянма",
+      "name_en": "Myanmar"
+    },
+    "capital": {
+      "name_ru": "Нейпьидо",
+      "name_en": "Naypyidaw"
+    },
+    "population": 54410000,
+    "currency": "Myanmar Kyat (MMK)",
+    "timezone": "UTC+6:30",
+    "flag_url": "https://flagcdn.com/mm.svg",
+    "code": "MM",
+    "language": "Бирманский",
+    "area_km2": 676578
+  },
+  {
+    "id": 112,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Намибия",
+      "name_en": "Namibia"
+    },
+    "capital": {
+      "name_ru": "Виндхук",
+      "name_en": "Windhoek"
+    },
+    "population": 2541000,
+    "currency": "Namibian Dollar (NAD)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/na.svg",
+    "code": "NA",
+    "language": "Английский",
+    "area_km2": 825615
+  },
+  {
+    "id": 113,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Науру",
+      "name_en": "Nauru"
+    },
+    "capital": {
+      "name_ru": "Ярен",
+      "name_en": "Yaren"
+    },
+    "population": 10800,
+    "currency": "Australian Dollar (AUD)",
+    "timezone": "UTC+12",
+    "flag_url": "https://flagcdn.com/nr.svg",
+    "code": "NR",
+    "language": "Науруанский, Английский",
+    "area_km2": 21
+  },
+  {
+    "id": 114,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Непал",
+      "name_en": "Nepal"
+    },
+    "capital": {
+      "name_ru": "Катманду",
+      "name_en": "Kathmandu"
+    },
+    "population": 29140000,
+    "currency": "Nepalese Rupee (NPR)",
+    "timezone": "UTC+5:45",
+    "flag_url": "https://flagcdn.com/np.svg",
+    "code": "NP",
+    "language": "Непальский",
+    "area_km2": 147181
+  },
+  {
+    "id": 115,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Нигер",
+      "name_en": "Niger"
+    },
+    "capital": {
+      "name_ru": "Ниамей",
+      "name_en": "Niamey"
+    },
+    "population": 24210000,
+    "currency": "West African CFA Franc (XOF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/ne.svg",
+    "code": "NE",
+    "language": "Французский",
+    "area_km2": 1267000
+  },
+  {
+    "id": 116,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Нигерия",
+      "name_en": "Nigeria"
+    },
+    "capital": {
+      "name_ru": "Абуджа",
+      "name_en": "Abuja"
+    },
+    "population": 206100000,
+    "currency": "Nigerian Naira (NGN)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/ng.svg",
+    "code": "NG",
+    "language": "Английский",
+    "area_km2": 923768
+  },
+  {
+    "id": 117,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Нидерланды",
+      "name_en": "Netherlands"
+    },
+    "capital": {
+      "name_ru": "Амстердам",
+      "name_en": "Amsterdam"
+    },
+    "population": 17440000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/nl.svg",
+    "code": "NL",
+    "language": "Нидерландский",
+    "area_km2": 41543
+  },
+  {
+    "id": 118,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Никарагуа",
+      "name_en": "Nicaragua"
+    },
+    "capital": {
+      "name_ru": "Манагуа",
+      "name_en": "Managua"
+    },
+    "population": 6625000,
+    "currency": "Nicaraguan Córdoba (NIO)",
+    "timezone": "UTC-6",
+    "flag_url": "https://flagcdn.com/ni.svg",
+    "code": "NI",
+    "language": "Испанский",
+    "area_km2": 130373
+  },
+  {
+    "id": 119,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Новая Зеландия",
+      "name_en": "New Zealand"
+    },
+    "capital": {
+      "name_ru": "Веллингтон",
+      "name_en": "Wellington"
+    },
+    "population": 5084000,
+    "currency": "New Zealand Dollar (NZD)",
+    "timezone": "UTC+12",
+    "flag_url": "https://flagcdn.com/nz.svg",
+    "code": "NZ",
+    "language": "Английский, Маори, Новозеландский жестовый",
+    "area_km2": 268021
+  },
+  {
+    "id": 120,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Норвегия",
+      "name_en": "Norway"
+    },
+    "capital": {
+      "name_ru": "Осло",
+      "name_en": "Oslo"
+    },
+    "population": 5421000,
+    "currency": "Norwegian Krone (NOK)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/no.svg",
+    "code": "NO",
+    "language": "Норвежский",
+    "area_km2": 385207
+  },
+  {
+    "id": 121,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Объединенные Арабские Эмираты",
+      "name_en": "United Arab Emirates"
+    },
+    "capital": {
+      "name_ru": "Абу-Даби",
+      "name_en": "Abu Dhabi"
+    },
+    "population": 9890000,
+    "currency": "UAE Dirham (AED)",
+    "timezone": "UTC+4",
+    "flag_url": "https://flagcdn.com/ae.svg",
+    "code": "AE",
+    "language": "Арабский",
+    "area_km2": 83600
+  },
+  {
+    "id": 122,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Оман",
+      "name_en": "Oman"
+    },
+    "capital": {
+      "name_ru": "Маскат",
+      "name_en": "Muscat"
+    },
+    "population": 5107000,
+    "currency": "Omani Rial (OMR)",
+    "timezone": "UTC+4",
+    "flag_url": "https://flagcdn.com/om.svg",
+    "code": "OM",
+    "language": "Арабский",
+    "area_km2": 309500
+  },
+  {
+    "id": 123,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Пакистан",
+      "name_en": "Pakistan"
+    },
+    "capital": {
+      "name_ru": "Исламабад",
+      "name_en": "Islamabad"
+    },
+    "population": 220900000,
+    "currency": "Pakistani Rupee (PKR)",
+    "timezone": "UTC+5",
+    "flag_url": "https://flagcdn.com/pk.svg",
+    "code": "PK",
+    "language": "Урду, Английский",
+    "area_km2": 881912
+  },
+  {
+    "id": 124,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Палау",
+      "name_en": "Palau"
+    },
+    "capital": {
+      "name_ru": "Нгерулмуд",
+      "name_en": "Ngerulmud"
+    },
+    "population": 18000,
+    "currency": "United States Dollar (USD)",
+    "timezone": "UTC+9",
+    "flag_url": "https://flagcdn.com/pw.svg",
+    "code": "PW",
+    "language": "Английский, Палауский",
+    "area_km2": 459
+  },
+  {
+    "id": 125,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Панама",
+      "name_en": "Panama"
+    },
+    "capital": {
+      "name_ru": "Панама",
+      "name_en": "Panama City"
+    },
+    "population": 4315000,
+    "currency": "Panamanian Balboa (PAB)",
+    "timezone": "UTC-5",
+    "flag_url": "https://flagcdn.com/pa.svg",
+    "code": "PA",
+    "language": "Испанский",
+    "area_km2": 75417
+  },
+  {
+    "id": 126,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Папуа — Новая Гвинея",
+      "name_en": "Papua New Guinea"
+    },
+    "capital": {
+      "name_ru": "Порт-Морсби",
+      "name_en": "Port Moresby"
+    },
+    "population": 8947000,
+    "currency": "Papua New Guinean Kina (PGK)",
+    "timezone": "UTC+10",
+    "flag_url": "https://flagcdn.com/pg.svg",
+    "code": "PG",
+    "language": "Английский, Ток-писин, Хири-моту",
+    "area_km2": 462840
+  },
+  {
+    "id": 127,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Парагвай",
+      "name_en": "Paraguay"
+    },
+    "capital": {
+      "name_ru": "Асунсьон",
+      "name_en": "Asunción"
+    },
+    "population": 7133000,
+    "currency": "Paraguayan Guarani (PYG)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/py.svg",
+    "code": "PY",
+    "language": "Испанский, Гуарани",
+    "area_km2": 406752
+  },
+  {
+    "id": 128,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Перу",
+      "name_en": "Peru"
+    },
+    "capital": {
+      "name_ru": "Лима",
+      "name_en": "Lima"
+    },
+    "population": 32970000,
+    "currency": "Peruvian Sol (PEN)",
+    "timezone": "UTC-5",
+    "flag_url": "https://flagcdn.com/pe.svg",
+    "code": "PE",
+    "language": "Испанский, Кечуа, Аймара",
+    "area_km2": 1285216
+  },
+  {
+    "id": 129,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Польша",
+      "name_en": "Poland"
+    },
+    "capital": {
+      "name_ru": "Варшава",
+      "name_en": "Warsaw"
+    },
+    "population": 37850000,
+    "currency": "Polish Złoty (PLN)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/pl.svg",
+    "code": "PL",
+    "language": "Польский",
+    "area_km2": 312696
+  },
+  {
+    "id": 130,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Португалия",
+      "name_en": "Portugal"
+    },
+    "capital": {
+      "name_ru": "Лиссабон",
+      "name_en": "Lisbon"
+    },
+    "population": 10170000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/pt.svg",
+    "code": "PT",
+    "language": "Португальский",
+    "area_km2": 92212
+  },
+  {
+    "id": 131,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Россия",
+      "name_en": "Russia"
+    },
+    "capital": {
+      "name_ru": "Москва",
+      "name_en": "Moscow"
+    },
+    "population": 144100000,
+    "currency": "Russian Ruble (RUB)",
+    "timezone": "UTC+2 to UTC+12",
+    "flag_url": "https://flagcdn.com/ru.svg",
+    "code": "RU",
+    "language": "Русский",
+    "area_km2": 17098242
+  },
+  {
+    "id": 132,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Руанда",
+      "name_en": "Rwanda"
+    },
+    "capital": {
+      "name_ru": "Кигали",
+      "name_en": "Kigali"
+    },
+    "population": 12950000,
+    "currency": "Rwandan Franc (RWF)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/rw.svg",
+    "code": "RW",
+    "language": "Киньяруанда, Французский, Английский",
+    "area_km2": 26338
+  },
+  {
+    "id": 133,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Румыния",
+      "name_en": "Romania"
+    },
+    "capital": {
+      "name_ru": "Бухарест",
+      "name_en": "Bucharest"
+    },
+    "population": 19240000,
+    "currency": "Romanian Leu (RON)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/ro.svg",
+    "code": "RO",
+    "language": "Румынский",
+    "area_km2": 238397
+  },
+  {
+    "id": 134,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Сальвадор",
+      "name_en": "El Salvador"
+    },
+    "capital": {
+      "name_ru": "Сан-Сальвадор",
+      "name_en": "San Salvador"
+    },
+    "population": 6486000,
+    "currency": "United States Dollar (USD)",
+    "timezone": "UTC-6",
+    "flag_url": "https://flagcdn.com/sv.svg",
+    "code": "SV",
+    "language": "Испанский",
+    "area_km2": 21041
+  },
+  {
+    "id": 135,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Самоа",
+      "name_en": "Samoa"
+    },
+    "capital": {
+      "name_ru": "Апиа",
+      "name_en": "Apia"
+    },
+    "population": 198000,
+    "currency": "Samoan Tālā (WST)",
+    "timezone": "UTC+13",
+    "flag_url": "https://flagcdn.com/ws.svg",
+    "code": "WS",
+    "language": "Самоанский, Английский",
+    "area_km2": 2842
+  },
+  {
+    "id": 136,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Сан-Марино",
+      "name_en": "San Marino"
+    },
+    "capital": {
+      "name_ru": "Сан-Марино",
+      "name_en": "San Marino"
+    },
+    "population": 33900,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/sm.svg",
+    "code": "SM",
+    "language": "Итальянский",
+    "area_km2": 61
+  },
+  {
+    "id": 137,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Сан-Томе и Принсипи",
+      "name_en": "São Tomé and Príncipe"
+    },
+    "capital": {
+      "name_ru": "Сан-Томе",
+      "name_en": "São Tomé"
+    },
+    "population": 219000,
+    "currency": "São Tomé and Príncipe Dobra (STN)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/st.svg",
+    "code": "ST",
+    "language": "Португальский",
+    "area_km2": 964
+  },
+  {
+    "id": 138,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Саудовская Аравия",
+      "name_en": "Saudi Arabia"
+    },
+    "capital": {
+      "name_ru": "Эр-Рияд",
+      "name_en": "Riyadh"
+    },
+    "population": 34810000,
+    "currency": "Saudi Riyal (SAR)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/sa.svg",
+    "code": "SA",
+    "language": "Арабский",
+    "area_km2": 2149690
+  },
+  {
+    "id": 139,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Северная Македония",
+      "name_en": "North Macedonia"
+    },
+    "capital": {
+      "name_ru": "Скопье",
+      "name_en": "Skopje"
+    },
+    "population": 2083000,
+    "currency": "Macedonian Denar (MKD)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/mk.svg",
+    "code": "MK",
+    "language": "Македонский",
+    "area_km2": 25713
+  },
+  {
+    "id": 140,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Сейшельские Острова",
+      "name_en": "Seychelles"
+    },
+    "capital": {
+      "name_ru": "Виктория",
+      "name_en": "Victoria"
+    },
+    "population": 98400,
+    "currency": "Seychellois Rupee (SCR)",
+    "timezone": "UTC+4",
+    "flag_url": "https://flagcdn.com/sc.svg",
+    "code": "SC",
+    "language": "Сейшельский креольский, Английский, Французский",
+    "area_km2": 452
+  },
+  {
+    "id": 141,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Сенегал",
+      "name_en": "Senegal"
+    },
+    "capital": {
+      "name_ru": "Дакар",
+      "name_en": "Dakar"
+    },
+    "population": 16740000,
+    "currency": "West African CFA Franc (XOF)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/sn.svg",
+    "code": "SN",
+    "language": "Французский",
+    "area_km2": 196722
+  },
+  {
+    "id": 142,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Сент-Винсент и Гренадины",
+      "name_en": "Saint Vincent and the Grenadines"
+    },
+    "capital": {
+      "name_ru": "Кингстаун",
+      "name_en": "Kingstown"
+    },
+    "population": 111000,
+    "currency": "East Caribbean Dollar (XCD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/vc.svg",
+    "code": "VC",
+    "language": "Английский",
+    "area_km2": 389
+  },
+  {
+    "id": 143,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Сент-Китс и Невис",
+      "name_en": "Saint Kitts and Nevis"
+    },
+    "capital": {
+      "name_ru": "Бастер",
+      "name_en": "Basseterre"
+    },
+    "population": 53100,
+    "currency": "East Caribbean Dollar (XCD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/kn.svg",
+    "code": "KN",
+    "language": "Английский",
+    "area_km2": 261
+  },
+  {
+    "id": 144,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Сент-Люсия",
+      "name_en": "Saint Lucia"
+    },
+    "capital": {
+      "name_ru": "Кастри",
+      "name_en": "Castries"
+    },
+    "population": 183600,
+    "currency": "East Caribbean Dollar (XCD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/lc.svg",
+    "code": "LC",
+    "language": "Английский",
+    "area_km2": 616
+  },
+  {
+    "id": 145,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Сербия",
+      "name_en": "Serbia"
+    },
+    "capital": {
+      "name_ru": "Белград",
+      "name_en": "Belgrade"
+    },
+    "population": 8737000,
+    "currency": "Serbian Dinar (RSD)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/rs.svg",
+    "code": "RS",
+    "language": "Сербский",
+    "area_km2": 88499
+  },
+  {
+    "id": 146,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Сингапур",
+      "name_en": "Singapore"
+    },
+    "capital": {
+      "name_ru": "Сингапур",
+      "name_en": "Singapore"
+    },
+    "population": 5686000,
+    "currency": "Singapore Dollar (SGD)",
+    "timezone": "UTC+8",
+    "flag_url": "https://flagcdn.com/sg.svg",
+    "code": "SG",
+    "language": "Английский, Китайский, Малайский, Тамильский",
+    "area_km2": 728
+  },
+  {
+    "id": 147,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Сирия",
+      "name_en": "Syria"
+    },
+    "capital": {
+      "name_ru": "Дамаск",
+      "name_en": "Damascus"
+    },
+    "population": 17070000,
+    "currency": "Syrian Pound (SYP)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/sy.svg",
+    "code": "SY",
+    "language": "Арабский",
+    "area_km2": 185180
+  },
+  {
+    "id": 148,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Словакия",
+      "name_en": "Slovakia"
+    },
+    "capital": {
+      "name_ru": "Братислава",
+      "name_en": "Bratislava"
+    },
+    "population": 5459000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/sk.svg",
+    "code": "SK",
+    "language": "Словацкий",
+    "area_km2": 49037
+  },
+  {
+    "id": 149,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Словения",
+      "name_en": "Slovenia"
+    },
+    "capital": {
+      "name_ru": "Любляна",
+      "name_en": "Ljubljana"
+    },
+    "population": 2079000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/si.svg",
+    "code": "SI",
+    "language": "Словенский",
+    "area_km2": 20273
+  },
+  {
+    "id": 150,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Соединенные Штаты Америки",
+      "name_en": "United States"
+    },
+    "capital": {
+      "name_ru": "Вашингтон",
+      "name_en": "Washington, D.C."
+    },
+    "population": 331000000,
+    "currency": "United States Dollar (USD)",
+    "timezone": "UTC-5 to UTC-10",
+    "flag_url": "https://flagcdn.com/us.svg",
+    "code": "US",
+    "language": "Английский",
+    "area_km2": 9833517
+  },
+  {
+    "id": 151,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Соломоновы Острова",
+      "name_en": "Solomon Islands"
+    },
+    "capital": {
+      "name_ru": "Хониара",
+      "name_en": "Honiara"
+    },
+    "population": 686900,
+    "currency": "Solomon Islands Dollar (SBD)",
+    "timezone": "UTC+11",
+    "flag_url": "https://flagcdn.com/sb.svg",
+    "code": "SB",
+    "language": "Английский",
+    "area_km2": 28896
+  },
+  {
+    "id": 152,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Сомали",
+      "name_en": "Somalia"
+    },
+    "capital": {
+      "name_ru": "Могадишо",
+      "name_en": "Mogadishu"
+    },
+    "population": 15890000,
+    "currency": "Somali Shilling (SOS)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/so.svg",
+    "code": "SO",
+    "language": "Сомалийский, Арабский",
+    "area_km2": 637657
+  },
+  {
+    "id": 153,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Судан",
+      "name_en": "Sudan"
+    },
+    "capital": {
+      "name_ru": "Хартум",
+      "name_en": "Khartoum"
+    },
+    "population": 43850000,
+    "currency": "Sudanese Pound (SDG)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/sd.svg",
+    "code": "SD",
+    "language": "Арабский, Английский",
+    "area_km2": 1886068
+  },
+  {
+    "id": 154,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Суринам",
+      "name_en": "Suriname"
+    },
+    "capital": {
+      "name_ru": "Парамарибо",
+      "name_en": "Paramaribo"
+    },
+    "population": 586600,
+    "currency": "Surinamese Dollar (SRD)",
+    "timezone": "UTC-3",
+    "flag_url": "https://flagcdn.com/sr.svg",
+    "code": "SR",
+    "language": "Нидерландский",
+    "area_km2": 163820
+  },
+  {
+    "id": 155,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Сьерра-Леоне",
+      "name_en": "Sierra Leone"
+    },
+    "capital": {
+      "name_ru": "Фритаун",
+      "name_en": "Freetown"
+    },
+    "population": 7977000,
+    "currency": "Sierra Leonean Leone (SLL)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/sl.svg",
+    "code": "SL",
+    "language": "Английский",
+    "area_km2": 71740
+  },
+  {
+    "id": 156,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Таджикистан",
+      "name_en": "Tajikistan"
+    },
+    "capital": {
+      "name_ru": "Душанбе",
+      "name_en": "Dushanbe"
+    },
+    "population": 9538000,
+    "currency": "Tajikistani Somoni (TJS)",
+    "timezone": "UTC+5",
+    "flag_url": "https://flagcdn.com/tj.svg",
+    "code": "TJ",
+    "language": "Таджикский",
+    "area_km2": 143100
+  },
+  {
+    "id": 157,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Таиланд",
+      "name_en": "Thailand"
+    },
+    "capital": {
+      "name_ru": "Бангкок",
+      "name_en": "Bangkok"
+    },
+    "population": 69799978,
+    "currency": "Thai Baht (THB)",
+    "timezone": "UTC+7",
+    "flag_url": "https://flagcdn.com/th.svg",
+    "code": "TH",
+    "language": "Тайский",
+    "area_km2": 513120
+  },
+  {
+    "id": 158,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Танзания",
+      "name_en": "Tanzania"
+    },
+    "capital": {
+      "name_ru": "Додома",
+      "name_en": "Dodoma"
+    },
+    "population": 59730000,
+    "currency": "Tanzanian Shilling (TZS)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/tz.svg",
+    "code": "TZ",
+    "language": "Суахили, Английский",
+    "area_km2": 947303
+  },
+  {
+    "id": 159,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Того",
+      "name_en": "Togo"
+    },
+    "capital": {
+      "name_ru": "Ломе",
+      "name_en": "Lomé"
+    },
+    "population": 8279000,
+    "currency": "West African CFA Franc (XOF)",
+    "timezone": "UTC+0",
+    "flag_url": "https://flagcdn.com/tg.svg",
+    "code": "TG",
+    "language": "Французский",
+    "area_km2": 56785
+  },
+  {
+    "id": 160,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Тонга",
+      "name_en": "Tonga"
+    },
+    "capital": {
+      "name_ru": "Нукуалофа",
+      "name_en": "Nuku'alofa"
+    },
+    "population": 105700,
+    "currency": "Tongan Paʻanga (TOP)",
+    "timezone": "UTC+13",
+    "flag_url": "https://flagcdn.com/to.svg",
+    "code": "TO",
+    "language": "Тонганский, Английский",
+    "area_km2": 747
+  },
+  {
+    "id": 161,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Тринидад и Тобаго",
+      "name_en": "Trinidad and Tobago"
+    },
+    "capital": {
+      "name_ru": "Порт-оф-Спейн",
+      "name_en": "Port of Spain"
+    },
+    "population": 1399000,
+    "currency": "Trinidad and Tobago Dollar (TTD)",
+    "timezone": "UTC-4",
+    "flag_url": "https://flagcdn.com/tt.svg",
+    "code": "TT",
+    "language": "Английский",
+    "area_km2": 5130
+  },
+  {
+    "id": 162,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Тувалу",
+      "name_en": "Tuvalu"
+    },
+    "capital": {
+      "name_ru": "Фунафути",
+      "name_en": "Funafuti"
+    },
+    "population": 11700,
+    "currency": "Australian Dollar (AUD)",
+    "timezone": "UTC+12",
+    "flag_url": "https://flagcdn.com/tv.svg",
+    "code": "TV",
+    "language": "Тувалу, Английский",
+    "area_km2": 26
+  },
+  {
+    "id": 163,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Тунис",
+      "name_en": "Tunisia"
+    },
+    "capital": {
+      "name_ru": "Тунис",
+      "name_en": "Tunis"
+    },
+    "population": 11820000,
+    "currency": "Tunisian Dinar (TND)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/tn.svg",
+    "code": "TN",
+    "language": "Арабский",
+    "area_km2": 163610
+  },
+  {
+    "id": 164,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Туркменистан",
+      "name_en": "Turkmenistan"
+    },
+    "capital": {
+      "name_ru": "Ашхабад",
+      "name_en": "Ashgabat"
+    },
+    "population": 6031000,
+    "currency": "Turkmenistan Manat (TMT)",
+    "timezone": "UTC+5",
+    "flag_url": "https://flagcdn.com/tm.svg",
+    "code": "TM",
+    "language": "Туркменский",
+    "area_km2": 488100
+  },
+  {
+    "id": 165,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Турция",
+      "name_en": "Turkey"
+    },
+    "capital": {
+      "name_ru": "Анкара",
+      "name_en": "Ankara"
+    },
+    "population": 84340000,
+    "currency": "Turkish Lira (TRY)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/tr.svg",
+    "code": "TR",
+    "language": "Турецкий",
+    "area_km2": 783562
+  },
+  {
+    "id": 166,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Уганда",
+      "name_en": "Uganda"
+    },
+    "capital": {
+      "name_ru": "Кампала",
+      "name_en": "Kampala"
+    },
+    "population": 45740000,
+    "currency": "Ugandan Shilling (UGX)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/ug.svg",
+    "code": "UG",
+    "language": "Английский, Суахили",
+    "area_km2": 241550
+  },
+  {
+    "id": 167,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Узбекистан",
+      "name_en": "Uzbekistan"
+    },
+    "capital": {
+      "name_ru": "Ташкент",
+      "name_en": "Tashkent"
+    },
+    "population": 34230000,
+    "currency": "Uzbekistani Som (UZS)",
+    "timezone": "UTC+5",
+    "flag_url": "https://flagcdn.com/uz.svg",
+    "code": "UZ",
+    "language": "Узбекский",
+    "area_km2": 448978
+  },
+  {
+    "id": 168,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Украина",
+      "name_en": "Ukraine"
+    },
+    "capital": {
+      "name_ru": "Киев",
+      "name_en": "Kyiv"
+    },
+    "population": 44130000,
+    "currency": "Ukrainian Hryvnia (UAH)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/ua.svg",
+    "code": "UA",
+    "language": "Украинский",
+    "area_km2": 603550
+  },
+  {
+    "id": 169,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Уругвай",
+      "name_en": "Uruguay"
+    },
+    "capital": {
+      "name_ru": "Монтевидео",
+      "name_en": "Montevideo"
+    },
+    "population": 3474000,
+    "currency": "Uruguayan Peso (UYU)",
+    "timezone": "UTC-3",
+    "flag_url": "https://flagcdn.com/uy.svg",
+    "code": "UY",
+    "language": "Испанский",
+    "area_km2": 176215
+  },
+  {
+    "id": 170,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Федеративные Штаты Микронезии",
+      "name_en": "Micronesia"
+    },
+    "capital": {
+      "name_ru": "Паликир",
+      "name_en": "Palikir"
+    },
+    "population": 115000,
+    "currency": "United States Dollar (USD)",
+    "timezone": "UTC+10 to UTC+11",
+    "flag_url": "https://flagcdn.com/fm.svg",
+    "code": "FM",
+    "language": "Английский",
+    "area_km2": 702
+  },
+  {
+    "id": 171,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Фиджи",
+      "name_en": "Fiji"
+    },
+    "capital": {
+      "name_ru": "Сува",
+      "name_en": "Suva"
+    },
+    "population": 896400,
+    "currency": "Fijian Dollar (FJD)",
+    "timezone": "UTC+12",
+    "flag_url": "https://flagcdn.com/fj.svg",
+    "code": "FJ",
+    "language": "Английский, Фиджийский, Хинди",
+    "area_km2": 18274
+  },
+  {
+    "id": 172,
+    "topic": {
+      "id": "topic_05",
+      "title": "Океания"
+    },
+    "continent": {
+      "name_ru": "Океания",
+      "name_en": "Oceania"
+    },
+    "country": {
+      "name_ru": "Филиппины",
+      "name_en": "Philippines"
+    },
+    "capital": {
+      "name_ru": "Манила",
+      "name_en": "Manila"
+    },
+    "population": 109600000,
+    "currency": "Philippine Peso (PHP)",
+    "timezone": "UTC+8",
+    "flag_url": "https://flagcdn.com/ph.svg",
+    "code": "PH",
+    "language": "Филиппинский, Английский",
+    "area_km2": 300000
+  },
+  {
+    "id": 173,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Финляндия",
+      "name_en": "Finland"
+    },
+    "capital": {
+      "name_ru": "Хельсинки",
+      "name_en": "Helsinki"
+    },
+    "population": 5536000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/fi.svg",
+    "code": "FI",
+    "language": "Финский, Шведский",
+    "area_km2": 338455
+  },
+  {
+    "id": 174,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Франция",
+      "name_en": "France"
+    },
+    "capital": {
+      "name_ru": "Париж",
+      "name_en": "Paris"
+    },
+    "population": 65270000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/fr.svg",
+    "code": "FR",
+    "language": "Французский",
+    "area_km2": 551695
+  },
+  {
+    "id": 175,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Хорватия",
+      "name_en": "Croatia"
+    },
+    "capital": {
+      "name_ru": "Загреб",
+      "name_en": "Zagreb"
+    },
+    "population": 4105000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/hr.svg",
+    "code": "HR",
+    "language": "Хорватский",
+    "area_km2": 56594
+  },
+  {
+    "id": 176,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Центральноафриканская Республика",
+      "name_en": "Central African Republic"
+    },
+    "capital": {
+      "name_ru": "Банги",
+      "name_en": "Bangui"
+    },
+    "population": 4829000,
+    "currency": "Central African CFA Franc (XAF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/cf.svg",
+    "code": "CF",
+    "language": "Французский, Санго",
+    "area_km2": 622984
+  },
+  {
+    "id": 177,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Чад",
+      "name_en": "Chad"
+    },
+    "capital": {
+      "name_ru": "Нджамена",
+      "name_en": "N'Djamena"
+    },
+    "population": 16430000,
+    "currency": "Central African CFA Franc (XAF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/td.svg",
+    "code": "TD",
+    "language": "Французский, Арабский",
+    "area_km2": 1284000
+  },
+  {
+    "id": 178,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Черногория",
+      "name_en": "Montenegro"
+    },
+    "capital": {
+      "name_ru": "Подгорица",
+      "name_en": "Podgorica"
+    },
+    "population": 628000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/me.svg",
+    "code": "ME",
+    "language": "Черногорский",
+    "area_km2": 13812
+  },
+  {
+    "id": 179,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Чехия",
+      "name_en": "Czech Republic"
+    },
+    "capital": {
+      "name_ru": "Прага",
+      "name_en": "Prague"
+    },
+    "population": 10710000,
+    "currency": "Czech Koruna (CZK)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/cz.svg",
+    "code": "CZ",
+    "language": "Чешский",
+    "area_km2": 78867
+  },
+  {
+    "id": 180,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Чили",
+      "name_en": "Chile"
+    },
+    "capital": {
+      "name_ru": "Сантьяго",
+      "name_en": "Santiago"
+    },
+    "population": 19120000,
+    "currency": "Chilean Peso (CLP)",
+    "timezone": "UTC-3",
+    "flag_url": "https://flagcdn.com/cl.svg",
+    "code": "CL",
+    "language": "Испанский",
+    "area_km2": 756102
+  },
+  {
+    "id": 181,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Швейцария",
+      "name_en": "Switzerland"
+    },
+    "capital": {
+      "name_ru": "Берн",
+      "name_en": "Bern"
+    },
+    "population": 8655000,
+    "currency": "Swiss Franc (CHF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/ch.svg",
+    "code": "CH",
+    "language": "Немецкий, Французский, Итальянский, Ретороманский",
+    "area_km2": 41284
+  },
+  {
+    "id": 182,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Швеция",
+      "name_en": "Sweden"
+    },
+    "capital": {
+      "name_ru": "Стокгольм",
+      "name_en": "Stockholm"
+    },
+    "population": 10380000,
+    "currency": "Swedish Krona (SEK)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/se.svg",
+    "code": "SE",
+    "language": "Шведский",
+    "area_km2": 450295
+  },
+  {
+    "id": 183,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Шри-Ланка",
+      "name_en": "Sri Lanka"
+    },
+    "capital": {
+      "name_ru": "Шри-Джаяварденепура-Котте",
+      "name_en": "Sri Jayawardenepura Kotte"
+    },
+    "population": 21920000,
+    "currency": "Sri Lankan Rupee (LKR)",
+    "timezone": "UTC+5:30",
+    "flag_url": "https://flagcdn.com/lk.svg",
+    "code": "LK",
+    "language": "Сингальский, Тамильский",
+    "area_km2": 65610
+  },
+  {
+    "id": 184,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Эквадор",
+      "name_en": "Ecuador"
+    },
+    "capital": {
+      "name_ru": "Кито",
+      "name_en": "Quito"
+    },
+    "population": 17640000,
+    "currency": "United States Dollar (USD)",
+    "timezone": "UTC-5",
+    "flag_url": "https://flagcdn.com/ec.svg",
+    "code": "EC",
+    "language": "Испанский",
+    "area_km2": 283561
+  },
+  {
+    "id": 185,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Экваториальная Гвинея",
+      "name_en": "Equatorial Guinea"
+    },
+    "capital": {
+      "name_ru": "Малабо",
+      "name_en": "Malabo"
+    },
+    "population": 1403000,
+    "currency": "Central African CFA Franc (XAF)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/gq.svg",
+    "code": "GQ",
+    "language": "Испанский, Французский, Португальский",
+    "area_km2": 28051
+  },
+  {
+    "id": 186,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Эритрея",
+      "name_en": "Eritrea"
+    },
+    "capital": {
+      "name_ru": "Асмэра",
+      "name_en": "Asmara"
+    },
+    "population": 3546000,
+    "currency": "Eritrean Nakfa (ERN)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/er.svg",
+    "code": "ER",
+    "language": "Тигринья, Арабский, Английский",
+    "area_km2": 117600
+  },
+  {
+    "id": 187,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Эсватини",
+      "name_en": "Eswatini"
+    },
+    "capital": {
+      "name_ru": "Мбабане",
+      "name_en": "Mbabane"
+    },
+    "population": 1160000,
+    "currency": "Swazi Lilangeni (SZL)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/sz.svg",
+    "code": "SZ",
+    "language": "Свати, Английский",
+    "area_km2": 17364
+  },
+  {
+    "id": 188,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Эстония",
+      "name_en": "Estonia"
+    },
+    "capital": {
+      "name_ru": "Таллин",
+      "name_en": "Tallinn"
+    },
+    "population": 1331000,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/ee.svg",
+    "code": "EE",
+    "language": "Эстонский",
+    "area_km2": 45227
+  },
+  {
+    "id": 189,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Эфиопия",
+      "name_en": "Ethiopia"
+    },
+    "capital": {
+      "name_ru": "Аддис-Абеба",
+      "name_en": "Addis Ababa"
+    },
+    "population": 114964000,
+    "currency": "Ethiopian Birr (ETB)",
+    "timezone": "UTC+3",
+    "flag_url": "https://flagcdn.com/et.svg",
+    "code": "ET",
+    "language": "Амхарский",
+    "area_km2": 1104300
+  },
+  {
+    "id": 190,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Южно-Африканская Республика",
+      "name_en": "South Africa"
+    },
+    "capital": {
+      "name_ru": "Претория",
+      "name_en": "Pretoria"
+    },
+    "population": 59310000,
+    "currency": "South African Rand (ZAR)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/za.svg",
+    "code": "ZA",
+    "language": "Африкаанс, Английский, Зулу, Коса и др.",
+    "area_km2": 1221037
+  },
+  {
+    "id": 191,
+    "topic": {
+      "id": "topic_04",
+      "title": "Африка"
+    },
+    "continent": {
+      "name_ru": "Африка",
+      "name_en": "Africa"
+    },
+    "country": {
+      "name_ru": "Южный Судан",
+      "name_en": "South Sudan"
+    },
+    "capital": {
+      "name_ru": "Джуба",
+      "name_en": "Juba"
+    },
+    "population": 11190000,
+    "currency": "South Sudanese Pound (SSP)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/ss.svg",
+    "code": "SS",
+    "language": "Английский",
+    "area_km2": 619745
+  },
+  {
+    "id": 192,
+    "topic": {
+      "id": "topic_03",
+      "title": "Америка"
+    },
+    "continent": {
+      "name_ru": "Америка",
+      "name_en": "America"
+    },
+    "country": {
+      "name_ru": "Ямайка",
+      "name_en": "Jamaica"
+    },
+    "capital": {
+      "name_ru": "Кингстон",
+      "name_en": "Kingston"
+    },
+    "population": 2961000,
+    "currency": "Jamaican Dollar (JMD)",
+    "timezone": "UTC-5",
+    "flag_url": "https://flagcdn.com/jm.svg",
+    "code": "JM",
+    "language": "Английский",
+    "area_km2": 10991
+  },
+  {
+    "id": 193,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Япония",
+      "name_en": "Japan"
+    },
+    "capital": {
+      "name_ru": "Токио",
+      "name_en": "Tokyo"
+    },
+    "population": 125800000,
+    "currency": "Japanese Yen (JPY)",
+    "timezone": "UTC+9",
+    "flag_url": "https://flagcdn.com/jp.svg",
+    "code": "JP",
+    "language": "Японский",
+    "area_km2": 377975
+  },
+  {
+    "id": 194,
+    "topic": {
+      "id": "topic_01",
+      "title": "Европа"
+    },
+    "continent": {
+      "name_ru": "Европа",
+      "name_en": "Europe"
+    },
+    "country": {
+      "name_ru": "Ватикан",
+      "name_en": "Vatican City"
+    },
+    "capital": {
+      "name_ru": "Ватикан",
+      "name_en": "Vatican City"
+    },
+    "population": 825,
+    "currency": "Euro (EUR)",
+    "timezone": "UTC+1",
+    "flag_url": "https://flagcdn.com/va.svg",
+    "code": "VA",
+    "language": "Латинский, Итальянский",
+    "area_km2": 0.44
+  },
+  {
+    "id": 195,
+    "topic": {
+      "id": "topic_02",
+      "title": "Азия"
+    },
+    "continent": {
+      "name_ru": "Азия",
+      "name_en": "Asia"
+    },
+    "country": {
+      "name_ru": "Государство Палестина",
+      "name_en": "State of Palestine"
+    },
+    "capital": {
+      "name_ru": "Рамалла",
+      "name_en": "Ramallah"
+    },
+    "population": 5101000,
+    "currency": "Israeli New Shekel (ILS)",
+    "timezone": "UTC+2",
+    "flag_url": "https://flagcdn.com/ps.svg",
+    "code": "PS",
+    "language": "Арабский",
+    "area_km2": 6020
+  }
+]

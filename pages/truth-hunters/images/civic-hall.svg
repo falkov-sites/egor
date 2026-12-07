@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Simulated damaged building photograph</title>
+  <desc id="desc">A civic hall with a cracked concrete facade, fallen masonry and an entrance sign reading Civic Hall. The scene is marked as an educational simulation.</desc>
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#283445"/>
+      <stop offset="0.6" stop-color="#4a5562"/>
+      <stop offset="1" stop-color="#7b7166"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8d8d86"/>
+      <stop offset="0.6" stop-color="#666964"/>
+      <stop offset="1" stop-color="#464d4b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3138"/>
+      <stop offset="1" stop-color="#0b1418"/>
+    </linearGradient>
+    <pattern id="concrete" width="120" height="70" patternUnits="userSpaceOnUse">
+      <path d="M0 0 H120 M0 35 H120 M0 70 H120" stroke="#ffffff" stroke-width="1" opacity="0.05"/>
+      <path d="M0 0 V70 M60 0 V70" stroke="#000000" stroke-width="1" opacity="0.07"/>
+    </pattern>
+    <filter id="grain3">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.1"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#sky3)"/>
+  <path d="M0 520 L1200 500 L1200 720 L0 720 Z" fill="#292c2d"/>
+  <path d="M0 530 Q180 510 310 522 T620 520 T900 515 T1200 530" fill="none" stroke="#a89b86" stroke-width="2" opacity="0.25"/>
+
+  <!-- civic hall -->
+  <path d="M120 195 L870 180 L910 600 L80 600 Z" fill="url(#stone)"/>
+  <path d="M120 195 L870 180 L910 600 L80 600 Z" fill="url(#concrete)"/>
+  <path d="M80 195 L870 180 L900 235 L110 250 Z" fill="#b0aa9d"/>
+  <path d="M300 180 L300 600 M595 180 L595 600 M790 180 L790 600" stroke="#343b3b" stroke-width="3" opacity="0.4"/>
+
+  <!-- windows -->
+  <g fill="url(#glass)" stroke="#252b2b" stroke-width="4">
+    <rect x="165" y="300" width="110" height="150"/>
+    <rect x="345" y="292" width="110" height="158"/>
+    <rect x="525" y="286" width="110" height="164"/>
+    <rect x="705" y="280" width="110" height="170"/>
+  </g>
+  <g fill="#cbd4d2" opacity="0.09">
+    <path d="M190 310 L250 310 L210 440 L170 440 Z"/>
+    <path d="M370 302 L430 302 L390 440 L350 440 Z"/>
+    <path d="M550 296 L610 296 L570 440 L530 440 Z"/>
+    <path d="M730 290 L790 290 L750 440 L710 440 Z"/>
+  </g>
+
+  <!-- entrance -->
+  <path d="M420 600 L420 470 Q500 420 580 470 L580 600 Z" fill="#131b1e"/>
+  <rect x="405" y="455" width="190" height="20" rx="2" fill="#b5a78e"/>
+  <text x="500" y="470" font-family="Arial, sans-serif" font-size="15" letter-spacing="4" fill="#22292a" text-anchor="middle">CIVIC HALL</text>
+
+  <!-- cracks -->
+  <g fill="none" stroke="#262a29" stroke-width="4" stroke-linecap="round" opacity="0.85">
+    <path d="M660 250 L630 320 L665 360 L626 430 L650 505"/>
+    <path d="M630 320 L590 344 M665 360 L715 400 M626 430 L590 458 M650 505 L610 545"/>
+    <path d="M840 300 L820 360 L850 410 L823 470"/>
+    <path d="M820 360 L780 380"/>
+  </g>
+  <g fill="none" stroke="#b3aea1" stroke-width="1.4" opacity="0.35">
+    <path d="M662 252 L632 318 L667 358 L628 428 L652 503"/>
+    <path d="M842 302 L822 358 L852 408 L825 468"/>
+  </g>
+
+  <!-- fallen debris -->
+  <g fill="#8f8c82">
+    <path d="M740 590 L805 570 L820 595 L760 610 Z"/>
+    <path d="M835 575 L880 560 L900 590 L850 604 Z"/>
+    <path d="M200 590 L260 568 L275 592 L220 610 Z"/>
+  </g>
+
+  <!-- caution tape -->
+  <path d="M30 550 L1160 478" stroke="#e9a135" stroke-width="15" opacity="0.7"/>
+  <path d="M30 550 L1160 478" stroke="#24262a" stroke-width="15" stroke-dasharray="22 30" opacity="0.8"/>
+
+  <rect width="1200" height="720" filter="url(#grain3)" opacity="0.8"/>
+  <g opacity="0.72">
+    <rect x="30" y="650" width="330" height="42" rx="2" fill="#06080d" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="48" y="677" font-family="Consolas, monospace" font-size="15" letter-spacing="2" fill="#fb923c">EDUCATIONAL SIMULATION</text>
+  </g>
+</svg>

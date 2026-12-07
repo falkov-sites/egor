@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Игра-тренажёр: определи верные характеристики текста и перетащи их в зону ответов."
+    />
+    <title>Тренажёр: верные характеристики текста</title>
+    <link rel="icon" href="./favicon.png" type="image/png" />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Сначала данные, потом логика: script.js читает объект GAME_DATA -->
+    <script defer src="./data.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <!-- ===================== ШАПКА И ПРОГРЕСС ===================== -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📚</span>
+        <span class="brand-text">Тренажёр по тексту</span>
+      </div>
+
+      <div class="topbar-progress">
+        <div
+          class="progress-track"
+          id="progressTrack"
+          role="progressbar"
+          aria-label="Прогресс прохождения"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-counter" id="progressCounter">0 / 0</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="rulesBtn" type="button" title="Правила игры">
+          <span aria-hidden="true">❓</span>
+          <span class="visually-hidden">Правила игры</span>
+        </button>
+        <button class="icon-btn" id="theoryBtn" type="button" title="Теория">
+          <span aria-hidden="true">📖</span>
+          <span class="visually-hidden">Теория</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" title="Сменить тему">
+          <span aria-hidden="true" id="themeIcon">🌙</span>
+          <span class="visually-hidden">Сменить тему</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Выбор задания: сначала класс, затем номер задания внутри класса -->
+    <nav class="level-nav" aria-label="Выбор задания">
+      <div class="grade-row" id="gradeRow" role="group" aria-label="Класс"></div>
+      <div class="task-row-wrap">
+        <span class="task-row-label" id="taskHint">
+          Выберите класс, чтобы увидеть задания
+        </span>
+        <div class="task-row" id="taskRow" role="group" aria-label="Задания" hidden></div>
+      </div>
+    </nav>
+
+    <!-- ===================== ИГРОВОЕ ПОЛЕ ===================== -->
+    <main class="board">
+      <!-- ЛЕВАЯ КОЛОНКА: текст и персонаж -->
+      <section class="panel panel-text" aria-label="Текст задания">
+        <div class="level-head">
+          <span class="level-badge" id="levelBadge">—</span>
+          <h1 class="level-title" id="levelTitle">Загрузка…</h1>
+        </div>
+
+        <article
+          class="text-card"
+          id="textCard"
+          tabindex="0"
+          aria-label="Текст для чтения"
+        ></article>
+
+        <div class="character">
+          <div class="character-figure has-emoji">
+            <img class="character-img" id="charImg" alt="" />
+            <span class="character-emoji" id="charEmoji" aria-hidden="true">🙂</span>
+          </div>
+          <div class="bubble">
+            <span class="bubble-name" id="charName">Помощник</span>
+            <p class="bubble-text" id="charSpeech">Прочитай текст и найди верные утверждения.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ПРАВАЯ КОЛОНКА: задание и drag-and-drop -->
+      <section class="panel panel-task" aria-label="Задание">
+        <h2 class="task-title">Укажи верные характеристики текста</h2>
+        <p class="task-note">
+          Перетащи верные утверждения в зону «Мои ответы». Верных утверждений
+          может быть от двух до четырёх.
+        </p>
+
+        <!-- Источник утверждений -->
+        <div class="dropzone dropzone-source" id="sourceZone" data-zone="source">
+          <div class="zone-head">
+            <span class="zone-title">📋 Утверждения</span>
+            <span class="zone-counter" id="sourceCount">0</span>
+          </div>
+          <div class="zone-cards" id="sourceCards"></div>
+          <p class="zone-empty" id="sourceEmpty">
+            Все утверждения перенесены. Перетащи карточку сюда, чтобы вернуть её.
+          </p>
+        </div>
+
+        <!-- Целевая зона ответов -->
+        <div class="dropzone dropzone-target" id="targetZone" data-zone="target">
+          <div class="zone-head">
+            <span class="zone-title">🎯 Мои ответы</span>
+            <span class="zone-counter" id="targetCount">0</span>
+          </div>
+          <div class="zone-cards" id="targetCards"></div>
+          <p class="zone-empty" id="targetEmpty">
+            Перетащи сюда верные утверждения…
+          </p>
+        </div>
+
+        <!-- Область обратной связи (скрыта по умолчанию) -->
+        <div class="feedback" id="feedback" hidden></div>
+
+        <!-- Кнопки управления -->
+        <div class="actions">
+          <button class="btn btn-ghost" id="resetBtn" type="button">
+            🔄 Заново
+          </button>
+          <button class="btn btn-primary" id="checkBtn" type="button" disabled>
+            ✅ Проверить
+          </button>
+          <button class="btn btn-warn" id="whyBtn" type="button" hidden>
+            🤔 Почему?
+          </button>
+          <button class="btn btn-success" id="nextBtn" type="button" hidden>
+            ➡️ Далее
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== МОДАЛКА «ПРАВИЛА» ===================== -->
+    <div class="modal-overlay" id="rulesModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+        <button class="modal-close" type="button" data-close="rulesModal" aria-label="Закрыть">
+          ✕
+        </button>
+        <h2 class="modal-title" id="rulesTitle">🎮 Как играть</h2>
+        <ol class="rules-list">
+          <li>Прочитай текст в левой колонке.</li>
+          <li>
+            Среди пяти утверждений найди <strong>верные характеристики</strong>
+            текста.
+          </li>
+          <li>
+            Перетащи верные утверждения из зоны «Утверждения» в зону
+            «Мои ответы». Карточку можно вернуть обратно.
+          </li>
+          <li>Нажми «Проверить» — игра покажет, что верно, а что нет.</li>
+          <li>
+            Нажми «Почему?», чтобы прочитать объяснение к каждому утверждению.
+          </li>
+          <li>Кнопка «Далее» откроет следующий текст.</li>
+        </ol>
+        <p class="rules-tip">
+          💡 Совет: верных утверждений бывает от двух до четырёх, поэтому не
+          бойся перетащить больше трёх карточек, если уверен в ответе.
+        </p>
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-lg" id="startBtn" type="button">
+            🚀 Начать игру
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== МОДАЛКА «ТЕОРИЯ» ===================== -->
+    <div class="modal-overlay" id="theoryModal" hidden>
+      <div class="modal modal-theory" role="dialog" aria-modal="true" aria-labelledby="theoryTitle">
+        <header class="theory-head">
+          <h2 class="modal-title" id="theoryTitle">📖 Теория: стили и типы речи</h2>
+          <button class="modal-close" type="button" data-close="theoryModal" aria-label="Закрыть">
+            ✕
+          </button>
+        </header>
+
+        <div class="theory-body">
+          <!-- Содержание заполняется в script.js по разделам ниже -->
+          <nav class="theory-toc" id="theoryToc" aria-label="Содержание"></nav>
+
+          <div class="theory-content" id="theoryContent">
+            <section class="theory-section" id="theory-what-style" data-title="Что такое стиль речи">
+              <h3>Что такое стиль речи</h3>
+              <p>
+                <strong>Стиль речи</strong> — это совокупность языковых средств
+                (слов, выражений, синтаксических конструкций), которые выбирает
+                автор в зависимости от <strong>цели общения</strong>,
+                <strong>ситуации</strong> и <strong>адресата</strong>.
+              </p>
+              <p class="callout">
+                Стиль отвечает на вопрос:
+                <strong>«ЗАЧЕМ и КОМУ я это говорю?»</strong>
+              </p>
+              <p>
+                Например, научную статью и дружеское сообщение пишут по-разному,
+                даже если речь идёт об одном и том же.
+              </p>
+            </section>
+
+            <section class="theory-section" id="theory-styles" data-title="Пять стилей речи">
+              <h3>Пять стилей речи</h3>
+
+              <article class="theory-card a-science">
+                <h4>🔬 Научный стиль</h4>
+                <p class="theory-meta">
+                  <b>Цель:</b> сообщить точную информацию, объяснить законы,
+                  передать знания.
+                </p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>Точность, логичность, доказательность.</li>
+                  <li>
+                    Термины: <em>атом, молекула, сейсмограф, агрегатное
+                    состояние, равновесие</em>.
+                  </li>
+                  <li>Отсутствие эмоций, восклицаний, оценочных слов.</li>
+                  <li>
+                    Глаголы в настоящем времени: <em>расширяется, кипит,
+                    замерзает</em>.
+                  </li>
+                  <li>
+                    Сложные предложения с союзами <em>потому что, следовательно,
+                    таким образом</em>.
+                  </li>
+                  <li>Вводные слова: <em>итак, во-первых, кроме того</em>.</li>
+                  <li>
+                    Отглагольные существительные: <em>движение, взаимодействие,
+                    превращение</em>.
+                  </li>
+                </ul>
+                <p class="theory-meta">
+                  <b>Жанры:</b> учебник, научная статья, диссертация, доклад,
+                  энциклопедия.
+                </p>
+                <blockquote class="theory-example">
+                  «Вода при температуре 0 °C замерзает и превращается в лёд. Эти
+                  свойства воды человек использует в быту и технике.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-art">
+                <h4>🎨 Художественный стиль</h4>
+                <p class="theory-meta">
+                  <b>Цель:</b> создать образ, вызвать эмоции, эстетическое
+                  переживание.
+                </p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>Эпитеты: <em>тихий зимний рассвет, лёгкий туман</em>.</li>
+                  <li>Метафоры: <em>«просвет её ледяных просторов»</em>.</li>
+                  <li>Сравнения: <em>«словно белым снежным одеялом»</em>.</li>
+                  <li>
+                    Олицетворения: <em>«звук дрожал, улыбнулся светлым
+                    переливом»</em>.
+                  </li>
+                  <li>
+                    Разнообразие синтаксиса: обособленные члены, сложные
+                    предложения.
+                  </li>
+                  <li>Эмоциональность, экспрессивность.</li>
+                  <li>Глаголы и прилагательные в роли эпитетов.</li>
+                </ul>
+                <p class="theory-meta">
+                  <b>Жанры:</b> рассказ, повесть, роман, поэма, стихотворение,
+                  лирическое эссе.
+                </p>
+                <blockquote class="theory-example">
+                  «Был тихий зимний рассвет; в огромном поле стоял лёгкий туман,
+                  полный смутных очертаний.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-media">
+                <h4>📰 Публицистический стиль</h4>
+                <p class="theory-meta">
+                  <b>Цель:</b> воздействовать на читателя, убедить, призвать к
+                  действию, сформировать мнение.
+                </p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>
+                    Эмоциональность и оценочность: <em>важный, значимый,
+                    удивительный</em>.
+                  </li>
+                  <li>
+                    Призывы, обращения: <em>«Берегите лес!»</em>,
+                    <em>«Давайте задумаемся»</em>.
+                  </li>
+                  <li>Риторические вопросы и восклицания.</li>
+                  <li>
+                    Общественно-политическая лексика: <em>общество, реформа,
+                    гражданин</em>.
+                  </li>
+                  <li>Сочетание точных фактов и эмоциональных оценок.</li>
+                  <li>
+                    Разговорные конструкции: <em>«Чего стоит только…»</em>,
+                    <em>«Но заходишь — и понимаешь»</em>.
+                  </li>
+                </ul>
+                <p class="theory-meta">
+                  <b>Жанры:</b> газетная статья, очерк, репортаж, интервью, блог,
+                  публичное выступление.
+                </p>
+                <blockquote class="theory-example">
+                  «Двор дома № 10 по Большой Садовой — тот самый "нехороший
+                  подъезд" из романа "Мастер и Маргарита". Обычный дом, каких
+                  много в центре. Но заходишь во двор и понимаешь — вот оно!»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-official">
+                <h4>📋 Официально-деловой стиль</h4>
+                <p class="theory-meta">
+                  <b>Цель:</b> дать инструкцию, установить норму, сообщить
+                  официальную информацию.
+                </p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>Стандартизированность, точность, отсутствие эмоций.</li>
+                  <li>
+                    Клише и шаблоны: <em>в соответствии с, на основании, согласно
+                    приказу</em>.
+                  </li>
+                  <li>Канцеляризмы: <em>надлежит, осуществить, в целях</em>.</li>
+                  <li>
+                    Отглагольные существительные: <em>обеспечение, выполнение,
+                    предоставление</em>.
+                  </li>
+                  <li>Глаголы в инфинитиве и повелительном наклонении.</li>
+                  <li>Однотипные синтаксические конструкции.</li>
+                </ul>
+                <p class="theory-meta">
+                  <b>Жанры:</b> закон, указ, приказ, договор, заявление,
+                  инструкция, справка.
+                </p>
+                <blockquote class="theory-example">
+                  «Согласно пункту 3.2 настоящего договора, исполнитель обязуется
+                  предоставить услуги в полном объёме в установленные сроки.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-talk">
+                <h4>💬 Разговорный стиль</h4>
+                <p class="theory-meta">
+                  <b>Цель:</b> общение в неофициальной обстановке, обмен мнениями,
+                  бытовая речь.
+                </p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>Неформальность, непринуждённость.</li>
+                  <li>
+                    Разговорная и просторечная лексика: <em>мусорить, шуметь,
+                    здорово, классно</em>.
+                  </li>
+                  <li>Жаргонизмы: <em>круто, отпад, зашибись</em>.</li>
+                  <li>
+                    Уменьшительно-ласкательные суффиксы: <em>зубки, лапки,
+                    веточки, домик</em>.
+                  </li>
+                  <li>
+                    Неполные предложения, эллипсисы: <em>«Ты куда?»</em>,
+                    <em>«Я — домой.»</em>
+                  </li>
+                  <li>Эмоциональность, восклицания, вопросы.</li>
+                </ul>
+                <p class="theory-meta">
+                  <b>Жанры:</b> беседа, диалог, записка, письмо другу, сообщение в
+                  мессенджере.
+                </p>
+                <blockquote class="theory-example">
+                  «Слушай, а ты вчера видел этот новый фильм? Ну вообще огонь!
+                  Обязательно сходи!»
+                </blockquote>
+              </article>
+            </section>
+
+            <section class="theory-section" id="theory-what-type" data-title="Что такое тип речи">
+              <h3>Что такое тип речи</h3>
+              <p>
+                <strong>Тип речи</strong> — это способ изложения материала,
+                логическая структура текста.
+              </p>
+              <p class="callout">
+                Тип отвечает на вопрос: <strong>«КАК я это рассказываю?»</strong>
+              </p>
+              <p>
+                Один и тот же стиль может использовать разные типы речи.
+                Например, в художественном тексте может быть и описание, и
+                повествование, и рассуждение.
+              </p>
+            </section>
+
+            <section class="theory-section" id="theory-types" data-title="Три типа речи">
+              <h3>Три типа речи</h3>
+
+              <article class="theory-card a-narr">
+                <h4>📖 Повествование</h4>
+                <p class="theory-meta">
+                  <b>Вопрос:</b> Что произошло? Что случилось?
+                </p>
+                <p class="theory-meta">
+                  <b>Суть:</b> рассказ о событиях, которые сменяют друг друга во
+                  времени.
+                </p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>
+                    Много глаголов движения и действия: <em>пошёл, увидел, сказал,
+                    побежал</em>.
+                  </li>
+                  <li>
+                    Глаголы в прошедшем времени (иногда — в настоящем для
+                    оживления).
+                  </li>
+                  <li>
+                    Хронологическая последовательность: <em>сначала, потом,
+                    затем, наконец</em>.
+                  </li>
+                  <li>Динамичность, сюжет, развитие действия.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Он вышел из дома, дошёл до остановки и вдруг увидел знакомую
+                  фигуру. Сердце забилось быстрее — это была она.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-desc">
+                <h4>🖼️ Описание</h4>
+                <p class="theory-meta">
+                  <b>Вопрос:</b> Какой предмет? Каков он?
+                </p>
+                <p class="theory-meta">
+                  <b>Суть:</b> изображение предмета, человека, места, состояния
+                  через перечисление признаков.
+                </p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>
+                    Много прилагательных и наречий: <em>тихий, светлый, огромный,
+                    медленно</em>.
+                  </li>
+                  <li>
+                    Глаголы в настоящем времени (реже — в прошедшем): <em>стоит,
+                    лежит, блестит</em>.
+                  </li>
+                  <li>Перечисление деталей, статичность.</li>
+                  <li>Нет развития сюжета во времени.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Белка — небольшой пушистый зверёк. У неё острые зубки, цепкие
+                  лапки и пушистый хвост.»
+                </blockquote>
+              </article>
+
+              <article class="theory-card a-reason">
+                <h4>🤔 Рассуждение</h4>
+                <p class="theory-meta">
+                  <b>Вопрос:</b> Почему? Зачем? В чём причина?
+                </p>
+                <p class="theory-meta">
+                  <b>Суть:</b> объяснение, доказательство, размышление. Текст
+                  строится по схеме: <b>тезис → аргументы → вывод</b>.
+                </p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>
+                    Вводные слова: <em>во-первых, во-вторых, следовательно, таким
+                    образом, итак</em>.
+                  </li>
+                  <li>
+                    Союзы причины и следствия: <em>потому что, так как,
+                    поэтому</em>.
+                  </li>
+                  <li>Риторические вопросы: <em>«Почему это происходит?»</em></li>
+                  <li>
+                    Абстрактная лексика: <em>причина, следствие, значение,
+                    роль</em>.
+                  </li>
+                  <li>
+                    Сложные предложения с придаточными причины и следствия.
+                  </li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Человек может прожить без еды несколько недель, а без воды —
+                  всего несколько дней. Следовательно, вода — самое важное
+                  вещество для жизни.»
+                </blockquote>
+              </article>
+            </section>
+
+            <section class="theory-section" id="theory-mixed-types" data-title="Смешанные типы текстов">
+              <h3>Смешанные типы текстов</h3>
+              <p>
+                <strong>Чистые типы речи в реальных текстах встречаются редко.</strong>
+                Чаще всего автор совмещает их, потому что задача текста сложнее
+                одной цели.
+              </p>
+
+              <table class="theory-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Комбинация</th>
+                    <th scope="col">Что даёт</th>
+                    <th scope="col">Пример</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>Описание + повествование</b></td>
+                    <td>Сначала рисуем обстановку, потом показываем действие</td>
+                    <td>Пейзаж в начале рассказа, затем — событие</td>
+                  </tr>
+                  <tr>
+                    <td><b>Повествование + рассуждение</b></td>
+                    <td>Рассказ о событии и его осмысление</td>
+                    <td>История из жизни с выводом в конце</td>
+                  </tr>
+                  <tr>
+                    <td><b>Описание + рассуждение</b></td>
+                    <td>Изображение предмета и размышление о нём</td>
+                    <td>Эссе о природе, портрет героя с авторской оценкой</td>
+                  </tr>
+                  <tr>
+                    <td><b>Все три типа</b></td>
+                    <td>Полноценный художественный текст</td>
+                    <td>Рассказ: пейзаж → событие → вывод</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h4 class="theory-subhead">Как определить смешанный тип</h4>
+              <ol class="theory-steps">
+                <li>
+                  Найдите <b>ведущий тип</b> — тот, которого больше по объёму и
+                  который определяет структуру.
+                </li>
+                <li>
+                  Найдите <b>вспомогательные типы</b> — они обслуживают ведущий.
+                </li>
+                <li>
+                  В ответе указывайте <b>ведущий тип</b>, но упоминайте о наличии
+                  других.
+                </li>
+              </ol>
+
+              <p class="theory-sub">Пример смешанного текста (описание + рассуждение):</p>
+              <blockquote class="theory-example">
+                «Зима — самое холодное время года. Земля покрывается словно белым
+                снежным одеялом. Реки и озёра затягиваются льдом. Животные
+                по-разному готовятся к зиме. Медведь спит в берлоге. Заяц меняет
+                серую шубку на белую. Зима — трудное время для зверей и птиц,
+                поэтому им нужно помогать.»
+              </blockquote>
+              <p>
+                Здесь: <b>описание</b> (первые 3 предложения) +
+                <b>рассуждение</b> (последнее предложение с выводом и призывом).
+              </p>
+            </section>
+
+            <section class="theory-section" id="theory-mixed-styles" data-title="Смешанные стили">
+              <h3>Смешанные стили</h3>
+              <p>
+                Иногда текст нельзя отнести к одному стилю — он
+                <strong>совмещает черты нескольких</strong>. Это называется
+                <strong>смешением стилей</strong> (или стилистической
+                контаминацией).
+              </p>
+              <p class="theory-sub">Почему это происходит:</p>
+              <ul class="theory-list">
+                <li>
+                  Автор хочет одновременно <b>сообщить факты</b> и
+                  <b>воздействовать</b> на читателя.
+                </li>
+                <li>
+                  Текст адресован <b>широкой аудитории</b> (например,
+                  научно-популярная статья).
+                </li>
+                <li>
+                  Автор использует <b>средства разных стилей</b> как приём.
+                </li>
+              </ul>
+
+              <article class="theory-card a-science">
+                <h4>🔬📰 Научно-популярный стиль</h4>
+                <p class="theory-meta"><b>Основа:</b> научный + публицистический.</p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>Точные научные факты, термины — как в научном стиле.</li>
+                  <li>
+                    Но изложение <b>простым языком</b>, с примерами, сравнениями,
+                    иногда — эмоциями.
+                  </li>
+                  <li>
+                    Цель: <b>не только сообщить знания, но и заинтересовать</b>
+                    читателя.
+                  </li>
+                </ul>
+                <p class="theory-meta">
+                  <b>Жанры:</b> научно-популярная статья, книга для детей,
+                  документальный фильм, лекция для широкой аудитории.
+                </p>
+                <blockquote class="theory-example">
+                  «Сон — это особое состояние организма, при котором замедляются
+                  все процессы, восстанавливаются силы, а мозг продолжает
+                  обрабатывать информацию. В науке считается, что взрослому
+                  человеку необходимо спать от семи до девяти часов в сутки.»
+                </blockquote>
+                <p>Здесь: научные факты + доступный язык + обращение к читателю.</p>
+              </article>
+
+              <article class="theory-card a-art">
+                <h4>🎨📰 Художественно-публицистический стиль</h4>
+                <p class="theory-meta"><b>Основа:</b> художественный + публицистический.</p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>Образность, эпитеты, метафоры — как в художественном стиле.</li>
+                  <li>
+                    Но с <b>призывом, оценкой, воздействием</b> — как в
+                    публицистике.
+                  </li>
+                  <li>Часто встречается в очерках, эссе, лирических заметках.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Москва — сердце России, город с тысячелетней историей, но для
+                  меня она прежде всего город детства, тёплый и близкий. Здесь
+                  каждый переулок дышит памятью.»
+                </blockquote>
+                <p>
+                  Здесь: метафоры (<em>сердце России</em>), эпитеты (<em>тёплый,
+                  близкий</em>), олицетворение (<em>переулок дышит</em>) +
+                  авторская позиция и эмоциональная оценка.
+                </p>
+              </article>
+
+              <article class="theory-card a-talk">
+                <h4>💬📰 Разговорно-публицистический стиль</h4>
+                <p class="theory-meta"><b>Основа:</b> разговорный + публицистический.</p>
+                <p class="theory-sub">Черты:</p>
+                <ul class="theory-list">
+                  <li>
+                    Неформальность, разговорные конструкции, обращения к
+                    читателю.
+                  </li>
+                  <li>Но с общественно значимой темой и авторской оценкой.</li>
+                  <li>Часто — в блогах, колонках, постах.</li>
+                </ul>
+                <blockquote class="theory-example">
+                  «Ну что, дорогие читатели, давайте честно: кто из нас хотя бы
+                  раз не верил фейкам в интернете? Вот и я тоже попадался. А ведь
+                  проверять информацию — это так просто!»
+                </blockquote>
+                <p>
+                  Здесь: разговорные слова (<em>ну что, честно, попадался</em>),
+                  обращения, риторический вопрос + публицистическая тема и призыв.
+                </p>
+              </article>
+
+              <h4 class="theory-subhead">Как определить смешанный стиль</h4>
+              <ol class="theory-steps">
+                <li>
+                  Найдите <b>доминирующий стиль</b> — черты какого стиля
+                  преобладают.
+                </li>
+                <li>
+                  Найдите <b>второстепенные черты</b> — что привнесено из другого
+                  стиля.
+                </li>
+                <li>
+                  В ответе пишите <b>основной стиль</b>, но указывайте, что он
+                  <b>с элементами</b> другого.
+                </li>
+              </ol>
+            </section>
+
+            <section class="theory-section" id="theory-algorithm" data-title="Алгоритм выполнения задания 3">
+              <h3>Алгоритм выполнения задания 3</h3>
+              <ol class="theory-steps">
+                <li><b>Прочитай текст</b> полностью, не торопясь.</li>
+                <li><b>Определи тему</b> — о чём текст?</li>
+                <li>
+                  <b>Определи цель автора</b> — что он хочет: сообщить, убедить,
+                  развлечь, научить?
+                </li>
+                <li>
+                  <b>Определи стиль</b> — по лексике, синтаксису, наличию
+                  терминов, эпитетов, призывов.
+                </li>
+                <li>
+                  <b>Определи тип речи</b> — повествование, описание, рассуждение
+                  (или смешанный).
+                </li>
+                <li>
+                  <b>Проверь каждое утверждение</b> в задании: есть ли в тексте
+                  то, о чём говорится; верно ли назван стиль и тип; верно ли
+                  указана лексика, морфология, синтаксис.
+                </li>
+                <li>
+                  <b>Выбери верные</b> — обычно 2–3 из 5.
+                </li>
+              </ol>
+            </section>
+
+            <section class="theory-section" id="theory-mistakes" data-title="Частые ошибки">
+              <h3>Частые ошибки</h3>
+
+              <article class="theory-error">
+                <h4>Ошибка 1. Путать стиль и тип речи</h4>
+                <p>
+                  <span class="mark-wrong">Неверно:</span>
+                  «Текст написан в стиле рассуждения.»
+                </p>
+                <p>
+                  <span class="mark-right">Верно:</span>
+                  «Текст написан в научном стиле, тип речи — рассуждение.»
+                </p>
+              </article>
+
+              <article class="theory-error">
+                <h4>Ошибка 2. Считать, что разговорный стиль = плохой текст</h4>
+                <p>
+                  <b>Разговорный стиль — это полноценный стиль,</b> у него свои
+                  задачи и жанры. Он не «хуже» научного.
+                </p>
+              </article>
+
+              <article class="theory-error">
+                <h4>Ошибка 3. Игнорировать смешанные стили</h4>
+                <p>
+                  Если в тексте есть и термины, и призывы — это не ошибка автора,
+                  а <b>научно-популярный или публицистический стиль</b>. Всегда
+                  смотри, чего <b>больше</b>.
+                </p>
+              </article>
+
+              <article class="theory-error">
+                <h4>Ошибка 4. Считать, что «уменьшительно-ласкательные суффиксы = сказка»</h4>
+                <p>
+                  Суффиксы <em>-к-, -очк-, -ечк-</em> встречаются и в разговорной
+                  речи, и в художественной, и в публицистике. Важно смотреть на
+                  <b>общую цель текста</b>.
+                </p>
+              </article>
+
+              <article class="theory-error">
+                <h4>Ошибка 5. Не отличать научный стиль от научно-популярного</h4>
+                <ul class="theory-list">
+                  <li>
+                    <b>Научный</b> — для специалистов, много терминов, сложный
+                    синтаксис.
+                  </li>
+                  <li>
+                    <b>Научно-популярный</b> — для широкой аудитории, простой
+                    язык, примеры, иногда — эмоции.
+                  </li>
+                </ul>
+              </article>
+
+              <article class="theory-error">
+                <h4>Ошибка 6. Путать «разговорные слова» и «жаргонизмы»</h4>
+                <ul class="theory-list">
+                  <li>
+                    <b>Разговорные:</b> <em>мусорить, шуметь, здорово</em> —
+                    литературные, но неформальные.
+                  </li>
+                  <li>
+                    <b>Жаргонизмы:</b> <em>круто, отпад, зашибись</em> —
+                    нелитературные, узкогрупповые.
+                  </li>
+                </ul>
+              </article>
+            </section>
+
+            <section class="theory-section" id="theory-summary" data-title="Итог">
+              <h3>Итог</h3>
+              <ul class="theory-list theory-list-big">
+                <li><b>Стиль</b> — это ЗАЧЕМ и КОМУ.</li>
+                <li><b>Тип речи</b> — это КАК построен текст.</li>
+                <li><b>Смешанные стили и типы</b> — норма, а не исключение.</li>
+                <li>
+                  Важно уметь <b>видеть признаки</b> и <b>называть их точно</b>.
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== ЭКРАН ОКОНЧАНИЯ ===================== -->
+    <div class="modal-overlay" id="endModal" hidden>
+      <div class="modal modal-center" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+        <div class="end-emoji" aria-hidden="true">🏆</div>
+        <h2 class="modal-title" id="endTitle">Игра пройдена!</h2>
+        <p class="end-score" id="endScore">Твой результат: 0 / 0</p>
+        <p class="end-detail" id="endDetail"></p>
+        <div class="modal-actions">
+          <button class="btn btn-success btn-lg" id="playAgainBtn" type="button">
+            🔁 Играть снова
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Контейнер для всплывающих подсказок -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
